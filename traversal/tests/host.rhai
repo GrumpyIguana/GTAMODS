@@ -66,6 +66,10 @@ fn native_int(name,args) {
     throw name;
 }
 fn native(name,args) {
+    if name=="0xACCB24C8CE258313" {
+        if !this.live.linked || mag(args[2])>12.00001 {throw "unsafe tug";}
+        return;
+    }
     if name=="0x53E25C7ADC65CCAE" {
         if this.panel || mag(diff(args[1],this.pos))>0.270001 || !this.live.linked {throw "unsafe step";}
         this.steps+=1;this.pos=args[1];return;
