@@ -18,6 +18,7 @@ fn key_down(k) {this.keys.contains(k)}
 fn key_pressed(k) {this.press.contains(k)}
 fn in_vehicle() {this.car}
 fn native_float(name,args) {
+    if name=="0x5ACC207E04945AEF" {return mag(this.hostV);}
     if name=="0xEB31C3C7A18DFDD6" {return this.dt;}
     if name=="0x91D0AAF83DCF226A" {return this.heading;}
     if name=="0xACD84A9C13C36472" {return 0.0;}
@@ -31,6 +32,8 @@ fn native_vec3(name,args) {
     throw name;
 }
 fn native_bool(name,args) {
+    if ["0xFF5F4068312543A6","0xD464F8E521B3E7B4"].contains(name) {return false;}
+    if ["0x4D5F4AE35AED4C0E","0x4C80A64DFE011982","0x1070FE7F53D6DAC1"].contains(name) {return true;}
     if name=="0x0E3B205C046D5EFD" {return false;}
     if name=="0x38B06F0020E78AE1" {return false;}
     if name=="0xE890D75D3AD79003" {return this.running==true;}

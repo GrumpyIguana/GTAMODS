@@ -1,4 +1,4 @@
-// Highline 4.4-L3 locking winch. SI units, +Z up.
+// Highline 4.4-L4 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, maximumReelSpeed:12.0, reelAcceleration:20.0, minLength:2.0,
       steering:10.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
