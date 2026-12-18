@@ -6,7 +6,7 @@ Web traversal for an offline, single-player Swing profile. **Highline 4.4-L5** i
 
 Use your existing compatible setup (game build 1794606036, Highline's RhaiHook 0.1.0 with the Silk renderer). Back up your script outside the scripts directory. With the game closed, put only `scripts/highline.rhai` in `mods/RhaiHook/scripts`. Keep the existing display loader and launcher. No game files or saves are included.
 
-Live development mode skips penthouse relocation. [Latest gameplay log, 4.4-L4](diagnostics/2026-12-18-144331-4.4-L4.txt) includes [19 pulls](diagnostics/2026-12-18-144331-4.4-L4-pulls.csv) and [76 samples](diagnostics/2026-12-18-144331-4.4-L4-samples.csv). L5 logs a summary per pull, including motor demand before and after the first takeoff. Blank transition fields indicate no matching sample.
+Live development mode skips penthouse relocation. The [latest L5 gameplay log](diagnostics/2026-12-18-150437-4.4-L5.txt) includes [pull summaries](diagnostics/2026-12-18-150437-4.4-L5-pulls.csv) and [movement samples](diagnostics/2026-12-18-150437-4.4-L5-samples.csv). Blank takeoff fields indicate a missing transition sample.
 
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
