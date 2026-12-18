@@ -1,9 +1,9 @@
-// Highline Arc 3.3 / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.3 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
-// Highline 3.0. SI units, +Z up. The normal run has no automatic assistance.
+// Highline 4.3 locking winch. SI units, +Z up.
 fn swingSettings() {
-    #{mass:80.0, gravity:9.81, hz:120.0, pullStrength:30.0, minLength:2.0,
+    #{mass:80.0, gravity:9.81, hz:120.0, maximumReelSpeed:8.0, reelAcceleration:12.0, minLength:2.0,
       steering:10.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
       autoUp:0.0, elasticity:0.0, assist:false, showHud:false,
       velocityScale:0.23, forceScale:0.003, bodyRadius:0.39, halfHeight:0.91}
@@ -11,7 +11,7 @@ fn swingSettings() {
 fn checkSettings(c) {
     // An elastic rope, auto launch or automatic thrust would change the
     // physical model. Reject incompatible settings instead of ignoring them.
-    c.mass>0.0 && c.gravity>=0.0 && c.pullStrength>=0.0 && c.minLength>=0.20
+    c.mass>0.0 && c.gravity>=0.0 && c.maximumReelSpeed>0.0 && c.reelAcceleration>0.0 && c.minLength>=0.20
     && c.hz>=60.0 && c.hz<=240.0 && c.damping>=0.0 && c.steering>=0.0
     && c.dive>=0.0 && c.autoUp==0.0 && c.autoForward==0.0 && c.elasticity==0.0
     && c.bodyRadius>0.0 && c.halfHeight>=c.bodyRadius
@@ -43,7 +43,7 @@ fn ease(t) { let x=limit(t,0.0,1.0); x*x*(3.0-2.0*x) }
 fn bodyState(p,v,c) {
     #{p:p,v:v,a:zero(),mass:c.mass,g:vec3(0.0,0.0,-c.gravity),anchor:zero(),
       linked:false,length:0.0,taut:false,tension:0.0,impulse:0.0,contacts:0,
-      radial:zero(),tangent:v,pull:zero(),motor:false,clock:0.0,count:0,h:1.0/c.hz}
+      radial:zero(),tangent:v,pull:zero(),motor:false,reelSpeed:0.0,clock:0.0,count:0,h:1.0/c.hz}
 }
 fn kinetic(b) {0.5*b.mass*dot(b.v,b.v)}
 fn potential(b) {-b.mass*dot(b.g,b.p)}
@@ -57,16 +57,21 @@ fn sampleMotion() {
     this.radial=if this.linked {scale(radiusDir(this),radialSpeed(this))} else {zero()};
     this.tangent=diff(this.v,this.radial);
 }
-fn motorAt(p,anchor,strength) {
-    let ray=diff(anchor,p);let d=mag(ray);
-    if d<1.0e-8 {zero()} else {scale(ray,strength/d)}
-}
 fn setMotor(on,c) {
+    let lock=this.motor && !on && this.linked;
     this.motor=this.linked && on;
-    if !this.motor && this.linked && radialSpeed(this)< -1.0e-8 {
-        this.taut=false;this.tension=0.0;
+    if !this.motor {this.reelSpeed=0.0;this.pull=zero();}
+    if lock {
+        let n=radiusDir(this);let tangent=plane(this.v,n);
+        let d=mag(diff(this.p,this.anchor));
+        let support=dot(this.g,n)+dot(tangent,tangent)/limit(d,0.001,1.0e9);
+        // Intentional gameplay brake. Lock at the attained radius only
+        // when a tensile reaction can support the body. Never push it out.
+        if d>=c.minLength-1.0e-8 && support>=0.0 {
+            this.length=d;this.v=tangent;this.taut=true;
+            this.tension=this.mass*support;this.sampleMotion();
+        } else {this.taut=false;this.tension=0.0;}
     }
-    this.pull=if this.motor {motorAt(this.p,this.anchor,c.pullStrength)} else {zero()};
 }
 fn bindLine(anchor) {
     let d=mag(diff(this.p,anchor));
@@ -86,7 +91,7 @@ fn bindLine(anchor) {
 }
 fn unhook() {
     this.linked=false;this.taut=false;this.tension=0.0;this.impulse=0.0;
-    this.motor=false;this.pull=zero();this.length=0.0;
+    this.motor=false;this.reelSpeed=0.0;this.pull=zero();this.length=0.0;
     this.sampleMotion();this.a=this.g;this.v
 }
 fn fixedCount(dt) {
@@ -99,8 +104,7 @@ fn fixedCount(dt) {
 
 // Constant radius only. Implicit midpoint tangent plus a rotation on the
 // sphere. The work of constant external acceleration equals the change
-// in specific kinetic energy up to midpoint iteration error. Radial motor
-// force reduces passive tension, never supplies a second centripetal push.
+// in specific kinetic energy up to midpoint iteration error.
 fn orbit(n,a,h) {
     let k=0.5*h/this.length;
     let vt=plane(this.v,n);
@@ -115,43 +119,56 @@ fn orbit(n,a,h) {
     this.v=plane(diff(tmp,scale(arm,k*factor*dot(tmp,u))),dest);
     this.p=plus(this.anchor,scale(dest,this.length));
 }
-// A slack body is ballistic under the local acceleration. When the
-// endpoint would leave the sphere, split at the actual crossing and
-// remove only outgoing radial speed. The remaining time belongs to the arc.
-fn integrateLine(a,strength,h) {
+// Rescaling the tangent during the changing-radius drift conserves
+// angular momentum about the hook. Orbit supplies the entire curvature.
+fn wind(n,a,h,start,finish,speed) {
+    // Two external half-kicks around a torque-free drift. For linear
+    // radius change the integral of 1/r^2 is h/(start*finish).
+    let u=plane(plus(this.v,scale(a,0.5*h)),n);
+    let speedT=mag(u);let angle=h*speedT/finish;
+    let dest=n;let tangent=u;
+    if speedT>1.0e-10 {
+        dest=plus(scale(n,cos(angle)),scale(u,sin(angle)/speedT));
+        tangent=diff(scale(u,cos(angle)),scale(n,speedT*sin(angle)));
+    }
+    this.length=finish;this.p=plus(this.anchor,scale(dest,finish));
+    this.v=plus(scale(tangent,start/finish),scale(plane(a,dest),0.5*h));
+    this.v=diff(this.v,scale(dest,speed));
+}
+fn integrateLine(a,c,h) {
     let n=radiusDir(this);let r=diff(this.p,this.anchor);
     let d=mag(r);let l=this.length;
     let radial=dot(this.v,n);
-    if d>=l-1.0e-9 && radial>= -1.0e-10 {
-        if radial>0.0 {
-            this.v=diff(this.v,scale(n,radial));this.impulse=this.mass*radial;
-        }
-        if dot(a,n)+dot(this.v,this.v)/l>=strength {
-            this.orbit(n,a,h);return;
-        }
+    let speed=this.reelSpeed;
+    let next=if this.motor {limit(speed+c.reelAcceleration*h,0.0,c.maximumReelSpeed)} else {0.0};
+    let finish=limit(l-next*h,limit(c.minLength,0.0,l),l);
+    if finish<=c.minLength {next=0.0;}
+    let rate=(l-finish)/h;
+    let accel=limit((next-speed)/h,0.0,c.reelAcceleration);
+    this.reelSpeed=next;
+    let vt=plane(this.v,n);
+    if d>=l-1.0e-9 && radial>= -speed-1.0e-7 && dot(a,n)+dot(vt,vt)/l+accel>=0.0 {
+        if radial>0.0 {this.impulse=this.mass*radial;}
+        if finish<l {this.wind(n,a,h,l,finish,next);}
+        else {this.v=vt;this.orbit(n,a,h);}
+        return;
     }
-    let net=plus(a,this.pull);
-    let p1=ballistic(this.p,this.v,net,h);
-    if mag(diff(p1,this.anchor))<=l {
-        // Velocity Verlet for the central motor. Both half impulses lie
-        // along their instantaneous radii, preserving angular momentum.
-        let last=if strength>0.0 {motorAt(p1,this.anchor,strength)} else {zero()};
-        this.v=plus(this.v,scale(plus(a,scale(plus(this.pull,last),0.5)),h));
-        this.p=p1;return;
+    // True slack. Intersect the ballistic path with the contracting sphere.
+    let p1=ballistic(r,this.v,a,h);
+    if mag(p1)<=finish {
+        this.p=plus(this.anchor,p1);this.v=plus(this.v,scale(a,h));
+        this.length=finish;return;
     }
     let lo=0.0;let hi=h;
     for j in 0..29 {
-        let mid=0.5*(lo+hi);let q=ballistic(r,this.v,net,mid);
-        if dot(q,q)>l*l {hi=mid;} else {lo=mid;}
+        let mid=0.5*(lo+hi);let q=ballistic(r,this.v,a,mid);
+        let bound=l-rate*mid;
+        if dot(q,q)>bound*bound {hi=mid;} else {lo=mid;}
     }
-    n=unit(ballistic(r,this.v,net,hi));
-    this.p=plus(this.anchor,scale(n,l));
-    let last=scale(n,-strength);
-    this.v=plus(this.v,scale(plus(a,scale(plus(this.pull,last),0.5)),hi));
-    let out=limit(dot(this.v,n),0.0,1.0e30);
-    this.impulse+=this.mass*out;
-    this.v=diff(this.v,scale(n,out));
-    if h-hi>1.0e-10 {this.orbit(n,a,h-hi);}
+    n=unit(ballistic(r,this.v,a,hi));
+    this.v=plus(this.v,scale(a,hi));
+    this.impulse=this.mass*limit(dot(this.v,n)+rate,0.0,1.0e30);
+    this.wind(n,a,h-hi,l-rate*hi,finish,next);
 }
 fn loads(c,stick,dive) {
     let a=this.g;
@@ -166,32 +183,24 @@ fn advance(c,stick,dive,planes,h) {
     let oldP=this.p;let oldV=this.v;
     this.impulse=0.0;this.tension=0.0;this.taut=false;
     let a=this.loads(c,stick,dive);
-    this.setMotor(this.motor,c);
-    let net=plus(a,this.pull);
-    if this.linked {
-        this.integrateLine(a,if this.motor {c.pullStrength} else {0.0},h);
-    } else {
-        this.p=ballistic(this.p,this.v,a,h);
-        this.v=plus(this.v,scale(a,h));
-    }
-    if planes.len()>0 {this.contacts(oldP,oldV,planes,net);}
-    // Ratchet only AFTER resolving the actual displacement and contacts.
-    // The floor limits reel length, not the body's freedom inside the ball.
-    if this.linked {
-        let d=mag(diff(this.p,this.anchor));
-        if this.motor && d<this.length && this.length>c.minLength {
-            this.length=limit(d,c.minLength,this.length);
-        }
-        this.setMotor(this.motor,c);
-        let n=radiusDir(this);let vr=dot(this.v,n);
-        this.taut=d>=this.length-1.0e-8 && (vr>= -1.0e-8 || this.motor);
-        if this.taut && vr>= -1.0e-8 {
-            let tension=dot(plus(a,this.pull),n)+dot(plane(this.v,n),plane(this.v,n))/this.length;
-            this.tension=this.mass*limit(tension,0.0,1.0e30);
-            if tension<0.0 {this.taut=false;}
-        }
-    }
+    let paid=this.length;let prior=this.reelSpeed;
+    this.pull=zero();
+    if this.linked {this.integrateLine(a,c,h);}
+    else {this.p=ballistic(this.p,this.v,a,h);this.v=plus(this.v,scale(a,h));}
+    if planes.len()>0 {this.contacts(oldP,oldV,planes,a,paid);}
     this.sampleMotion();
+    if this.linked {
+        let n=radiusDir(this);
+        let load=dot(a,n)+dot(this.tangent,this.tangent)/this.length;
+        if this.motor {load+=limit((this.reelSpeed-prior)/h,0.0,c.reelAcceleration);}
+        this.taut=mag(diff(this.p,this.anchor))>=this.length-1.0e-8
+            && radialSpeed(this)>= -this.reelSpeed-1.0e-7 && load>=0.0;
+        if this.taut {
+            this.tension=this.mass*load;
+            // Diagnostic only. The winch never adds a second force.
+            if this.motor && this.reelSpeed>0.0 {this.pull=scale(n,-load);}
+        }
+    }
     this.a=scale(diff(this.v,oldV),1.0/h);this.count+=1;
 }
 
@@ -208,7 +217,7 @@ fn stopIn(v,n) {
 }
 // Clip the whole displacement, not just the end point. A steep approach
 // cannot pass through a thin face whose far side is already behind us.
-fn contacts(oldP,oldV,planes,accel) {
+fn contacts(oldP,oldV,planes,accel,paid) {
     let impacts=0;
     for pass in 0..4 {
         let first=1.01;let normal=zero();
@@ -231,10 +240,18 @@ fn contacts(oldP,oldV,planes,accel) {
     }
     if impacts==0 {return;}
     this.contacts+=impacts;
+    if this.motor && this.length<paid {
+        let achieved=mag(diff(this.p,this.anchor));
+        if achieved>this.length+1.0e-8 {
+            this.length=limit(achieved,this.length,paid);
+            this.reelSpeed=0.0;
+        }
+    }
     this.solveLimits(oldP,planes);
     // A contact can remove energy, but may not create energy by lifting
     // a body to an expanding contact plane or beyond its allowed motion.
     let available=dot(oldV,oldV)+2.0*dot(accel,diff(this.p,oldP));
+    if this.motor && this.length<paid {available=dot(this.v,this.v);}
     if available<0.0 {this.p=oldP;this.v=cap(this.v,mag(oldV));}
     else {this.v=cap(this.v,sqrt(available));}
 }
@@ -684,13 +701,20 @@ fn outdoor(ped) {
  if !ped.valid || in_vehicle() || !localSession(ped) || !native_bool("0x0430B50DC8065BD9",[]) || !native_bool("0xAD4630A3414E9FF6",[ped]) {return;}
  if this.roofDeadline==0.0 {this.roofDeadline=seconds()+12.0;}
  let p=native_vec3("GET_ENTITY_COORDS",[ped,false]);
- if mag(diff(p,vec3(-22.12,-926.37,184.36)))>2.5 {this.outside=true;return;}
+ if mag(diff(p,vec3(-22.12,-926.37,184.36)))>2.5 {
+    this.outside=true;
+    // Re-arm a manual reload only after the offline on-foot checks above.
+    if !this.enabled {
+        this.enabled=true;notify("Highline 4.3 ON  |  Hold RT + A to reel");
+    }
+    return;
+ }
  if native_bool("0x7F07AEBCA854B5CF",[ped,false]) {
     if !this.leave {native("0xE9500D321E10C3ED",[ped,true,false]);this.leave=true;}
     this.awake=seconds();return;
  }
  if seconds()-this.awake<0.65 {return;}
- let site=vec3(-34.0,-901.0,34.22);
+ let site=vec3(-34.0,-901.0,34.32);
  if this.floorTest==0 {
    native("0x9D5FCC36F5C8DF0E",[site]);
    this.floorTest=worldRay(ped,plus(site,vec3(0.0,0.0,5.0)),diff(site,vec3(0.0,0.0,2.0)));return;
@@ -703,7 +727,7 @@ fn outdoor(ped) {
  native("0x53E25C7ADC65CCAE",[ped,dest,false,false,false,0.0]);
  if native_exists("0xBA3B9AE430D463F9") {native("0xBA3B9AE430D463F9",[ped,1.047]);}
  this.outside=true;this.enabled=true;this.actor=();this.lastPos=();
- log("Outdoor launch "+dest);notify("Highline ON   |   RT web   A pull   Release A to swing");
+ log("Outdoor launch "+dest);notify("Highline 4.3 Locking Winch ON   |   RT web   A pull   Release A to swing");
 }
 fn prepareRoof(){
  this.roofDeadline=0.0;this.outside=false;this.leave=false;this.awake=seconds();this.floorTest=0;
@@ -775,8 +799,8 @@ fn start() {
     }
     for k in ["PAD_RB","PAD_LEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.ready=true;
-    notify("Highline Arc 3.3 ready   |   RT web   |   RB + D-pad Left toggles");
-    log("Highline 3.3 ready / continuous / Hz "+this.cfg.hz+" / acceleration "+this.cfg.pullStrength);
+    notify("Highline Arc 4.3 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
+    log("Highline 4.3 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
 }
 fn restore(release) {
     if this.owner==() {return;}
@@ -829,7 +853,7 @@ fn latch(ped,pos,hit,now) {
     this.struck=now;this.trace=now;this.error=0.0;
     this.seed=sin(0.41*b.anchor.x+0.17*b.anchor.y+0.15*b.anchor.z)*3.14;
     this.clearPose();this.wipeQueries();
-    this.reject=();this.limiter=b.length;this.seatedAt=pos;this.still=0.0;this.reaction=false;this.returnRate=0.0;
+    this.sweep=();this.stepRate=0.0;this.departure=0.0;this.launchZ=pos.z;this.waitLift=0.0;this.driveV=zero();this.reject=();this.limiter=b.length;this.seatedAt=pos;this.still=0.0;this.reaction=false;this.returnRate=0.0;
     this.owner=ped;this.brace=false;
     // An inward run or a supported standing start can leave the line unloaded.
     // Keep the game's gait, gravity and controls until the line engages.
@@ -883,6 +907,71 @@ fn catchUp(old,dt,planes) {
     }
     ()
 }
+// A step requires a completed, unobstructed capsule corridor at all
+// three heights. Do not spend time accumulated during a stall or a hitch.
+fn clearStep(ped,pos,u,now,distance) {
+    let c=this.cfg;let ready=false;
+    if this.sweep!=() {
+        let job=this.sweep;let pending=false;let blocked=false;
+        for i in 0..job.ids.len() {
+            if job.ids[i]==0 {continue;}
+            let hit=readShape(job.ids[i]);
+            if hit[0]==1 {pending=true;}
+            else if hit[0]==0 {job.ids[i]=0;}
+            else {blocked=true;}
+        }
+        let delta=diff(pos,job.p);let along=dot(delta,job.u);
+        let fresh=now-job.at<0.105 && along>= -0.025 && along+distance<=job.span
+            && mag(plane(delta,job.u))+distance*mag(diff(u,job.u))<0.045;
+        if fresh && pending && !blocked {this.sweep=job;return false;}
+        ready=fresh && !pending && !blocked;
+    }
+    let span=limit(mag(diff(this.hook,pos))-c.minLength,0.0,0.64);
+    let ids=[];this.sweep=();
+    let offset=c.halfHeight-c.bodyRadius;
+    for z in [0.09-offset,0.0,offset] {
+        let a=plus(pos,vec3(0.0,0.0,z));
+        let id=native_int("0x7075537FD7A862E4",[a,plus(a,scale(u,span)),c.bodyRadius+0.05,17,ped,0]);
+        if id==0 {return false;}
+        ids.push(id);
+    }
+    this.sweep=#{ids:ids,p:pos,u:u,span:span,at:now};
+    ready
+}
+fn directPull(ped,pos,b,dt,now,stick,dive,planes,actual,period,sensed) {
+    let c=this.cfg;let u=unit(diff(b.anchor,pos));
+    let remaining=limit(actual-c.minLength,0.0,1.0e6);
+    let top=limit(sqrt(2.0*c.reelAcceleration*remaining),0.0,c.maximumReelSpeed);
+    let rate=limit(this.stepRate+c.reelAcceleration*dt,0.0,top);
+    let step=limit(rate*dt,0.0,limit(remaining,0.0,0.27));
+    for w in planes {
+        let into= -dot(u,w.n);
+        if into>0.0001 {step=limit((dot(pos,w.n)-w.b)/into,0.0,step);}
+    }
+    for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
+        native("0xF863094301664992",[0,ctl,true]);
+    }
+    // Exactly one displacement source. Cancel the previous velocity before
+    // advancing by the checked sub-frame distance, then read back the pose.
+    let next=pos;
+    native("0x91692E90E3664484",[ped,zero()]);
+    if step>0.000001 && this.clearStep(ped,pos,u,now,step) {
+        native("0x53E25C7ADC65CCAE",[ped,plus(pos,scale(u,step)),true,true,false,0.0]);
+        next=native_vec3("GET_ENTITY_COORDS",[ped,false]);
+        if !finite(next) {this.restore(false);return;}
+    }
+    let achieved=mag(diff(b.anchor,next));
+    let progress=limit(actual-achieved,0.0,step);
+    this.stepRate=if achieved<=c.minLength+0.00001 {0.0} else {progress/dt};
+    b.p=next;b.length=limit(achieved,c.minLength,1.0e6);b.clock=0.0;
+    let previous=b.v;b.v=scale(u,this.stepRate);b.a=scale(diff(b.v,previous),1.0/dt);
+    b.setMotor(true,c);b.reelSpeed=this.stepRate;b.sampleMotion();
+    b.taut=true;b.impulse=0.0;b.pull=scale(u,limit(dot(diff(b.a,b.g),u),0.0,1.0e4));
+    b.tension=b.mass*mag(b.pull);
+    this.limiter=b.length;this.live=b;this.sim=b;this.driveV=b.v;
+    this.reaction=false;this.still=0.0;this.returnRate=0.0;
+    this.renderDt=0.0;this.displayLine(ped,next,now,b,stick,dive,true,planes,b.v);
+}
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
     if this.stride {
@@ -919,7 +1008,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     // controller or a railing). Infer support only from consecutive actual
     // positions. Never touch an airborne, moving or newly attached body.
     let period=if this.interval>dt {this.interval} else {dt};
-    let solid= !want && !old.motor && native_exists("0x38B06F0020E78AE1") && native_bool("0x38B06F0020E78AE1",[ped]);
+    let solid=native_exists("0x38B06F0020E78AE1") && native_bool("0x38B06F0020E78AE1",[ped]);
     let travel=diff(pos,this.seatedAt);
     this.presentation=if period>=0.003 && period<=0.06 {scale(travel,1.0/period)} else {zero()};
     let response=slideReaction(old.v,travel,period,solid,this.reject);
@@ -927,45 +1016,64 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     if mag(diff(old.v,response[0]))>0.00001 {
         old.v=response[0];old.clock=0.0;old.contacts+=1;old.sampleMotion();b=old;
     }
-    let moved=mag(diff(pos,this.seatedAt));this.seatedAt=pos;
-    if (old.motor || this.reaction) && moved<period*0.18 && !native_bool("0xB68DFF497791C813",[ped]) {
-        this.still+=period;
-    } else {this.still=0.0;}
-    this.reaction=this.still>=0.12;
-    let before=old.v;
-    // A hook can miss game frames. Replay only the missing interval with
-    // the old controls before processing this edge. Never jump the actor.
-    let caught=this.catchUp(old,dt,planes);
-    if caught!=() {old=caught;b=old;}
+    this.seatedAt=pos;
+    let sensed=scale(travel,1.0/period);
+    let ask=mag(this.driveV);
+    let speed=dot(sensed,unit(this.driveV));
+    let resisted=period<=0.10 && ask>0.025 && speed<0.55*ask;
+    if resisted {this.still+=period;} else {this.still=0.0;}
+    this.reaction=this.still>=0.075;
+    if this.reaction && this.still-period<0.075 {
+        log("Winch rejected / request "+this.driveV+" / observed "+sensed+" / contact "+solid);
+    }
+    // Predict missed time only until the next trustworthy observation.
+    if !this.reaction {
+        let caught=this.catchUp(old,dt,planes);
+        if caught!=() {old=caught;b=old;}
+    }
     this.prevStick=stick;
-    // Last tick's command was a prediction. A collision or a blocked
-    // controller must not reel in a distance it did not actually travel.
     this.error=mag(diff(pos,old.p));
     let actual=mag(diff(pos,old.anchor));
-    if old.motor && this.error>0.0005 && old.length<this.limiter && actual>old.length {
-        old.length=limit(actual,old.length,this.limiter);
-        b=old;b.clock=0.0;
-    }
-    // The driver consumes the previous command before sampling A-up.
-    // Finish that last reeling interval at the distance the actor really
-    // reached. Never take up free-flight slack after the release edge.
-    if old.motor && !want && actual<old.length && old.length>c.minLength && this.error>0.0005 {
-        old.length=limit(actual,c.minLength,old.length);
-        old.p=pos;old.sampleMotion();
-        b=old;b.clock=0.0;
-    }
     let edge=want!=old.motor;
-    if edge || this.error>0.025 || old.contacts!=b.contacts || this.lastDive!=dive {
-        b=old;b.clock=0.0;
+    if edge || !want {
+        this.sweep=();this.stepRate=0.0;this.departure=0.0;this.waitLift=0.0;this.launchZ=pos.z;
     }
-    if this.error>0.025 {
-        // The game may resolve a contact or suppress movement between
-        // callbacks. Reconcile position only. Do not refit velocity to
-        // a slowed animation or extend the line to match the actor.
-        let previous=b.p;
-        b.p=pos;
-        b.solveLimits(previous,planes);
-        b.sampleMotion();
+    // Transfer only a rejected grounded pull. Airborne swings keep the
+    // ordinary solver. Stop taking steps on the same callback as A-up.
+    if want && this.departure==0.0 && actual>c.minLength && this.floorBelow(pos,now)
+       && !native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0x0E3B205C046D5EFD",[ped]) {
+        if resisted || (mag(sensed)<0.08 && actual>old.length-2.0) || (mag(sensed)<2.0 && actual<old.length-0.1 && ask>0.25) {
+            this.waitLift+=period;
+        } else {this.waitLift=0.0;}
+        if this.waitLift>=0.075 {
+            this.departure=period;
+            log("Ground pull / direct / anchor "+old.anchor+" / start "+pos);
+        }
+    }
+    if want && this.departure>0.0 {
+        this.directPull(ped,pos,old,dt,now,stick,dive,planes,actual,period,sensed);
+        return;
+    }
+    let missed=old.motor && actual>old.length+0.00001 && old.length<this.limiter;
+    if missed {
+        old.length=limit(actual,old.length,this.limiter);
+        // Never accumulate powered speed against a rejected shortening.
+        let paid=limit((this.limiter-actual)/period,0.0,c.maximumReelSpeed);
+        old.reelSpeed=limit(old.reelSpeed,0.0,paid);
+        let n=radiusDir(old);
+        if radialSpeed(old)< -paid {old.v=diff(plane(old.v,n),scale(n,paid));}
+    }
+    if this.reaction {
+        // Remove only unsupported velocity along the measured deficit.
+        let lost=diff(old.v,sensed);let axis=unit(lost);
+        old.v=diff(old.v,scale(axis,limit(dot(old.v,axis),0.0,mag(lost))));
+        old.reelSpeed=0.0;
+    }
+    if edge || missed || this.reaction || this.error>0.025 || old.contacts!=b.contacts || this.lastDive!=dive {
+        let previous=old.p;
+        old.p=pos;old.clock=0.0;
+        if !(edge && !want) {old.solveLimits(previous,planes);}
+        old.sampleMotion();b=old;
     }
     this.limiter=old.length;
     if edge {
@@ -974,20 +1082,12 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     }
     let reconciled=if this.error>0.025 {b.p} else {old.p};
     b.setMotor(want,c);
+    if edge && !want {this.limiter=b.length;this.returnRate=0.0;}
     let total=b.fixedCount(dt);
     for j in 0..total {b.advance(c,stick,dive,planes,b.h);}
     let live=b;
     if b.clock>1.0e-10 {live.advance(c,stick,dive,planes,b.clock);}
     live.clock=0.0;
-    if this.reaction {
-        // Model a static reaction to the rejected drive, keeping the same
-        // small contact probe until the character is free to move again.
-        // No discontinuity on A up or RT up. A normal release is untouched.
-        let maxV=limit(mag(before)-c.pullStrength*period,if want {c.pullStrength*0.04} else {0.0},1.0e9);
-        live.v=cap(live.v,maxV);live.sampleMotion();
-        live.a=scale(diff(live.v,before),1.0/period);
-        b=live;
-    }
     if !finite(live.v) || !finite(live.p) {
         log("Invalid body state");this.restore(true);this.enabled=false;return;
     }
@@ -1000,7 +1100,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     let cmd=scale(diff(live.p,reconciled),1.0/dt);
     // Smooth out actor-side delays, only along an overstretched radius.
     // The limited correction is never stored as momentum or passed to RT up.
-    let stretch=limit(actual-old.length,0.0,1.0e4);
+    let stretch=limit(actual-this.limiter,0.0,1.0e4);
     let desired=limit(stretch/(0.12+dt),0.0,6.0);
     this.returnRate=limit(desired,0.0,this.returnRate+dt*25.0);
     if this.returnRate>0.0 {
@@ -1013,6 +1113,12 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     }
     for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
         native("0xF863094301664992",[0,ctl,true]);
+    }
+    this.driveV=cmd;
+    if this.reaction && live.motor {
+        // The chord remains a bounded probe. Commit only observed motion.
+        live.p=pos;live.length=this.limiter;live.v=old.v;live.reelSpeed=0.0;
+        live.sampleMotion();this.live=live;this.sim=live;
     }
     native("0x91692E90E3664484",[ped,cmd]);
     this.renderDt=dt;this.displayLine(ped,pos,now,live,stick,dive,want,planes,cmd);
@@ -1053,7 +1159,7 @@ fn tick() {
     if toggle && now>=this.nextToggle {
         this.nextToggle=now+0.24;this.restore(true);this.enabled=!this.enabled;this.outside=true;
         this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
-        notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to coast"} else {"Highline OFF"});
+        notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
     if !this.enabled {return;}
@@ -1093,6 +1199,12 @@ fn tick() {
             let caught=this.catchUp(this.live,releaseDt,planes);
             if caught!=() && finite(caught.v) {this.live=caught;}
         }
+        if !this.stride && releaseDt>0.0 && this.live.motor {
+            let observed=mag(diff(pos,this.live.anchor));
+            if observed>this.live.length+0.001 && observed>=this.limiter-0.001 {
+                this.live.v=plane(this.live.v,radiusDir(this.live));
+            }
+        }
         this.restore(true);this.rt=false;this.lastPos=pos;
         return;
     }
@@ -1107,7 +1219,7 @@ fn tick() {
     let gaitCheck=!this.live.linked && !want && !native_bool("0xB68DFF497791C813",[ped])
         && ((native_exists("0xE890D75D3AD79003") && native_bool("0xE890D75D3AD79003",[ped]))
          || (native_exists("0xD3F03E97A81BA832") && native_bool("0xD3F03E97A81BA832",[ped])));
-    if gaitCheck || (held && !want && (this.stride || !this.live.linked)) {
+    if gaitCheck || (held && (want || this.stride || !this.live.linked)) {
         this.watchFloor(ped,pos,now);
     } else {this.foot=();this.footJob=0;}
     let axes=this.readMove();let stick=moveDir(this.dir,axes);

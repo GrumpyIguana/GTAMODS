@@ -4,17 +4,19 @@ import json, re, os
 root=Path(__file__).resolve().parent
 modules='settings vec solver contact targeting queries bindings grip hud outdoor adapter'.split()
 def build():
-    text='// Highline Arc 3.3 / game 1794606036 / RhaiHook 0.1.0\n'
+    text='// Highline 4.3 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
     for n in modules:
         text+='\n// ---- '+n+'.rhai ----\n'+(root/(n+'.rhai')).read_text().strip()+'\n'
     names=re.findall(r'^fn (\w+)\(',text,re.M)
     assert len(names)==len(set(names))
     forbidden=['SET_ENTITY_COORDS','SET_ENTITY_HEADING','FREEZE_ENTITY_POSITION','bankEntry(','beginZip(','swingEntry(','zipFraction(','0x294E68AB82610485','0xBA3B9AE430D463F9']
     motion=text.split('// ---- outdoor.rhai ----')[0]+text.split('// ---- adapter.rhai ----')[1]
-    for k in forbidden+['0x53E25C7ADC65CCAE','0xE9500D321E10C3ED']: assert k not in motion,k
-    assert text.count('native("0x53E25C7ADC65CCAE"')==1
+    guarded='native("0x53E25C7ADC65CCAE",[ped,plus(pos,scale(u,step)),true,true,false,0.0]);'
+    assert motion.count(guarded)==1 and 'if step>0.000001 && this.clearStep(ped,pos,u,now,step) {\n        '+guarded in motion
+    for k in forbidden+['0x53E25C7ADC65CCAE','0xE9500D321E10C3ED']: assert k not in motion.replace(guarded,''),k
+    assert text.count('native("0x53E25C7ADC65CCAE"')==2
     assert 'qKey(' not in text and 'resetTrial(' not in text
-    assert text.count('native("0x91692E90E3664484"')==2  # tick or release
+    assert text.count('native("0x91692E90E3664484"')==3  # tick or release
     tokens=set(re.findall(r'0x[0-9A-Fa-f]{16}',text))
     manifest=json.loads((root/'bindings.json').read_text())
     assert tokens==set(manifest)-{'GET_ENTITY_COORDS'}

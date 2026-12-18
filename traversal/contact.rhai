@@ -10,7 +10,7 @@ fn stopIn(v,n) {
 }
 // Clip the whole displacement, not just the end point. A steep approach
 // cannot pass through a thin face whose far side is already behind us.
-fn contacts(oldP,oldV,planes,accel) {
+fn contacts(oldP,oldV,planes,accel,paid) {
     let impacts=0;
     for pass in 0..4 {
         let first=1.01;let normal=zero();
@@ -33,10 +33,18 @@ fn contacts(oldP,oldV,planes,accel) {
     }
     if impacts==0 {return;}
     this.contacts+=impacts;
+    if this.motor && this.length<paid {
+        let achieved=mag(diff(this.p,this.anchor));
+        if achieved>this.length+1.0e-8 {
+            this.length=limit(achieved,this.length,paid);
+            this.reelSpeed=0.0;
+        }
+    }
     this.solveLimits(oldP,planes);
     // A contact can remove energy, but may not create energy by lifting
     // a body to an expanding contact plane or beyond its allowed motion.
     let available=dot(oldV,oldV)+2.0*dot(accel,diff(this.p,oldP));
+    if this.motor && this.length<paid {available=dot(this.v,this.v);}
     if available<0.0 {this.p=oldP;this.v=cap(this.v,mag(oldV));}
     else {this.v=cap(this.v,sqrt(available));}
 }

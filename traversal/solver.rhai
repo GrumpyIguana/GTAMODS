@@ -3,7 +3,7 @@
 fn bodyState(p,v,c) {
     #{p:p,v:v,a:zero(),mass:c.mass,g:vec3(0.0,0.0,-c.gravity),anchor:zero(),
       linked:false,length:0.0,taut:false,tension:0.0,impulse:0.0,contacts:0,
-      radial:zero(),tangent:v,pull:zero(),motor:false,clock:0.0,count:0,h:1.0/c.hz}
+      radial:zero(),tangent:v,pull:zero(),motor:false,reelSpeed:0.0,clock:0.0,count:0,h:1.0/c.hz}
 }
 fn kinetic(b) {0.5*b.mass*dot(b.v,b.v)}
 fn potential(b) {-b.mass*dot(b.g,b.p)}
@@ -17,16 +17,21 @@ fn sampleMotion() {
     this.radial=if this.linked {scale(radiusDir(this),radialSpeed(this))} else {zero()};
     this.tangent=diff(this.v,this.radial);
 }
-fn motorAt(p,anchor,strength) {
-    let ray=diff(anchor,p);let d=mag(ray);
-    if d<1.0e-8 {zero()} else {scale(ray,strength/d)}
-}
 fn setMotor(on,c) {
+    let lock=this.motor && !on && this.linked;
     this.motor=this.linked && on;
-    if !this.motor && this.linked && radialSpeed(this)< -1.0e-8 {
-        this.taut=false;this.tension=0.0;
+    if !this.motor {this.reelSpeed=0.0;this.pull=zero();}
+    if lock {
+        let n=radiusDir(this);let tangent=plane(this.v,n);
+        let d=mag(diff(this.p,this.anchor));
+        let support=dot(this.g,n)+dot(tangent,tangent)/limit(d,0.001,1.0e9);
+        // Intentional gameplay brake. Lock at the attained radius only
+        // when a tensile reaction can support the body. Never push it out.
+        if d>=c.minLength-1.0e-8 && support>=0.0 {
+            this.length=d;this.v=tangent;this.taut=true;
+            this.tension=this.mass*support;this.sampleMotion();
+        } else {this.taut=false;this.tension=0.0;}
     }
-    this.pull=if this.motor {motorAt(this.p,this.anchor,c.pullStrength)} else {zero()};
 }
 fn bindLine(anchor) {
     let d=mag(diff(this.p,anchor));
@@ -46,7 +51,7 @@ fn bindLine(anchor) {
 }
 fn unhook() {
     this.linked=false;this.taut=false;this.tension=0.0;this.impulse=0.0;
-    this.motor=false;this.pull=zero();this.length=0.0;
+    this.motor=false;this.reelSpeed=0.0;this.pull=zero();this.length=0.0;
     this.sampleMotion();this.a=this.g;this.v
 }
 fn fixedCount(dt) {
@@ -59,8 +64,7 @@ fn fixedCount(dt) {
 
 // Constant radius only. Implicit midpoint tangent plus a rotation on the
 // sphere. The work of constant external acceleration equals the change
-// in specific kinetic energy up to midpoint iteration error. Radial motor
-// force reduces passive tension, never supplies a second centripetal push.
+// in specific kinetic energy up to midpoint iteration error.
 fn orbit(n,a,h) {
     let k=0.5*h/this.length;
     let vt=plane(this.v,n);
@@ -75,43 +79,56 @@ fn orbit(n,a,h) {
     this.v=plane(diff(tmp,scale(arm,k*factor*dot(tmp,u))),dest);
     this.p=plus(this.anchor,scale(dest,this.length));
 }
-// A slack body is ballistic under the local acceleration. When the
-// endpoint would leave the sphere, split at the actual crossing and
-// remove only outgoing radial speed. The remaining time belongs to the arc.
-fn integrateLine(a,strength,h) {
+// Rescaling the tangent during the changing-radius drift conserves
+// angular momentum about the hook. Orbit supplies the entire curvature.
+fn wind(n,a,h,start,finish,speed) {
+    // Two external half-kicks around a torque-free drift. For linear
+    // radius change the integral of 1/r^2 is h/(start*finish).
+    let u=plane(plus(this.v,scale(a,0.5*h)),n);
+    let speedT=mag(u);let angle=h*speedT/finish;
+    let dest=n;let tangent=u;
+    if speedT>1.0e-10 {
+        dest=plus(scale(n,cos(angle)),scale(u,sin(angle)/speedT));
+        tangent=diff(scale(u,cos(angle)),scale(n,speedT*sin(angle)));
+    }
+    this.length=finish;this.p=plus(this.anchor,scale(dest,finish));
+    this.v=plus(scale(tangent,start/finish),scale(plane(a,dest),0.5*h));
+    this.v=diff(this.v,scale(dest,speed));
+}
+fn integrateLine(a,c,h) {
     let n=radiusDir(this);let r=diff(this.p,this.anchor);
     let d=mag(r);let l=this.length;
     let radial=dot(this.v,n);
-    if d>=l-1.0e-9 && radial>= -1.0e-10 {
-        if radial>0.0 {
-            this.v=diff(this.v,scale(n,radial));this.impulse=this.mass*radial;
-        }
-        if dot(a,n)+dot(this.v,this.v)/l>=strength {
-            this.orbit(n,a,h);return;
-        }
+    let speed=this.reelSpeed;
+    let next=if this.motor {limit(speed+c.reelAcceleration*h,0.0,c.maximumReelSpeed)} else {0.0};
+    let finish=limit(l-next*h,limit(c.minLength,0.0,l),l);
+    if finish<=c.minLength {next=0.0;}
+    let rate=(l-finish)/h;
+    let accel=limit((next-speed)/h,0.0,c.reelAcceleration);
+    this.reelSpeed=next;
+    let vt=plane(this.v,n);
+    if d>=l-1.0e-9 && radial>= -speed-1.0e-7 && dot(a,n)+dot(vt,vt)/l+accel>=0.0 {
+        if radial>0.0 {this.impulse=this.mass*radial;}
+        if finish<l {this.wind(n,a,h,l,finish,next);}
+        else {this.v=vt;this.orbit(n,a,h);}
+        return;
     }
-    let net=plus(a,this.pull);
-    let p1=ballistic(this.p,this.v,net,h);
-    if mag(diff(p1,this.anchor))<=l {
-        // Velocity Verlet for the central motor. Both half impulses lie
-        // along their instantaneous radii, preserving angular momentum.
-        let last=if strength>0.0 {motorAt(p1,this.anchor,strength)} else {zero()};
-        this.v=plus(this.v,scale(plus(a,scale(plus(this.pull,last),0.5)),h));
-        this.p=p1;return;
+    // True slack. Intersect the ballistic path with the contracting sphere.
+    let p1=ballistic(r,this.v,a,h);
+    if mag(p1)<=finish {
+        this.p=plus(this.anchor,p1);this.v=plus(this.v,scale(a,h));
+        this.length=finish;return;
     }
     let lo=0.0;let hi=h;
     for j in 0..29 {
-        let mid=0.5*(lo+hi);let q=ballistic(r,this.v,net,mid);
-        if dot(q,q)>l*l {hi=mid;} else {lo=mid;}
+        let mid=0.5*(lo+hi);let q=ballistic(r,this.v,a,mid);
+        let bound=l-rate*mid;
+        if dot(q,q)>bound*bound {hi=mid;} else {lo=mid;}
     }
-    n=unit(ballistic(r,this.v,net,hi));
-    this.p=plus(this.anchor,scale(n,l));
-    let last=scale(n,-strength);
-    this.v=plus(this.v,scale(plus(a,scale(plus(this.pull,last),0.5)),hi));
-    let out=limit(dot(this.v,n),0.0,1.0e30);
-    this.impulse+=this.mass*out;
-    this.v=diff(this.v,scale(n,out));
-    if h-hi>1.0e-10 {this.orbit(n,a,h-hi);}
+    n=unit(ballistic(r,this.v,a,hi));
+    this.v=plus(this.v,scale(a,hi));
+    this.impulse=this.mass*limit(dot(this.v,n)+rate,0.0,1.0e30);
+    this.wind(n,a,h-hi,l-rate*hi,finish,next);
 }
 fn loads(c,stick,dive) {
     let a=this.g;
@@ -126,31 +143,23 @@ fn advance(c,stick,dive,planes,h) {
     let oldP=this.p;let oldV=this.v;
     this.impulse=0.0;this.tension=0.0;this.taut=false;
     let a=this.loads(c,stick,dive);
-    this.setMotor(this.motor,c);
-    let net=plus(a,this.pull);
-    if this.linked {
-        this.integrateLine(a,if this.motor {c.pullStrength} else {0.0},h);
-    } else {
-        this.p=ballistic(this.p,this.v,a,h);
-        this.v=plus(this.v,scale(a,h));
-    }
-    if planes.len()>0 {this.contacts(oldP,oldV,planes,net);}
-    // Ratchet only AFTER resolving the actual displacement and contacts.
-    // The floor limits reel length, not the body's freedom inside the ball.
-    if this.linked {
-        let d=mag(diff(this.p,this.anchor));
-        if this.motor && d<this.length && this.length>c.minLength {
-            this.length=limit(d,c.minLength,this.length);
-        }
-        this.setMotor(this.motor,c);
-        let n=radiusDir(this);let vr=dot(this.v,n);
-        this.taut=d>=this.length-1.0e-8 && (vr>= -1.0e-8 || this.motor);
-        if this.taut && vr>= -1.0e-8 {
-            let tension=dot(plus(a,this.pull),n)+dot(plane(this.v,n),plane(this.v,n))/this.length;
-            this.tension=this.mass*limit(tension,0.0,1.0e30);
-            if tension<0.0 {this.taut=false;}
-        }
-    }
+    let paid=this.length;let prior=this.reelSpeed;
+    this.pull=zero();
+    if this.linked {this.integrateLine(a,c,h);}
+    else {this.p=ballistic(this.p,this.v,a,h);this.v=plus(this.v,scale(a,h));}
+    if planes.len()>0 {this.contacts(oldP,oldV,planes,a,paid);}
     this.sampleMotion();
+    if this.linked {
+        let n=radiusDir(this);
+        let load=dot(a,n)+dot(this.tangent,this.tangent)/this.length;
+        if this.motor {load+=limit((this.reelSpeed-prior)/h,0.0,c.reelAcceleration);}
+        this.taut=mag(diff(this.p,this.anchor))>=this.length-1.0e-8
+            && radialSpeed(this)>= -this.reelSpeed-1.0e-7 && load>=0.0;
+        if this.taut {
+            this.tension=this.mass*load;
+            // Diagnostic only. The winch never adds a second force.
+            if this.motor && this.reelSpeed>0.0 {this.pull=scale(n,-load);}
+        }
+    }
     this.a=scale(diff(this.v,oldV),1.0/h);this.count+=1;
 }

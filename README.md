@@ -1,12 +1,12 @@
 # Highline | GTAMODS
 
-Web traversal for an offline, single-player Swing profile. **Arc 3.3** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
+Web traversal for an offline, single-player Swing profile. **Highline 4.3** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
 
 ## Play
 
 Use your existing compatible setup (game build 1794606036, Highline's RhaiHook 0.1.0 with the Silk renderer). Back up your script outside the scripts directory. With the game closed, put only `scripts/highline.rhai` in `mods/RhaiHook/scripts`. Keep the existing display loader and launcher. No game files or saves are included.
 
-The 3.3 startup checks for the configured penthouse start and verifies the outdoor terrace before moving the character. If it stays off, toggle it outdoors.
+The 4.3 startup checks for the configured penthouse start and verifies the outdoor terrace before moving the character. If it stays off, toggle it outdoors.
 
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The 3.3 startup checks for the configured penthouse start and verifies the outdo
 | Dive | LB | C |
 | Debug overlay | RB + D-pad Down | F7 |
 
-For a first swing, pick a high solid ledge, move sideways, then pull briefly. In 3.3, inward motion can leave slack until the rope catches.
+For a first swing, pick a high solid ledge, move sideways, then pull briefly. Hold A to reel toward the original hit at up to 8 m/s. If the game blocks a grounded pull, Highline uses short collision-checked steps. Release A to lock the rope length and swing.
 
 ## Rebuild
 
@@ -30,7 +30,7 @@ python build.py --check
 python build.py --experimental
 ```
 
-The first command checks that `build/3.3/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
+The first command checks that `build/4.3/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
 
 **Experimental v49** adds passive slack take-up, bounded redirection, radial braking, wrist targeting and movement diagnostics. It omits the terrace startup. The unassisted settings remain available in the intermediate v49 script. Ground launches can stall or tumble. Wall recovery and hand alignment vary. The experimental output has passed script checks. Live trials used an instrumented test driver. Development is paused.
 

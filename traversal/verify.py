@@ -10,7 +10,7 @@ for script in ['build.py','tests/mocks.py','tests/bind.py']:
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 core='tests/vec vec settings contact solver '
 suites={'parse':'highline'}
-for n in ['core','mandatory','contact','forces']:
+for n in ['core','mandatory','contact','forces','winch']:
     suites[n]=core+'tests/'+n
 suites.update({'target':core+'targeting tests/target','sensors':core+'targeting mockSensors tests/sensors','hud':core+'targeting hud tests/hud'})
 for n in ['adapter','lifecycle','chain']:

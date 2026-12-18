@@ -2,7 +2,7 @@ fn vec3(x,y,z) {#{x:x,y:y,z:z}}
 fn entity(x) {x}
 fn player() {1}
 fn valid_actor() {true}
-fn joaat(t) {if t=="INPUT_ATTACK" {1} else {2}}
+fn joaat(t) {if t=="INPUT_MOVE_LR" {return 3;} if t=="INPUT_MOVE_UD" {return 4;} if t=="INPUT_JUMP" {return 5;} if t=="INPUT_ATTACK" {1} else {2}}
 fn out() {#{}}
 fn floatout() {0.5}
 fn draw_text(s,x,y) {}
@@ -66,6 +66,10 @@ fn native_int(name,args) {
     throw name;
 }
 fn native(name,args) {
+    if name=="0x53E25C7ADC65CCAE" {
+        if this.panel || mag(diff(args[1],this.pos))>0.270001 || !this.live.linked {throw "unsafe step";}
+        this.steps+=1;this.pos=args[1];return;
+    }
     if name=="0xF863094301664992" {if this.car {throw "blocked vehicle";}return;}
     if name=="0x903113263CD8863E" {
         if args[2]==1 {
@@ -95,7 +99,7 @@ fn frame() {
     this.hostV=plus(this.hostV,scale(g,this.dt));
     this.tick();this.press=[];
 }
-let s=#{pos:zero(),hostV:zero(),time:0.0,dt:0.025,writeAt: -1.0,gravityOn:true,toggles:0,writes:0,
+let s=#{steps:0,pos:zero(),hostV:zero(),time:0.0,dt:0.025,writeAt: -1.0,gravityOn:true,toggles:0,writes:0,
   surface:vec3(0.0,108.0,81.0),normal:vec3(0.0,-1.0,0.0),angle:0.0,heading:0.0,
   missing:"",keys:[],press:[],air:false,car:false,hit:true,occluded:false,status:2,panel:false,wall:zero()};
 s.start();s.frame();s.keys=["PAD_RB","PAD_LEFT"];s.frame();

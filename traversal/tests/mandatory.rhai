@@ -18,15 +18,14 @@ for fps in [30,60,120,144] {
     b.bindLine(zero());let angular=cross(b.p,b.v).z;let energy=kinetic(b)+potential(b);
     b.setMotor(true,c);b.trial(2*fps,fps,c);
     let motorSpeed=mag(b.v);
-    if abs(cross(b.p,b.v).z-angular)>1.0e-6 || abs(mag(b.pull)-30.0)>1.0e-7
-        || b.v.y<40.0 || b.v.z<10.0 || b.length>=100.0 || abs(mag(b.p)-b.length)>1.0e-7
-        || kinetic(b)+potential(b)<=energy {throw ["2",b];}
-    // 3. Zero impulse and unchanged length on A-up, then free gravity.
-    let pre=b.v;let len=b.length;let p=b.p;b.setMotor(false,c);
+    if abs(cross(b.p,b.v).z-angular)>1.0e-6 || abs(radialSpeed(b)+8.0)>1.0e-7
+       || abs(b.length-121.63333333)>0.00001 || abs(mag(b.p)-b.length)>1.0e-7
+       || kinetic(b)+potential(b)<=energy {throw ["2",b];}
+    let pre=b.v;let side=b.tangent;let len=b.length;let p=b.p;b.setMotor(false,c);
     let change=mag(diff(b.v,pre));
-    if change!=0.0 || b.p!=p || !b.linked || b.pull!=zero() {throw "3 edge";}
+    if mag(diff(b.v,side))>1.0e-7 || b.p!=p || !b.linked || b.pull!=zero() || !b.taut {throw "lock edge";}
     b.trial(fps/2,fps,c);
-    if b.taut || b.length!=len || b.tension!=0.0 || mag(diff(b.v,plus(pre,scale(b.g,0.5))))>1.0e-7 {throw ["3 slack",b];}
+    if !b.taut || abs(b.length-len)>0.00001 || b.tension<=0.0 {throw "lock lost";}
     // 4. A high fall onto a diagonal anchor has a nonzero tangent.
     let fall=bodyState(vec3(0.0,0.0,80.0),vec3(0.0,0.0,-26.0),c);
     let line=vec3(12.0,0.0,16.0);let expected=plane(fall.v,unit(line));

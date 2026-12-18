@@ -12,11 +12,11 @@ if error>0.00001 || stretch>1.0e-8 {throw [error,stretch];}
 let a=bodyState(vec3(0.0,0.0,-100.0),zero(),c);
 a.bindLine(zero());a.setMotor(true,c);
 for i in 0..240 {a.advance(c,zero(),false,[],h);}
-if abs(a.v.z-40.38)>1.0e-6 || abs(a.length-59.62)>0.00001 {throw a;}
+if abs(a.v.z-8.0)>1.0e-6 || abs(a.length-86.633333333)>0.00001 {throw a;}
 let left=a.length;let previous=a.v;
-a.setMotor(false,c);if a.v!=previous || a.pull!=zero() {throw "A release";}
+a.setMotor(false,c);if mag(a.v)>1.0e-8 || a.pull!=zero() {throw "A release";}
 a.advance(c,zero(),false,[],h);
-if a.taut || a.length!=left || a.tension!=0.0 || abs(a.v.z-40.38+9.81*h)>1.0e-8 {throw "slack";}
+if !a.taut || abs(a.length-left)>1.0e-8 || abs(a.tension-784.8)>0.001 || abs(a.v.z)>1.0e-8 {throw "lock";}
 let x=bodyState(vec3(5.0,0.0,0.0),vec3(4.0,-2.0,6.0),c);
 x.bindLine(zero());if x.v!=vec3(0.0,-2.0,6.0) {throw "attach impulse";}
 x.p.x=5.4;x.v.x= -4.0;x.solveLimits(vec3(5.0,0.0,0.0),[]);
