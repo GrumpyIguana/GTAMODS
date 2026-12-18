@@ -4,7 +4,7 @@ import json, re, os
 root=Path(__file__).resolve().parent
 modules='settings vec solver contact targeting queries bindings grip hud outdoor adapter'.split()
 def build():
-    text='// Highline 4.4-L4 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
+    text='// Highline 4.4-L5 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
     for n in modules:
         text+='\n// ---- '+n+'.rhai ----\n'+(root/(n+'.rhai')).read_text().strip()+'\n'
     names=re.findall(r'^fn (\w+)\(',text,re.M)
@@ -14,7 +14,7 @@ def build():
     for k in forbidden+['0x53E25C7ADC65CCAE','0xE9500D321E10C3ED']: assert k not in motion,k
     assert text.count('native("0x53E25C7ADC65CCAE"')==1
     assert 'qKey(' not in text and 'resetTrial(' not in text
-    assert text.count('native("0x91692E90E3664484"')==1  # single solver output
+    assert text.count('native("0x91692E90E3664484"')==2  # mutually exclusive drive and RT handoff
     tokens=set(re.findall(r'0x[0-9A-Fa-f]{16}',text))
     manifest=json.loads((root/'bindings.json').read_text())
     assert tokens==set(manifest)-{'GET_ENTITY_COORDS'}

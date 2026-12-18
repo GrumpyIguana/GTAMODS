@@ -10,14 +10,14 @@ root = Path(__file__).resolve().parent
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("--experimental", action="store_true", help="Use v49 with assisted controls")
 args.add_argument("--test", action="store_true", help="Run the Rhai harness")
-args.add_argument("--check", action="store_true", help="Compare 4.4-L4 with the checked-in script")
+args.add_argument("--check", action="store_true", help="Compare 4.4-L5 with the checked-in script")
 opt = args.parse_args()
 if opt.check and opt.experimental:
     args.error("--check is only for the installed build")
 if not __debug__:
     sys.exit("Build validation needs Python assertions enabled")
 
-dest = root / "build" / ("v49" if opt.experimental else "4.4-L4")
+dest = root / "build" / ("v49" if opt.experimental else "4.4-L5")
 shutil.copytree(root / "traversal", dest, dirs_exist_ok=True)
 if opt.experimental:
     shutil.copytree(root / "experimental/v49", dest, dirs_exist_ok=True)

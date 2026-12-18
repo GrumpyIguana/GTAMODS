@@ -25,6 +25,6 @@ let vacuum=c;vacuum.gravity=0.0;
 for dir in [vec3(1.0,0.0,0.0),vec3(0.0,0.0,1.0),unit(vec3(-2.0,1.0,3.0))] {
     let s=bodyState(zero(),zero(),vacuum);s.bindLine(scale(dir,100.0));s.setMotor(true,vacuum);
     for j in 0..240 {s.advance(vacuum,zero(),false,[],h);}
-    if mag(diff(s.v,scale(dir,8.0)))>1.0e-7 || abs(s.length-86.633333333)>1.0e-7 {throw "force bias";}
+    if mag(diff(s.v,scale(dir,c.maximumReelSpeed)))>1.0e-7 || abs(s.length-79.6)>1.0e-7 {throw "force bias";}
 }
 ["bottom, reverse, dive, recatch, three axes",bottom,reverse,impulse]

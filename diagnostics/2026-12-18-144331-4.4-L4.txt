@@ -127,3 +127,84 @@
 [14:50:02.362] [highline.rhai] HL44 summary / RT (-3.04, -906.76, 187.88) A+ 164.9535685 RT- 165.7800095 req (0.10, -0.04, -0.24) delta (1.35, -0.82, -0.11) clearance 0.12916931152343747 airAt  shortfalls 0 driveTicks 0 peakDemand 3.9865323195620794 radialIn 0.1615797134111388 obs (0.16, -0.07, -0.02) dz -0.1119384765625 stalls 0 stallResets 0 task onFoot
 [14:50:02.362] [highline.rhai] HL44 RT- (-14.01, -899.10, 184.26)
 [14:50:02.362] [highline.rhai] Detach / handoff true / velocity (0.16, -0.07, -0.02)
+[14:50:39.554] [highline.rhai] Attach / anchor (-123.38, -907.48, 57.08) / length 104.2796031660186 / incoming (-4.58, 3.42, -0.12) / v (-4.58, 3.42, -0.12)
+[14:50:39.794] [highline.rhai] HL44 A+ (-50.68, -963.04, 9.65) clearance 0.1231916809082031
+[14:50:39.794] [highline.rhai] Motor true / length 104.2796031660186 / v (-4.56, 3.43, -0.15)
+[14:50:39.795] [highline.rhai] HL44 demand 0.5969800055027008 radialIn 0.0 request (-4.59, 3.44, -0.36) prevReq (-4.58, 3.42, -0.12) observedPrev (0.00, 0.00, 0.00) speedBefore 5.704973220825195 speedAfter 5.745944023132324 task run physics true dz 0.0 stallSec 0.0
+[14:50:40.250] [highline.rhai] HL44 demand 3.0607495740851443 radialIn 2.4900975734790842 request (-2.21, 1.65, -0.03) prevReq (-2.62, 1.96, -0.53) observedPrev (-2.18, 1.64, 0.17) speedBefore 2.5606119632720947 speedAfter 2.759644031524658 task onFoot physics true dz -0.05503654479980469 stallSec 0.0
+[14:50:40.666] [highline.rhai] HL44 demand 2.1032606541214784 radialIn 1.002777882807182 request (-0.95, 0.70, -0.44) prevReq (-0.92, 0.69, -0.12) observedPrev (-0.91, 0.68, 0.01) speedBefore 1.1291184425354004 speedAfter 1.2589706182479858 task onFoot physics true dz -0.04109764099121094 stallSec 0.0
+[14:50:40.963] [highline.rhai] HL44 summary / RT (-123.38, -907.48, 57.08) A+ 203.212335 A-/RT- 204.3815407 req (-0.57, 0.42, -0.50) delta (-2.16, 1.62, -0.04) clearance 0.1231916809082031 airAt  shortfalls 0 driveTicks 0 peakDemand 4.038714095950126 radialIn 0.4254105116730579 obs (-0.36, 0.27, 0.05) dz -0.036426544189453125 stalls 0 stallResets 0 task onFoot
+[14:50:40.963] [highline.rhai] HL44 RT- (-52.84, -961.41, 9.62)
+[14:50:40.963] [highline.rhai] Detach / handoff true / velocity (-0.36, 0.27, 0.05)
+[14:50:42.999] [highline.rhai] Attach / anchor (-132.64, -910.78, 63.10) / length 102.0858360545202 / incoming (-6.22, 1.84, 1.87) / v (-6.22, 1.84, 1.87)
+[14:50:45.324] [highline.rhai] HL44 A+ (-63.78, -957.90, 9.58) clearance 
+[14:50:45.324] [highline.rhai] Motor true / length 102.0858360545202 / v (-0.04, 0.01, -0.24)
+[14:50:45.325] [highline.rhai] HL44 demand 0.5621559917926788 radialIn 0.0 request (-0.04, 0.01, -0.38) prevReq (-0.04, 0.01, -0.13) observedPrev (0.00, 0.00, 0.00) speedBefore 0.05189957842230797 speedAfter 0.38467875123023987 task onFoot physics true dz 0.0 stallSec 0.0
+[14:50:45.561] [highline.rhai] HL44 summary / RT (-132.64, -910.78, 63.10) A+ 208.7419486 A- 208.9798349 req (-0.17, 0.01, -1.09) delta (-0.01, 0.00, 0.01) clearance  airAt  shortfalls 0 driveTicks 0 peakDemand 2.1959679523934748 radialIn -0.19810552855516078 obs (-0.02, 0.01, -0.40) dz 0.005096435546875 stalls 0 stallResets 0 task onFoot
+[14:50:45.562] [highline.rhai] Motor false / length 99.1281198408812 / v (-0.16, 0.10, -0.29)
+[14:50:45.989] [highline.rhai] HL44 A+ (-63.79, -957.90, 9.58) clearance 
+[14:50:45.989] [highline.rhai] Motor true / length 99.1281198408812 / v (-0.01, 0.00, -0.01)
+[14:50:45.990] [highline.rhai] HL44 demand 0.5115419998764992 radialIn 0.0 request (-0.10, 0.07, -0.06) prevReq (-0.19, 0.13, -0.50) observedPrev (0.00, 0.00, 0.00) speedBefore 0.011213855817914009 speedAfter 0.1341986358165741 task onFoot physics true dz 0.0 stallSec 0.0
+[14:50:46.123] [highline.rhai] HL44 summary / RT (-132.64, -910.78, 63.10) A+ 209.4070587 A- 209.541534 req (-0.29, 0.17, 0.18) delta (-0.00, 0.00, 0.02) clearance  airAt  shortfalls 1 driveTicks 0 peakDemand 1.0635460168123245 radialIn 0.16524844615642853 obs (-0.01, 0.00, 0.29) dz 0.023443222045898438 stalls 1 stallResets 0 task onFoot
+[14:50:46.123] [highline.rhai] Motor false / length 99.10950911118753 / v (0.10, -0.07, 0.20)
+[14:50:46.148] [highline.rhai] HL44 A+ (-63.79, -957.90, 9.61) clearance 
+[14:50:46.148] [highline.rhai] Motor true / length 99.10950911118753 / v (0.00, -0.01, 0.01)
+[14:50:46.149] [highline.rhai] HL44 demand 0.5057059973478317 radialIn 0.0 request (-0.14, 0.09, -0.00) prevReq (0.05, -0.04, 0.10) observedPrev (0.00, 0.00, 0.00) speedBefore 0.17920634150505066 speedAfter 0.17115142941474915 task still physics true dz 0.0 stallSec 0.0
+[14:50:46.592] [highline.rhai] HL44 demand 5.435012094676495 radialIn 0.6260710808820138 request (-3.59, 2.35, 2.88) prevReq (-3.15, 2.04, 2.71) observedPrev (-0.34, 0.15, 0.59) speedBefore 0.44256773591041565 speedAfter 5.166322231292725 task onFoot physics true dz 0.3975353240966797 stallSec 0.41385110294818883
+[14:50:47.001] [highline.rhai] HL44 demand 4.303844049572945 radialIn 0.7393707638690434 request (-2.49, 1.67, 2.79) prevReq (-2.22, 1.48, 2.27) observedPrev (-0.15, 0.07, 1.12) speedBefore 1.128197431564331 speedAfter 4.098535537719727 task onFoot physics true dz 0.3930778503417969 stallSec 0.8212532057762147
+[14:50:47.413] [highline.rhai] HL44 demand 0.5519799888134003 radialIn -1.4867596454984944 request (-2.16, 1.45, -1.57) prevReq (-1.84, 1.22, -1.48) observedPrev (-0.13, 0.06, -2.99) speedBefore 2.99587082862854 speedAfter 3.0319535732269287 task air physics true dz 0.6548357009887695 stallSec 0.19593840138614177
+[14:50:47.896] [highline.rhai] HL44 demand 1.658155147815918 radialIn 1.083119151080822 request (-0.34, 0.44, 1.44) prevReq (-0.46, 0.34, 3.03) observedPrev (-0.19, 0.28, 1.53) speedBefore 1.0447397232055664 speedAfter 1.539230465888977 task air physics true dz 0.8613386154174805 stallSec 0.0
+[14:50:48.333] [highline.rhai] HL44 demand 1.4745866929798528 radialIn 0.8638927017956182 request (-1.28, 0.94, 1.91) prevReq (-1.54, 1.05, 1.72) observedPrev (-0.18, 0.12, 1.27) speedBefore 1.1341520547866821 speedAfter 2.4830322265625 task walk physics true dz 0.3528165817260742 stallSec 0.4377036004215479
+[14:50:48.737] [highline.rhai] HL44 demand 0.6198659911751747 radialIn -0.8505305777798446 request (-1.23, 0.89, -1.01) prevReq (-0.92, 0.69, -0.82) observedPrev (-0.07, 0.10, -1.76) speedBefore 1.760058045387268 speedAfter 1.8238310813903809 task air physics true dz 0.6446914672851563 stallSec 0.14546890184283257
+[14:50:49.139] [highline.rhai] HL44 demand 1.4438612464006835 radialIn 0.871195242100566 request (-0.76, 0.64, 1.51) prevReq (-0.99, 0.73, 1.68) observedPrev (-0.17, 0.17, 1.25) speedBefore 1.1286510229110718 speedAfter 1.8051317930221558 task onFoot physics true dz 0.4420003890991211 stallSec 0.5475293044596911
+[14:50:49.567] [highline.rhai] HL44 demand 0.5987880006432533 radialIn -0.20538057591680395 request (-0.62, 0.54, -0.59) prevReq (-0.53, 0.47, -0.50) observedPrev (-0.17, 0.22, -0.79) speedBefore 0.8401494026184082 speedAfter 1.008878231048584 task onFoot physics true dz 0.5882062911987305 stallSec 0.25539640317857265
+[14:50:49.593] [highline.rhai] HL44 summary / RT (-132.64, -910.78, 63.10) A+ 209.5662759 A- 213.0109876 req (-0.40, 0.24, 6.46) delta (-0.62, 0.47, 0.56) clearance  airAt 1.0681955000000016 shortfalls 86 driveTicks 20 peakDemand 6.44631203263998 radialIn -0.23949596900192693 obs (-0.17, 0.22, -0.85) dz 0.5648107528686523 stalls 5 stallResets 0 task onFoot
+[14:50:49.593] [highline.rhai] Motor false / length 98.12561801530185 / v (-0.33, 0.34, -0.72)
+[14:50:49.620] [highline.rhai] HL44 RT- (-64.42, -957.42, 10.15)
+[14:50:49.620] [highline.rhai] Detach / handoff true / velocity (-0.17, 0.23, -1.03)
+[14:50:54.864] [highline.rhai] Attach / anchor (-177.30, -1053.59, 7.18) / length 126.06638941664204 / incoming (-4.17, -3.91, -0.13) / v (-4.17, -3.91, -0.13)
+[14:50:55.501] [highline.rhai] HL44 A+ (-88.53, -969.01, 9.69) clearance 0.1036470794677734
+[14:50:55.502] [highline.rhai] Motor true / length 126.06638941664204 / v (-3.16, -3.03, 0.34)
+[14:50:55.503] [highline.rhai] HL44 demand 0.5054239928722382 radialIn 0.0 request (-3.16, -3.03, 0.22) prevReq (-4.17, -3.91, -0.13) observedPrev (0.00, 0.00, 0.00) speedBefore 4.392816543579102 speedAfter 4.383889675140381 task run physics true dz 0.0 stallSec 0.0
+[14:50:55.964] [highline.rhai] HL44 demand 2.6923776183275896 radialIn 2.135767615213843 request (-1.54, -1.48, -0.24) prevReq (-1.75, -1.69, -0.53) observedPrev (-1.54, -1.48, -0.10) speedBefore 2.0460739135742188 speedAfter 2.147423505783081 task onFoot physics true dz -0.02892303466796875 stallSec 0.0
+[14:50:56.337] [highline.rhai] HL44 summary / RT (-177.30, -1053.59, 7.18) A+ 218.920171 A-/RT- 219.7553164 req (-0.85, -0.82, -0.49) delta (-1.43, -1.37, -0.09) clearance 0.1036470794677734 airAt  shortfalls 0 driveTicks 0 peakDemand 4.221016946010752 radialIn 1.1370300257032244 obs (-0.82, -0.79, -0.09) dz -0.08615875244140625 stalls 0 stallResets 0 task onFoot
+[14:50:56.337] [highline.rhai] HL44 RT- (-89.96, -970.38, 9.60)
+[14:50:56.337] [highline.rhai] Detach / handoff true / velocity (-0.82, -0.79, -0.09)
+[14:51:04.275] [highline.rhai] Attach / anchor (-157.98, -1073.16, 26.06) / length 89.01336560531053 / incoming (-2.84, -4.84, -0.19) / v (-2.84, -4.84, -0.19)
+[14:51:04.721] [highline.rhai] HL44 A+ (-114.62, -1000.08, 9.31) clearance 0.10969146728515622
+[14:51:04.722] [highline.rhai] Motor true / length 89.01336560531053 / v (-2.62, -4.47, -0.12)
+[14:51:04.722] [highline.rhai] HL44 demand 0.5063020065426826 radialIn 0.0 request (-2.62, -4.47, -0.27) prevReq (-2.84, -4.84, -0.19) observedPrev (0.00, 0.00, 0.00) speedBefore 5.180960655212402 speedAfter 5.190949440002441 task run physics true dz 0.0 stallSec 0.0
+[14:51:05.140] [highline.rhai] HL44 demand 1.89348269811119 radialIn 1.4513687100097077 request (-0.80, -1.37, -0.63) prevReq (-0.86, -1.47, -1.00) observedPrev (-0.80, -1.37, -0.53) speedBefore 1.672044038772583 speedAfter 1.7090868949890137 task onFoot physics true dz -0.15967178344726563 stallSec 0.0
+[14:51:05.541] [highline.rhai] HL44 demand 1.761973311255837 radialIn 0.7884848604083299 request (-0.44, -0.75, -0.44) prevReq (-0.44, -0.75, -0.21) observedPrev (-0.41, -0.70, -0.04) speedBefore 0.8135183453559875 speedAfter 0.9727235436439514 task onFoot physics true dz -0.2169475555419922 stallSec 0.0
+[14:51:05.960] [highline.rhai] HL44 demand 1.3500208819371928 radialIn 0.43886400078517074 request (-0.24, -0.40, -0.47) prevReq (-0.24, -0.40, -0.24) observedPrev (-0.23, -0.39, -0.02) speedBefore 0.45257097482681274 speedAfter 0.6607722640037537 task onFoot physics true dz -0.23337745666503906 stallSec 0.0
+[14:51:06.380] [highline.rhai] HL44 demand 1.004927400020868 radialIn 0.04274805236061678 request (-0.03, -0.05, -0.34) prevReq (-0.03, -0.05, -0.11) observedPrev (-0.02, -0.04, 0.01) speedBefore 0.04241570830345154 speedAfter 0.3453916609287262 task still physics true dz -0.2473468780517578 stallSec 0.0
+[14:51:06.827] [highline.rhai] HL44 demand 0.8889539912343025 radialIn 0.049433487822717156 request (-0.02, -0.04, -0.63) prevReq (-0.02, -0.03, -0.39) observedPrev (-0.02, -0.03, 0.09) speedBefore 0.14352357387542725 speedAfter 0.6274283528327942 task walk physics true dz -0.2622203826904297 stallSec 0.0
+[14:51:07.245] [highline.rhai] HL44 demand 0.9320079907774925 radialIn 0.02746532251449051 request (-0.01, -0.01, -0.46) prevReq (-0.00, -0.01, -0.20) observedPrev (-0.01, -0.01, 0.07) speedBefore 0.12291615456342697 speedAfter 0.45531463623046875 task still physics true dz -0.25736427307128906 stallSec 0.0
+[14:51:07.663] [highline.rhai] HL44 demand 1.37868322599 radialIn 0.031094899041342813 request (-0.01, -0.02, -0.66) prevReq (-0.01, -0.02, -0.41) observedPrev (-0.01, -0.02, 0.07) speedBefore 0.12228291481733322 speedAfter 0.6580873727798462 task walk physics true dz -0.2623271942138672 stallSec 0.0
+[14:51:08.103] [highline.rhai] HL44 demand 2.2854704764765126 radialIn 0.02419227003243739 request (-0.01, -0.02, -1.13) prevReq (-0.01, -0.01, -0.85) observedPrev (-0.02, -0.04, -0.12) speedBefore 0.07815301418304443 speedAfter 1.1265408992767334 task walk physics true dz -0.26200103759765625 stallSec 0.0
+[14:51:08.403] [highline.rhai] HL44 summary / RT (-157.98, -1073.16, 26.06) A+ 228.1392331 A- 231.8214737 req (-0.01, -0.03, -0.57) delta (-1.05, -1.79, -0.27) clearance 0.10969146728515622 airAt  shortfalls 0 driveTicks 0 peakDemand 3.773701973259448 radialIn 0.02472247607912572 obs (-0.01, -0.02, 0.02) dz -0.26679039001464844 stalls 0 stallResets 0 task walk
+[14:51:08.403] [highline.rhai] Motor false / length 84.61563428613869 / v (-0.07, -0.12, -0.66)
+[14:51:08.425] [highline.rhai] HL44 RT- (-115.67, -1001.88, 9.04)
+[14:51:08.425] [highline.rhai] Detach / handoff true / velocity (-0.01, -0.01, -0.09)
+[14:51:16.895] [highline.rhai] Attach / anchor (-278.54, -979.34, 27.34) / length 140.22058300500032 / incoming (-6.68, 1.47, -0.04) / v (-6.68, 1.47, -0.04)
+[14:51:17.141] [highline.rhai] HL44 A+ (-151.15, -1030.08, 7.72) clearance 0.11740001678466794
+[14:51:17.142] [highline.rhai] Motor true / length 140.22058300500032 / v (-6.33, 3.05, -0.06)
+[14:51:17.142] [highline.rhai] HL44 demand 0.534370020031929 radialIn 0.0 request (-6.32, 3.09, -0.21) prevReq (-6.68, 1.47, -0.04) observedPrev (0.00, 0.00, 0.00) speedBefore 7.030506610870361 speedAfter 7.0385284423828125 task sprint physics true dz 0.0 stallSec 0.0
+[14:51:17.561] [highline.rhai] HL44 demand 3.038910621461426 radialIn 2.5776186153860436 request (-2.38, 1.18, -0.38) prevReq (-2.80, 1.40, -0.60) observedPrev (-2.38, 1.18, -0.27) speedBefore 2.667254686355591 speedAfter 2.6806156635284424 task onFoot physics true dz -0.12807321548461914 stallSec 0.0
+[14:51:17.971] [highline.rhai] HL44 demand 2.416559830900707 radialIn 0.8882368610136572 request (-0.87, 0.51, -0.71) prevReq (-0.87, 0.51, -0.48) observedPrev (-0.80, 0.47, -0.11) speedBefore 0.9296942353248596 speedAfter 1.2338511943817139 task onFoot physics true dz -0.17110824584960938 stallSec 0.0
+[14:51:17.994] [highline.rhai] HL44 summary / RT (-278.54, -979.34, 27.34) A+ 240.5591239 A- 241.4118979 req (-0.87, 0.51, -0.71) delta (-2.38, 1.22, -0.18) clearance 0.11740001678466794 airAt  shortfalls 0 driveTicks 0 peakDemand 5.3433440276344895 radialIn 0.8309880218339705 obs (-0.77, 0.46, -0.27) dz -0.1774005889892578 stalls 0 stallResets 0 task onFoot
+[14:51:17.994] [highline.rhai] Motor false / length 135.9080038998037 / v (-0.00, 0.15, -0.39)
+[14:51:18.018] [highline.rhai] HL44 RT- (-153.55, -1028.85, 7.54)
+[14:51:18.018] [highline.rhai] Detach / handoff true / velocity (-0.73, 0.43, -0.10)
+[14:51:30.622] [highline.rhai] Attach / anchor (-235.15, -1063.31, 3.59) / length 22.05595293968024 / incoming (-3.92, -4.12, -0.19) / v (-3.92, -4.12, -0.19)
+[14:51:30.646] [highline.rhai] HL44 RT- (-218.49, -1049.24, 5.79)
+[14:51:30.646] [highline.rhai] Detach / handoff true / velocity (-3.92, -4.12, -0.19)
+[14:51:31.315] [highline.rhai] Attach / anchor (-237.06, -1066.51, 3.35) / length 21.74076312937778 / incoming (-2.95, -4.88, -0.24) / v (-2.95, -4.88, -0.24)
+[14:51:31.729] [highline.rhai] HL44 A+ (-221.92, -1054.26, 5.53) clearance 0.11288246154785153
+[14:51:31.729] [highline.rhai] Motor true / length 21.74076312937778 / v (-1.71, -5.06, -0.27)
+[14:51:31.729] [highline.rhai] HL44 demand 0.5341140180826187 radialIn 0.0 request (-1.65, -5.13, -0.39) prevReq (-2.95, -4.88, -0.24) observedPrev (0.00, 0.00, 0.00) speedBefore 5.342609405517578 speedAfter 5.400313377380371 task run physics true dz 0.0 stallSec 0.0
+[14:51:32.130] [highline.rhai] HL44 demand 2.491643509087874 radialIn 1.933559520361735 request (-0.73, -2.24, -0.40) prevReq (-0.80, -2.49, -0.60) observedPrev (-0.73, -2.24, -0.26) speedBefore 2.3726792335510254 speedAfter 2.3896591663360596 task onFoot physics true dz -0.17532014846801758 stallSec 0.0
+[14:51:32.546] [highline.rhai] HL44 summary / RT (-237.06, -1066.51, 3.35) A+ 255.1468789 A- 255.9639756 req (-0.38, -1.14, -0.30) delta (-0.66, -2.01, -0.25) clearance 0.11288246154785153 airAt  shortfalls 0 driveTicks 0 peakDemand 4.205902069807052 radialIn 0.9245579582497185 obs (-0.37, -1.08, -0.04) dz -0.24510955810546875 stalls 0 stallResets 0 task onFoot
+[14:51:32.546] [highline.rhai] Motor false / length 20.190421288818342 / v (-0.37, -1.08, -0.04)
+[14:51:32.572] [highline.rhai] HL44 RT- (-222.58, -1056.30, 5.28)
+[14:51:32.572] [highline.rhai] Detach / handoff true / velocity (-0.35, -1.00, -0.06)

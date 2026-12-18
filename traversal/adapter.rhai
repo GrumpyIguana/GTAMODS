@@ -33,15 +33,28 @@ fn wipeQueries() {
 fn clearPose() {
     this.lead=0;this.armForward=();this.palmLocal=();this.skipBone=false;
 }
+fn pullObservation(pos,obs,air) {
+    if this.attempt==() {return;}
+    let d=this.attempt;
+    d.obs=obs;d.radial=dot(obs,unit(diff(d.hit,pos)));
+    if d.radial>d.fast {d.fast=d.radial;}
+    if pos.z-d.p.z>d.rise {d.rise=pos.z-d.p.z;}
+    if air && !d.wasAir {
+        d.transitions+=1;
+        if d.before==() {d.before=this.demand;d.awaiting=true;}
+    }
+    d.wasAir=air;this.attempt=d;
+}
 fn finishPull(pos,reason) {
     if this.attempt==() {return;}
     let d=this.attempt;
-    let row="HL44 summary / RT "+d.hit+" A+ "+d.at+" "+reason+" "+seconds();
-    row+=" req "+d.req+" delta "+diff(pos,d.p)+" clearance "+d.gap+" airAt "+d.airAt;
-    row+=" shortfalls "+d.blocked+" driveTicks "+d.assisted+" peakDemand "+d.peak;
-    row+=" radialIn "+d.radial+" obs "+d.obs+" dz "+(pos.z-d.p.z);
-    log(row+" stalls "+d.stalls+" stallResets 0 task "+d.task);
-    this.attempt=();
+    let row="HL45 pull / "+reason+" start "+d.initial+" final "+this.paid+" min "+this.paid;
+    row+=" retracted "+(d.initial-this.paid)+" peakTarget "+d.peak+" peakIn "+d.fast;
+    row+=" takeoffBefore "+d.before+" after "+d.after+" airborneTransitions "+d.transitions;
+    row+=" horizontal "+mag(horizontal(diff(pos,d.p)))+" rise "+d.rise+" outgoing "+d.obs;
+    row+=" shortfalls "+d.blocked+" stalls "+d.stalls+" groundTicks "+d.assisted;
+    log(row+" resets 1 reason "+reason);
+    this.attempt=();this.demand=0.0;
 }
 fn start() {
     this.attempt=();
@@ -73,12 +86,12 @@ fn start() {
     }
     for k in ["PAD_RB","PAD_LEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.ready=true;
-    notify("Highline Arc 4.4-L4 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
-    log("Highline 4.4-L4 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
+    notify("Highline Arc 4.4-L5 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
+    log("Highline 4.4-L5 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
 }
 fn restore(release) {
     if this.owner==() {return;}
-    this.finishPull(this.live.p,"stop");
+    this.finishPull(this.seatedAt,"stop");
     let who=this.owner;
     let b=this.live;
     let v=b.unhook();
@@ -86,6 +99,8 @@ fn restore(release) {
     // invalid gameplay transitions. No global physics changes.
     if !this.stride && native_bool("0xD1F0E9882BD42914",[who]) {
         native("0x5EF7C058F31248D7",[who,true]);
+        // Reassert the measured exit velocity after returning gravity ownership.
+        if release && this.exitReady && finite(v) {native("0x91692E90E3664484",[who,v]);}
         if this.brace {native("0xA95AB1D54ED7C88F",[who,true]);}
     }
     this.stride=false;this.owner=();this.live=b;this.sim=b;
@@ -129,7 +144,7 @@ fn latch(ped,pos,hit,now) {
     this.clearPose();this.wipeQueries();
     this.seatedAt=pos;this.paid=b.length;this.plan=b.length;this.driveV=b.v;
     this.demand=0.0;this.groundedDrive=false;this.stall=0.0;this.expected=pos;
-    this.owner=ped;this.brace=false;
+    this.owner=ped;this.brace=false;this.exitReady=false;this.achieved=0.0;
     // An inward run or a supported standing start can leave the line unloaded.
     // Keep the game's gait, gravity and controls until the line engages.
     let resting=mag(this.incoming)<0.36;
@@ -153,6 +168,11 @@ fn observeFree(ped,pos,dt) {
     if this.interval>dt {dt=this.interval;}
     let measured=scale(diff(pos,this.lastPos),1.0/dt);
     this.incoming=measured;
+    // Centered free-flight chord to endpoint velocity. Ignore flat or
+    // disturbed samples instead of adding gravity a second time on chains.
+    if this.freeAge>=0.22 && native_bool("0xB68DFF497791C813",[ped]) && measured.z< -0.5 {
+        this.incoming=plus(measured,scale(this.live.g,0.5*dt));
+    }
     if native_exists("0x0E3B205C046D5EFD") && native_exists("0x5ACC207E04945AEF")
        && native_bool("0x0E3B205C046D5EFD",[ped]) && !native_bool("0xB68DFF497791C813",[ped]) {
         this.incoming=fallSpeed(measured,native_float("0x5ACC207E04945AEF",[ped]));
@@ -170,6 +190,7 @@ fn observeFree(ped,pos,dt) {
 fn settleCable(b,pos,period) {
     let d=mag(diff(pos,b.anchor));
     this.presentation=scale(diff(pos,this.seatedAt),1.0/period);
+    this.achieved=-dot(this.presentation,unit(diff(pos,b.anchor)));
     let gap=mag(diff(pos,this.expected));
     this.error=gap;
     if b.motor {
@@ -179,14 +200,19 @@ fn settleCable(b,pos,period) {
             if this.attempt!=() {this.attempt.blocked+=1;}
         } else {this.stall=0.0;}
     }
-    let rejected=gap>0.003+period*0.3 || this.stall>0.04 || this.groundedDrive;
+    let rejected=gap>0.003+period*0.3 || this.stall>0.04;
+    // A fully rejected displacement cannot supply initial velocity
+    // to the next step. Friction, gait changes and air flags never
+    // reset the commanded rate. Limit drive work only on a hard stop.
+    if b.motor && this.plan<this.paid && mag(this.presentation)<0.001 && gap>0.00001 {
+        b.reelSpeed=0.0;rejected=true;
+    }
     if this.attempt!=() && this.stall>=0.04 && this.stall-period<0.04 {this.attempt.stalls+=1;}
     if rejected && period>0.0 && b.count>0 {
         let observed=scale(diff(pos,this.seatedAt),1.0/period);
         if finite(observed) {b.v=observed;}
-        // Reconcile the physical drum only. Motor demand never comes from a stall.
-        let bound=if this.groundedDrive {this.demand} else {b.reelSpeed};
-        b.reelSpeed=limit(-dot(b.v,unit(diff(pos,b.anchor))),0.0,bound);
+        // No accumulated error or delayed payout. Reconcile the body,
+        // never derive commanded speed from the observed radial velocity.
     }
     b.length=this.paid;b.p=pos;b.clock=0.0;b.sampleMotion();
     this.seatedAt=pos;
@@ -223,20 +249,12 @@ fn confirmedWall(ped,pos,u,now) {
 }
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
-    if this.attempt!=() {
-        let span=if this.interval>dt {this.interval} else {dt};
-        this.attempt.obs=scale(diff(pos,this.seatedAt),1.0/span);
-        this.attempt.radial=dot(this.attempt.obs,unit(diff(this.live.anchor,pos)));
-    }
-    if !want {this.finishPull(pos,"A-");}
-    else {
-        let air=native_bool("0xB68DFF497791C813",[ped]);
-        if this.attempt==() {
-            let gap=if this.floorBelow(pos,now) {pos.z-this.foot.p.z-c.halfHeight} else {()};
-            this.attempt=#{hit:this.live.anchor,at:now,p:pos,req:zero(),gap:gap,airAt:(),blocked:0,pending:0,invalid:0,assisted:0,peak:0.0,obs:zero(),radial:0.0,task:"unknown",stalls:0,next:now,activated:false,probe:0,wall:false,supportAt: -1.0};
-            log("HL44 A+ "+pos+" clearance "+gap);
-        }
-        if air && this.attempt.airAt==() {this.attempt.airAt=now-this.attempt.at;}
+    let air=native_bool("0xB68DFF497791C813",[ped]);
+    if want && this.attempt==() {
+        this.attempt=#{hit:this.live.anchor,p:pos,initial:this.paid,blocked:0,assisted:0,peak:0.0,
+            obs:zero(),radial:0.0,fast:0.0,rise:0.0,stalls:0,next:now,activated:false,probe:0,
+            wasAir:air,transitions:0,before:(),after:(),awaiting:false};
+        log("HL45 A+ "+pos+" length "+this.paid);
     }
     if this.stride {
         let g=this.live;
@@ -268,47 +286,33 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     }
     let period=if this.interval>dt {this.interval} else {dt};
     let b=this.settleCable(this.live,pos,period);
+    this.pullObservation(pos,this.presentation,air);
     let edge=b.motor!=want;
     if edge {
-        this.demand=0.0;this.groundedDrive=false;this.stall=0.0;this.forecastAt= -1.0;
+        this.groundedDrive=false;this.stall=0.0;this.forecastAt= -1.0;
         b.setMotor(want,c);
         this.paid=b.length;
+        if !want {
+            this.attempt.obs=b.v;
+            this.finishPull(pos,"A-");
+        }
         log("Motor "+want+" / length "+b.length+" / v "+b.v);
     }
     let n=radiusDir(b);
-    let sample=false;let pre=();let physics=();let priorCmd=this.driveV;
-    let measuredReel=b.reelSpeed;
-    this.groundedDrive=false;
+    this.supported=!air && this.floorBelow(pos,now) &&
+        !native_bool("0x0E3B205C046D5EFD",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
+    this.groundedDrive=want && this.supported && n.z<0.0 && this.paid>c.minLength;
+    let stopped=false;
     if want {
-        let d=mag(diff(pos,b.anchor));
-        let room=limit(this.paid-c.minLength,0.0,1.0e6);
-        let target=limit(sqrt(2.0*c.reelAcceleration*room),0.0,c.maximumReelSpeed);
-        let support=this.floorBelow(pos,now);
-        if support {this.attempt.supportAt=now;}
-        let grounded=this.attempt.airAt==() && now-this.attempt.supportAt<0.18 &&
-            !native_bool("0x0E3B205C046D5EFD",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
-        if grounded && n.z<0.0 && d>=this.paid-0.01 && room>0.0 {
-            if !this.attempt.wall && this.confirmedWall(ped,pos,scale(n,-1.0),now) {
-                this.attempt.wall=true;log("HL44 native obstruction "+pos);
-            }
-            this.groundedDrive=!this.attempt.wall;
-        }
+        // Contact can disengage the drum for a single sample. No latched
+        // wall state, no use of historical takeoff flags for physics.
+        stopped=this.confirmedWall(ped,pos,scale(n,-1.0),now);
         if this.groundedDrive {
-            // Forecast just this callback. No sum of missed drum travel.
-            this.demand=limit(this.demand+c.reelAcceleration*dt,0.0,target);
-            b.reelSpeed=limit(this.demand-c.reelAcceleration*dt,0.0,target);
             this.attempt.assisted+=1;
             if !this.attempt.activated && this.stall>=0.08 && native_exists("0x4D5F4AE35AED4C0E")
                && !native_bool("0x4D5F4AE35AED4C0E",[ped]) && native_exists("0x0F1DF8CF8EFCEE52") {
                 native("0x0F1DF8CF8EFCEE52",[ped]);this.attempt.activated=true;
-                log("HL44 activated missing physics");
             }
-        } else {this.demand=if this.attempt.wall {0.0} else {limit(measuredReel+c.reelAcceleration*dt,0.0,target)};}
-        this.attempt.peak=limit(this.demand,this.attempt.peak,c.maximumReelSpeed);
-        sample=now>=this.attempt.next;
-        if sample {
-            this.attempt.next=now+0.40;this.attempt.task=this.taskState(ped);pre=this.engineSpeed(ped);
-            if native_exists("0x4D5F4AE35AED4C0E") {physics=native_bool("0x4D5F4AE35AED4C0E",[ped]);}
         }
     }
     let planes=if c.customCollisionPrevention {this.contactsAt(ped,pos,b.v,now)} else {[]};
@@ -317,8 +321,10 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     let excess=limit(mag(diff(pos,b.anchor))-b.length,0.0,1.0e6);
     if excess>0.0 {b.p=plus(b.anchor,scale(n,b.length));}
     let origin=b.p;
-    let stopped=want && this.attempt.wall;
-    if stopped {b.motor=false;b.reelSpeed=0.0;}
+    if stopped {
+        b.motorTarget=limit(b.motorTarget+c.reelAcceleration*dt,0.0,c.maximumReelSpeed);
+        b.motor=false;b.reelSpeed=0.0;
+    }
     let total=b.fixedCount(dt);
     for j in 0..total {b.advance(c,stick,dive,planes,b.h);}
     if b.clock>1.0e-10 {b.advance(c,stick,dive,planes,b.clock);}
@@ -330,25 +336,24 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         cmd=diff(cmd,scale(n,limit(excess/(0.12+dt),0.0,room)));
     }
     if !finite(cmd) || !finite(b.v) {this.restore(false);this.enabled=false;return;}
-    if this.groundedDrive {
-        // The forecast supplies a bounded radial target, never a velocity
-        // increment. Keep the measured state for takeoff or release.
-        b.reelSpeed=measuredReel;b.p=pos;b.v=this.presentation;b.sampleMotion();
-    }
     this.plan=b.length;this.expected=plus(pos,scale(cmd,dt));
-    // Store the monotone accepted length separately from the next sample.
+    this.demand=b.motorTarget;
+    if want {
+        this.attempt.peak=this.demand;
+        if this.attempt.awaiting {this.attempt.after=this.demand;this.attempt.awaiting=false;}
+    }
+    // Preserve the predicted endpoint separately. Only observed motion
+    // commits a shorter cable or supplies momentum to a release.
     b.length=this.paid;this.live=b;this.sim=b;this.driveV=cmd;
-    if want && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=cmd;}
     for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
         native("0xF863094301664992",[0,ctl,true]);
     }
     native("0x91692E90E3664484",[ped,cmd]);
-    if sample {
-        let row="HL44 demand "+this.demand+" radialIn "+this.attempt.radial+" request "+cmd;
-        row+=" prevReq "+priorCmd;
-        log(row+
-            " observedPrev "+this.attempt.obs+" speedBefore "+pre+" speedAfter "+this.engineSpeed(ped)+
-            " task "+this.attempt.task+" physics "+physics+" dz "+(pos.z-this.attempt.p.z)+" stallSec "+this.stall);
+    if want && now>=this.attempt.next {
+        this.attempt.next=now+0.40;
+        let row="HL45 target "+this.demand+" radialIn "+this.achieved+" req "+cmd+" obs "+this.presentation;
+        row+=" paid "+this.paid+" plan "+this.plan+" tension "+b.tension+" motorN "+b.motorForce;
+        log(row+" support "+this.supported+" task "+this.taskState(ped)+" speedAfter "+this.engineSpeed(ped));
     }
     this.renderDt=dt;this.displayLine(ped,pos,now,b,stick,dive,want,planes,cmd);
 }
@@ -432,23 +437,24 @@ fn tick() {
         this.tickNo=frame;this.stamp=stamp;
     }
     if !held && this.live.linked {
-        if this.attempt!=() {
-            let h=native_float("0xEB31C3C7A18DFDD6",[]);
-            if this.interval>h {h=this.interval;}
-            if h>0.0 {
-                this.attempt.obs=scale(diff(pos,this.seatedAt),1.0/h);
-                this.attempt.radial=dot(this.attempt.obs,unit(diff(this.live.anchor,pos)));
+        let h=native_float("0xEB31C3C7A18DFDD6",[]);
+        if this.interval>h {h=this.interval;}
+        if h>0.0 && h<=0.12 && elapsed<0.25 && this.live.count>0 {
+            let observed=scale(diff(pos,this.seatedAt),1.0/h);
+            if finite(observed) {
+                this.pullObservation(pos,observed,native_bool("0xB68DFF497791C813",[ped]));
+                if this.live.motor {this.paid=limit(mag(diff(pos,this.live.anchor)),this.plan,this.paid);}
+                // Use instantaneous solver momentum if the engine followed
+                // its chord, otherwise preserve actual post-contact motion.
+                if mag(diff(pos,this.expected))>0.002 || mag(diff(observed,this.driveV))>0.25 {
+                    this.live.v=observed;
+                }
+                this.exitReady=true;
+                if this.attempt!=() {this.attempt.obs=this.live.v;}
             }
         }
         this.finishPull(pos,if want {"RT-"} else {"A-/RT-"});
-        log("HL44 RT- "+pos);
-        // Preserve the native post-impact velocity. Restore gravity only.
-        let h=native_float("0xEB31C3C7A18DFDD6",[]);
-        if this.interval>h {h=this.interval;}
-        if h>0.0 && this.live.count>0 {
-            let observed=scale(diff(pos,this.seatedAt),1.0/h);
-            if finite(observed) {this.live.v=observed;}
-        }
+        log("HL45 RT- "+pos);
         this.restore(true);this.rt=false;this.lastPos=pos;return;
     }
     let dt=native_float("0xEB31C3C7A18DFDD6",[]);

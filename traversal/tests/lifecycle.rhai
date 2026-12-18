@@ -3,7 +3,7 @@ for variant in ["stop","toggle","vehicle","RT","reload"] {
     let x=s;x.keys=["SPACE","SHIFT"];x.press=["F7"];
     for j in 0..28 {x.frame();}
     if !x.live.motor || !x.hud || x.gravityOn || x.writes==0 {throw "setup";}
-    let v=x.live.v;
+    let v=if variant=="RT" {x.live.v} else {x.hostV};
     if variant=="vehicle" {x.car=true;x.frame();}
     else if variant=="toggle" {x.keys=["PAD_LEFT"];x.keys.push("PAD_RB");x.frame();}
     else if variant=="RT" {x.keys=[];x.frame();}
@@ -31,5 +31,5 @@ x.keys=["PAD_RT","PAD_A"];
 for j in 0..21 {x.frame();}
 let measured=mag(diff(x.pos,x.surface));
 x.hostV=zero();x.keys=["PAD_RT"];x.frame();
-if abs(x.live.length-measured)>0.0001 || !x.live.linked {throw ["unearned retraction",x.live.length,measured,x.limiter,x.error,x.live.v,x.pos,x.live.motor];}
+if abs(x.live.length-measured)>0.0001 || !x.live.linked {throw ["unearned retraction",x.live.length,measured,x.paid,x.error,x.live.v,x.pos,x.live.motor];}
 ["lifecycle",runs,"RB and F6","invalid targets","blocked ratchet"]

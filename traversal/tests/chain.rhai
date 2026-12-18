@@ -14,7 +14,10 @@ for i in 0..32 {
     if a.live.v!=b.live.v || a.live.p!=b.live.p || a.live.length!=b.live.length || a.hand!=b.hand {throw ["camera or HUD motion",i];}
 }
 if !b.hud {throw "controller debug";}
-let vel=a.live.v;a.keys=[];a.frame();
+// E: a second catch must inherit the ballistic release, including
+// lateral movement faster than the powered retraction speed.
+let vel=a.live.v;
+if mag(vel)<=a.cfg.maximumReelSpeed {throw "tangent clipped";}a.keys=[];a.frame();
 if a.hostV!=vel {throw "release";}
 a.keys=["PAD_RT"];a.surface=plus(a.pos,vec3(10.0,58.0,75.0));
 for j in 0..3 {a.frame();}

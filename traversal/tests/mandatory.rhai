@@ -5,6 +5,10 @@ fn trial(frames,fps,c) {
     }
 }
 let rows=[];let c=swingSettings();
+let fast=bodyState(vec3(0.0,0.0,-50.0),vec3(25.0,0.0,0.0),c);
+fast.bindLine(zero());fast.setMotor(true,c);fast.trial(12,120,c);
+if mag(fast.tangent)<24.99 || mag(fast.v)<=c.maximumReelSpeed {throw "25 m/s tangent";}
+
 for fps in [30,60,120,144] {
     // 1. Jump forward with an inward velocity. Wait for a real catch.
     let jump=bodyState(vec3(0.0,0.0,12.0),vec3(8.0,0.0,3.0),c);
@@ -18,8 +22,8 @@ for fps in [30,60,120,144] {
     b.bindLine(zero());let angular=cross(b.p,b.v).z;let energy=kinetic(b)+potential(b);
     b.setMotor(true,c);b.trial(2*fps,fps,c);
     let motorSpeed=mag(b.v);
-    if abs(cross(b.p,b.v).z-angular)>1.0e-6 || abs(radialSpeed(b)+8.0)>1.0e-7
-       || abs(b.length-121.63333333)>0.00001 || abs(mag(b.p)-b.length)>1.0e-7
+    if abs(cross(b.p,b.v).z-angular)>1.0e-6 || abs(radialSpeed(b)+c.maximumReelSpeed)>1.0e-7
+       || abs(b.length-114.6)>0.00001 || abs(mag(b.p)-b.length)>1.0e-7
        || kinetic(b)+potential(b)<=energy {throw ["2",b];}
     let pre=b.v;let side=b.tangent;let len=b.length;let p=b.p;b.setMotor(false,c);
     let change=mag(diff(b.v,pre));

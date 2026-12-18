@@ -3,7 +3,7 @@
 fn bodyState(p,v,c) {
     #{p:p,v:v,a:zero(),mass:c.mass,g:vec3(0.0,0.0,-c.gravity),anchor:zero(),
       linked:false,length:0.0,taut:false,tension:0.0,impulse:0.0,contacts:0,
-      radial:zero(),tangent:v,pull:zero(),motor:false,reelSpeed:0.0,clock:0.0,count:0,h:1.0/c.hz}
+      radial:zero(),tangent:v,pull:zero(),motor:false,motorTarget:0.0,reelSpeed:0.0,motorForce:0.0,clock:0.0,count:0,h:1.0/c.hz}
 }
 fn kinetic(b) {0.5*b.mass*dot(b.v,b.v)}
 fn potential(b) {-b.mass*dot(b.g,b.p)}
@@ -20,7 +20,7 @@ fn sampleMotion() {
 fn setMotor(on,c) {
     let lock=this.motor && !on && this.linked;
     this.motor=this.linked && on;
-    if !this.motor {this.reelSpeed=0.0;this.pull=zero();}
+    if !this.motor {this.motorTarget=0.0;this.motorForce=0.0;this.reelSpeed=0.0;this.pull=zero();}
     if lock {
         let n=radiusDir(this);let tangent=plane(this.v,n);
         let d=mag(diff(this.p,this.anchor));
@@ -51,7 +51,7 @@ fn bindLine(anchor) {
 }
 fn unhook() {
     this.linked=false;this.taut=false;this.tension=0.0;this.impulse=0.0;
-    this.motor=false;this.reelSpeed=0.0;this.pull=zero();this.length=0.0;
+    this.motor=false;this.motorTarget=0.0;this.motorForce=0.0;this.reelSpeed=0.0;this.pull=zero();this.length=0.0;
     this.sampleMotion();this.a=this.g;this.v
 }
 fn fixedCount(dt) {
@@ -100,7 +100,12 @@ fn integrateLine(a,c,h) {
     let d=mag(r);let l=this.length;
     let radial=dot(this.v,n);
     let speed=this.reelSpeed;
-    let next=if this.motor {limit(speed+c.reelAcceleration*h,0.0,c.maximumReelSpeed)} else {0.0};
+    // Motor target survives contact. The physical drum follows it with
+    // bounded acceleration; passive tension and catches are independent.
+    if this.motor {
+        this.motorTarget=limit(this.motorTarget+c.reelAcceleration*h,0.0,c.maximumReelSpeed);
+    }
+    let next=if this.motor {limit(speed+c.reelAcceleration*h,0.0,this.motorTarget)} else {0.0};
     let finish=limit(l-0.5*(speed+next)*h,limit(c.minLength,0.0,l),l);
     if finish<=c.minLength {next=0.0;}
     let rate=(l-finish)/h;
@@ -144,7 +149,7 @@ fn advance(c,stick,dive,planes,h) {
     this.impulse=0.0;this.tension=0.0;this.taut=false;
     let a=this.loads(c,stick,dive);
     let paid=this.length;let prior=this.reelSpeed;
-    this.pull=zero();
+    this.pull=zero();this.motorForce=0.0;
     if this.linked {this.integrateLine(a,c,h);}
     else {this.p=ballistic(this.p,this.v,a,h);this.v=plus(this.v,scale(a,h));}
     if planes.len()>0 {this.contacts(oldP,oldV,planes,a,paid);}
@@ -158,7 +163,10 @@ fn advance(c,stick,dive,planes,h) {
         if this.taut {
             this.tension=this.mass*load;
             // Diagnostic only. The winch never adds a second force.
-            if this.motor && this.reelSpeed>0.0 {this.pull=scale(n,-load);}
+            if this.motor && this.reelSpeed>0.0 {
+                this.motorForce=this.mass*limit((this.reelSpeed-prior)/h,0.0,c.reelAcceleration);
+                this.pull=scale(n,-load);
+            }
         }
     }
     this.a=scale(diff(this.v,oldV),1.0/h);this.count+=1;
