@@ -1,0 +1,33 @@
+# Local runtime and build output
+**/target/
+**/__pycache__/
+*.pyc
+*.log
+*.dmp
+*.asi
+*.dll
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb
+*.wasm
+pg.js
+natives.h
+*.zip
+*.rpf
+*.ttpf
+*.xvd
+*.gz
+*.npz
+.env*
+Sessions/
+OfflineLab/
+Shared Cache/
+Reset Start/
+saves/
+traversal/highline.rhai
+**/mockGame.rhai
+**/mockSensors.rhai
+**/results.json
+build/
