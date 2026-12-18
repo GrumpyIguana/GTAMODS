@@ -1,0 +1,96 @@
+[14:29:17.099] 6820 natives bound (0 duplicate ids left out)
+[14:29:17.099] no [profile]/mods/RhaiHook/natives.tsv (The system cannot find the file specified. (os error 2)): only RhaiHook's own names are known
+[14:29:17.291] [highline.rhai] found
+[14:29:17.319] display ready
+[14:29:17.367] tick hooked on PLAYER_PED_ID (game+0x4504480)
+[14:29:17.368] notification : RhaiHook 0.1.0 ready
+[14:29:45.098] scripts run in game script 7 (calls on 11 of 63 frames, 1 scripts seen)
+[14:29:45.099] [highline.rhai] started
+[14:29:45.099] notification : Highline Arc 4.4-L3 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles
+[14:29:45.099] [highline.rhai] Highline 4.4-L3 Locking Winch ready / continuous / Hz 120.0 / reel limit 12.0
+[14:30:07.239] notification : Highline 4.4-L3 ON  |  Hold RT + A to reel
+[14:30:08.691] [highline.rhai] HL44 Left down
+[14:30:08.714] [highline.rhai] HL44 RB down
+[14:30:08.715] notification : Highline OFF
+[14:30:08.715] [highline.rhai] Toggle / enabled false
+[14:30:11.939] [highline.rhai] HL44 Left down
+[14:30:11.962] [highline.rhai] HL44 RB down
+[14:30:11.962] notification : Physics ON   |   RT web   Hold A to pull   Release A to lock
+[14:30:11.962] [highline.rhai] Toggle / enabled true
+[14:30:16.091] [highline.rhai] Attach / anchor (-17.42, -909.12, 187.99) / length 9.633463032690505 / incoming (0.91, 2.18, 0.00) / v (0.91, 2.18, 0.00)
+[14:30:16.404] [highline.rhai] HL44 A+ (-26.06, -907.31, 184.23) clearance 
+[14:30:16.404] [highline.rhai] Motor true / length 9.633463032690505 / v (0.26, 0.63, -0.68)
+[14:30:18.842] [highline.rhai] HL44 summary / RT (-17.42, -909.12, 187.99) A+ 31.3049159 A- 33.7423797 req (0.23, -0.06, 0.02) delta (0.26, 0.25, 0.11) clearance  airAt  blocked 97 pending 0 invalid 0 assistTicks 1
+[14:30:18.842] [highline.rhai] Motor false / length 9.369171507232139 / v (-0.01, 0.00, 0.03)
+[14:30:18.938] [highline.rhai] HL44 RT- (-25.80, -907.05, 184.31)
+[14:30:18.938] [highline.rhai] Detach / handoff true / velocity (0.02, 0.00, -0.43)
+[14:30:26.193] [highline.rhai] Attach / anchor (-3.27, -906.70, 187.87) / length 10.135504942834572 / incoming (2.81, -3.20, 0.00) / v (2.81, -3.20, 0.00)
+[14:30:26.482] [highline.rhai] HL44 A+ (-5.98, -898.56, 184.36) clearance 0.11703857421874997
+[14:30:26.482] [highline.rhai] Motor true / length 10.135504942834572 / v (1.17, -1.86, 0.00)
+[14:30:29.406] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 41.3831727 A- 44.3072625 req (0.10, -0.30, -0.02) delta (0.43, -0.69, 0.01) clearance 0.11703857421874997 airAt  blocked 84 pending 0 invalid 0 assistTicks 1
+[14:30:29.406] [highline.rhai] Motor false / length 8.540291081822824 / v (0.01, -0.01, -0.04)
+[14:30:29.817] [highline.rhai] HL44 A+ (-5.55, -899.26, 184.26) clearance 
+[14:30:29.817] [highline.rhai] Motor true / length 8.540291081822824 / v (0.00, -0.01, -0.19)
+[14:30:30.047] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 44.7181229 A- 44.9488982 req (0.15, -0.40, 0.76) delta (0.01, -0.02, 0.14) clearance  airAt  blocked 6 pending 0 invalid 0 assistTicks 1
+[14:30:30.048] [highline.rhai] Motor false / length 8.495960873025133 / v (-0.01, 0.12, 0.27)
+[14:30:30.243] [highline.rhai] HL44 A+ (-5.53, -899.30, 184.33) clearance 
+[14:30:30.243] [highline.rhai] Motor true / length 8.495960873025133 / v (0.12, -0.35, -0.82)
+[14:30:31.808] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 45.1445938 A- 46.7091985 req (0.10, -0.32, 0.02) delta (0.00, -0.01, 0.06) clearance  airAt  blocked 45 pending 0 invalid 0 assistTicks 1
+[14:30:31.808] [highline.rhai] Motor false / length 8.46751808771966 / v (0.00, -0.00, -0.01)
+[14:30:32.278] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.29) clearance 
+[14:30:32.279] [highline.rhai] Motor true / length 8.46751808771966 / v (0.04, -0.12, -0.28)
+[14:30:32.458] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 47.1793784 A- 47.3595571 req (0.10, -0.31, 0.83) delta (0.00, 0.00, 0.11) clearance  airAt  blocked 7 pending 0 invalid 0 assistTicks 1
+[14:30:32.459] [highline.rhai] Motor false / length 8.46751808771966 / v (-0.06, 0.20, 0.46)
+[14:30:32.595] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.39) clearance 
+[14:30:32.595] [highline.rhai] Motor true / length 8.46751808771966 / v (0.06, -0.21, -0.48)
+[14:30:32.773] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 47.496091 A- 47.6741545 req (0.07, -0.23, 0.33) delta (0.00, 0.00, 0.03) clearance  airAt  blocked 7 pending 0 invalid 0 assistTicks 1
+[14:30:32.773] [highline.rhai] Motor false / length 8.466541947661861 / v (-0.02, 0.07, 0.16)
+[14:30:32.906] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.39) clearance 
+[14:30:32.906] [highline.rhai] Motor true / length 8.466541947661861 / v (0.07, -0.24, -0.56)
+[14:30:33.065] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 47.8063424 A- 47.9670858 req (0.83, -2.73, 1.06) delta (0.00, 0.00, 0.02) clearance  airAt  blocked 2 pending 0 invalid 0 assistTicks 1
+[14:30:33.066] [highline.rhai] Motor false / length 8.466541947661861 / v (-0.06, 0.19, 0.44)
+[14:30:33.172] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.41) clearance 
+[14:30:33.172] [highline.rhai] Motor true / length 8.466541947661861 / v (0.01, -0.03, -0.07)
+[14:30:33.302] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 48.0722329 A- 48.2039868 req (0.81, -2.65, 1.05) delta (0.00, 0.00, 0.01) clearance  airAt  blocked 4 pending 0 invalid 0 assistTicks 1
+[14:30:33.302] [highline.rhai] Motor false / length 8.465808660396071 / v (-0.08, 0.25, 0.58)
+[14:30:33.435] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.43) clearance 
+[14:30:33.436] [highline.rhai] Motor true / length 8.465808660396071 / v (-0.05, 0.17, -0.25)
+[14:30:33.637] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 48.336966 A- 48.538362 req (0.28, -0.91, 0.60) delta (0.00, 0.00, 0.02) clearance  airAt  blocked 5 pending 0 invalid 0 assistTicks 1
+[14:30:33.638] [highline.rhai] Motor false / length 8.453046415617335 / v (-0.02, 0.07, 0.17)
+[14:30:33.728] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.43) clearance 
+[14:30:33.729] [highline.rhai] Motor true / length 8.453046415617335 / v (0.05, -0.16, -0.37)
+[14:30:33.926] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 48.6294888 A- 48.8271549 req (0.08, -0.26, 0.54) delta (0.00, 0.00, 0.02) clearance  airAt  blocked 5 pending 0 invalid 0 assistTicks 1
+[14:30:33.926] [highline.rhai] Motor false / length 8.453046415617335 / v (-0.02, 0.06, 0.15)
+[14:30:34.397] [highline.rhai] HL44 A+ (-5.52, -899.31, 184.33) clearance 
+[14:30:34.397] [highline.rhai] Motor true / length 8.453046415617335 / v (0.06, -0.19, -0.42)
+[14:30:35.637] [highline.rhai] HL44 summary / RT (-3.27, -906.70, 187.87) A+ 49.2979648 A- 50.5384901 req (0.08, -0.32, 0.01) delta (0.00, -0.01, 0.08) clearance  airAt  blocked 38 pending 0 invalid 0 assistTicks 1
+[14:30:35.637] [highline.rhai] Motor false / length 8.453046415617335 / v (0.01, -0.01, -0.02)
+[14:30:35.835] [highline.rhai] HL44 RT- (-5.52, -899.32, 184.34)
+[14:30:35.836] [highline.rhai] Detach / handoff true / velocity (0.00, -0.01, -0.47)
+[14:30:36.555] [highline.rhai] Attach / anchor (-3.95, -912.82, 187.21) / length 13.527816101088916 / incoming (-0.08, -1.15, 0.03) / v (-0.08, -1.15, 0.03)
+[14:30:36.867] [highline.rhai] HL44 A+ (-5.62, -900.03, 184.27) clearance 
+[14:30:36.867] [highline.rhai] Motor true / length 13.527816101088916 / v (0.11, -1.00, -1.07)
+[14:30:37.731] [highline.rhai] HL44 summary / RT (-3.95, -912.82, 187.21) A+ 51.7680303 A- 52.6328979 req (0.04, -0.28, -0.16) delta (0.06, -0.39, 0.05) clearance  airAt  blocked 23 pending 0 invalid 0 assistTicks 1
+[14:30:37.732] [highline.rhai] Motor false / length 12.828102364713333 / v (0.00, -0.02, -0.10)
+[14:30:37.757] [highline.rhai] HL44 RT- (-5.56, -900.42, 184.31)
+[14:30:37.757] [highline.rhai] Detach / handoff true / velocity (0.00, 0.00, -0.12)
+[14:30:41.010] [highline.rhai] Attach / anchor (8.20, -921.00, 187.21) / length 21.33479784318548 / incoming (1.86, -2.75, 0.00) / v (1.86, -2.75, 0.00)
+[14:30:41.612] [highline.rhai] HL44 A+ (-0.66, -904.40, 184.36) clearance 0.11693176269531247
+[14:30:41.612] [highline.rhai] Motor true / length 21.33479784318548 / v (2.43, -3.33, 0.00)
+[14:30:41.656] [highline.rhai] HL44 summary / RT (8.20, -921.00, 187.21) A+ 56.5128494 A- 56.5573952 req (2.46, -3.33, -0.37) delta (0.11, -0.15, -0.01) clearance 0.11693176269531247 airAt  blocked 0 pending 0 invalid 0 assistTicks 0
+[14:30:41.656] [highline.rhai] Motor false / length 18.85036782099849 / v (0.56, 0.15, -0.84)
+[14:30:41.680] [highline.rhai] HL44 A+ (-0.50, -904.61, 184.34) clearance 
+[14:30:41.680] [highline.rhai] Motor true / length 18.85036782099849 / v (2.23, -3.04, -0.66)
+[14:30:42.550] [highline.rhai] HL44 summary / RT (8.20, -921.00, 187.21) A+ 56.5809167 A- 57.4511885 req (0.67, -1.00, -0.20) delta (0.81, -1.12, -0.04) clearance  airAt  blocked 15 pending 0 invalid 0 assistTicks 1
+[14:30:42.550] [highline.rhai] Motor false / length 17.42442071043303 / v (0.05, -0.00, -0.14)
+[14:30:42.639] [highline.rhai] HL44 RT- (0.34, -905.76, 184.27)
+[14:30:42.639] [highline.rhai] Detach / handoff true / velocity (0.30, -0.38, -0.21)
+[14:30:47.155] [highline.rhai] HL44 RB down
+[14:30:47.748] [highline.rhai] HL44 RB down
+[14:30:49.312] [highline.rhai] Attach / anchor (6.75, -918.90, 184.54) / length 6.653762683072709 / incoming (1.26, -0.43, 0.00) / v (1.26, -0.43, 0.00)
+[14:30:49.787] [highline.rhai] HL44 A+ (4.79, -912.95, 184.24) clearance 
+[14:30:49.787] [highline.rhai] Motor true / length 6.653762683072709 / v (1.19, -0.43, -0.37)
+[14:30:52.118] [highline.rhai] HL44 summary / RT (6.75, -918.90, 184.54) A+ 64.6882457 A- 67.0194218 req (0.06, -0.21, -0.12) delta (0.42, -0.19, -0.02) clearance  airAt  blocked 86 pending 0 invalid 0 assistTicks 1
+[14:30:52.118] [highline.rhai] Motor false / length 5.968445407690758 / v (0.00, -0.00, -0.02)
+[14:30:52.182] [highline.rhai] HL44 RT- (5.21, -913.14, 184.22)
+[14:30:52.182] [highline.rhai] Detach / handoff true / velocity (0.01, -0.02, -0.20)
