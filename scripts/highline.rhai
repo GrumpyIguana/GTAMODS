@@ -1,7 +1,7 @@
-// Highline 4.3 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L1 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
-// Highline 4.3 locking winch. SI units, +Z up.
+// Highline 4.4-L1 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{mass:80.0, gravity:9.81, hz:120.0, maximumReelSpeed:8.0, reelAcceleration:12.0, minLength:2.0,
       steering:10.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
@@ -692,6 +692,7 @@ fn showPhysics(b,at,view,stick,dive,want,now,planes) {
 }
 
 // ---- outdoor.rhai ----
+fn liveDevelopment(){true}
 fn localSession(ped) {
     native_exists("0xBD224F14ACBC17C1") && native_exists("0xB8623387387D86A6") && native_exists("0x9616ACA1D6EF9966") &&
     !native_bool("0xBD224F14ACBC17C1",[]) && native_int("0xB8623387387D86A6",[ped])==0 && native_int("0x9616ACA1D6EF9966",[])==0
@@ -701,11 +702,11 @@ fn outdoor(ped) {
  if !ped.valid || in_vehicle() || !localSession(ped) || !native_bool("0x0430B50DC8065BD9",[]) || !native_bool("0xAD4630A3414E9FF6",[ped]) {return;}
  if this.roofDeadline==0.0 {this.roofDeadline=seconds()+12.0;}
  let p=native_vec3("GET_ENTITY_COORDS",[ped,false]);
- if mag(diff(p,vec3(-22.12,-926.37,184.36)))>2.5 {
+ if liveDevelopment() || mag(diff(p,vec3(-22.12,-926.37,184.4-L16)))>2.5 {
     this.outside=true;
     // Re-arm a manual reload only after the offline on-foot checks above.
     if !this.enabled {
-        this.enabled=true;notify("Highline 4.3 ON  |  Hold RT + A to reel");
+        this.enabled=true;notify("Highline 4.4-L1 ON  |  Hold RT + A to reel");
     }
     return;
  }
@@ -714,7 +715,7 @@ fn outdoor(ped) {
     this.awake=seconds();return;
  }
  if seconds()-this.awake<0.65 {return;}
- let site=vec3(-34.0,-901.0,34.32);
+ let site=vec3(-34.0,-901.0,34.4-L12);
  if this.floorTest==0 {
    native("0x9D5FCC36F5C8DF0E",[site]);
    this.floorTest=worldRay(ped,plus(site,vec3(0.0,0.0,5.0)),diff(site,vec3(0.0,0.0,2.0)));return;
@@ -727,7 +728,7 @@ fn outdoor(ped) {
  native("0x53E25C7ADC65CCAE",[ped,dest,false,false,false,0.0]);
  if native_exists("0xBA3B9AE430D463F9") {native("0xBA3B9AE430D463F9",[ped,1.047]);}
  this.outside=true;this.enabled=true;this.actor=();this.lastPos=();
- log("Outdoor launch "+dest);notify("Highline 4.3 Locking Winch ON   |   RT web   A pull   Release A to swing");
+ log("Outdoor launch "+dest);notify("Highline 4.4-L1 Locking Winch ON   |   RT web   A pull   Release A to swing");
 }
 fn prepareRoof(){
  this.roofDeadline=0.0;this.outside=false;this.leave=false;this.awake=seconds();this.floorTest=0;
@@ -770,7 +771,14 @@ fn wipeQueries() {
 fn clearPose() {
     this.lead=0;this.armForward=();this.palmLocal=();this.skipBone=false;
 }
+fn finishPull(pos,reason) {
+    if this.attempt==() {return;}
+    let d=this.attempt;
+    log("HL44 summary / RT "+d.hit+" A+ "+d.at+" "+reason+" "+seconds()+" req "+d.req+" delta "+diff(pos,d.p)+" clearance "+d.gap+" airAt "+d.airAt+" blocked "+d.blocked+" pending "+d.pending+" invalid "+d.invalid);
+    this.attempt=();
+}
 fn start() {
+    this.attempt=();
     this.prepareRoof();this.owner=();this.enabled=false;this.ready=false;
     this.cfg=swingSettings();this.hud=this.cfg.showHud;
     this.gameClock=native_exists("0x030EFF3E882056A7") && native_exists("0x582C0998B0981713");
@@ -799,11 +807,12 @@ fn start() {
     }
     for k in ["PAD_RB","PAD_LEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.ready=true;
-    notify("Highline Arc 4.3 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
-    log("Highline 4.3 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
+    notify("Highline Arc 4.4-L1 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
+    log("Highline 4.4-L1 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
 }
 fn restore(release) {
     if this.owner==() {return;}
+    this.finishPull(this.live.p,"stop");
     let who=this.owner;
     let b=this.live;
     let v=b.unhook();
@@ -918,21 +927,28 @@ fn clearStep(ped,pos,u,now,distance) {
             let hit=readShape(job.ids[i]);
             if hit[0]==1 {pending=true;}
             else if hit[0]==0 {job.ids[i]=0;}
-            else {blocked=true;}
+            else {
+                blocked=true;
+                if hit[0]==2 {this.attempt.blocked+=1;} else {this.attempt.invalid+=1;}
+            }
         }
         let delta=diff(pos,job.p);let along=dot(delta,job.u);
         let fresh=now-job.at<0.105 && along>= -0.025 && along+distance<=job.span
             && mag(plane(delta,job.u))+distance*mag(diff(u,job.u))<0.045;
-        if fresh && pending && !blocked {this.sweep=job;return false;}
+        if fresh && pending && !blocked {this.attempt.pending+=1;this.sweep=job;return false;}
         ready=fresh && !pending && !blocked;
     }
     let span=limit(mag(diff(this.hook,pos))-c.minLength,0.0,0.64);
     let ids=[];this.sweep=();
     let offset=c.halfHeight-c.bodyRadius;
-    for z in [0.09-offset,0.0,offset] {
+    let base=0.09-offset;
+    if this.floorBelow(pos,now) && u.z>0.0 {
+        base=limit(this.foot.p.z-pos.z+c.bodyRadius+0.075,base,0.0);
+    }
+    for z in [base,0.0,offset] {
         let a=plus(pos,vec3(0.0,0.0,z));
         let id=native_int("0x7075537FD7A862E4",[a,plus(a,scale(u,span)),c.bodyRadius+0.05,17,ped,0]);
-        if id==0 {return false;}
+        if id==0 {this.attempt.invalid+=1;return false;}
         ids.push(id);
     }
     this.sweep=#{ids:ids,p:pos,u:u,span:span,at:now};
@@ -954,6 +970,9 @@ fn directPull(ped,pos,b,dt,now,stick,dive,planes,actual,period,sensed) {
     // Exactly one displacement source. Cancel the previous velocity before
     // advancing by the checked sub-frame distance, then read back the pose.
     let next=pos;
+    if step<=0.000001 && remaining>0.001 {this.attempt.blocked+=1;}
+    if step/dt>mag(this.attempt.req) && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=scale(u,step/dt);}
+    let pendingBefore=this.attempt.pending;
     native("0x91692E90E3664484",[ped,zero()]);
     if step>0.000001 && this.clearStep(ped,pos,u,now,step) {
         native("0x53E25C7ADC65CCAE",[ped,plus(pos,scale(u,step)),true,true,false,0.0]);
@@ -962,9 +981,9 @@ fn directPull(ped,pos,b,dt,now,stick,dive,planes,actual,period,sensed) {
     }
     let achieved=mag(diff(b.anchor,next));
     let progress=limit(actual-achieved,0.0,step);
-    this.stepRate=if achieved<=c.minLength+0.00001 {0.0} else {progress/dt};
+    this.stepRate=if achieved<=c.minLength+0.00001 {0.0} else if this.attempt.pending>pendingBefore {this.stepRate} else {progress/dt};
     b.p=next;b.length=limit(achieved,c.minLength,1.0e6);b.clock=0.0;
-    let previous=b.v;b.v=scale(u,this.stepRate);b.a=scale(diff(b.v,previous),1.0/dt);
+    let previous=b.v;b.v=scale(u,if progress>0.0 {this.stepRate} else {0.0});b.a=scale(diff(b.v,previous),1.0/dt);
     b.setMotor(true,c);b.reelSpeed=this.stepRate;b.sampleMotion();
     b.taut=true;b.impulse=0.0;b.pull=scale(u,limit(dot(diff(b.a,b.g),u),0.0,1.0e4));
     b.tension=b.mass*mag(b.pull);
@@ -974,6 +993,16 @@ fn directPull(ped,pos,b,dt,now,stick,dive,planes,actual,period,sensed) {
 }
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
+    if !want {this.finishPull(pos,"A-");}
+    else {
+        let air=native_bool("0xB68DFF497791C813",[ped]);
+        if this.attempt==() {
+            let gap=if this.floorBelow(pos,now) {pos.z-this.foot.p.z-c.halfHeight} else {()};
+            this.attempt=#{hit:this.live.anchor,at:now,p:pos,req:zero(),gap:gap,airAt:(),blocked:0,pending:0,invalid:0};
+            log("HL44 A+ "+pos+" clearance "+gap);
+        }
+        if air && this.attempt.airAt==() {this.attempt.airAt=now-this.attempt.at;}
+    }
     if this.stride {
         let g=this.live;
         let period=if this.interval>dt {this.interval} else {dt};
@@ -1023,6 +1052,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     let resisted=period<=0.10 && ask>0.025 && speed<0.55*ask;
     if resisted {this.still+=period;} else {this.still=0.0;}
     this.reaction=this.still>=0.075;
+    if this.reaction && this.attempt!=() && this.still-period<0.075 {this.attempt.blocked+=1;}
     if this.reaction && this.still-period<0.075 {
         log("Winch rejected / request "+this.driveV+" / observed "+sensed+" / contact "+solid);
     }
@@ -1038,16 +1068,12 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     if edge || !want {
         this.sweep=();this.stepRate=0.0;this.departure=0.0;this.waitLift=0.0;this.launchZ=pos.z;
     }
-    // Transfer only a rejected grounded pull. Airborne swings keep the
-    // ordinary solver. Stop taking steps on the same callback as A-up.
+    // A grounded start gets a checked step immediately, even while walking.
     if want && this.departure==0.0 && actual>c.minLength && this.floorBelow(pos,now)
        && !native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0x0E3B205C046D5EFD",[ped]) {
-        if resisted || (mag(sensed)<0.08 && actual>old.length-2.0) || (mag(sensed)<2.0 && actual<old.length-0.1 && ask>0.25) {
-            this.waitLift+=period;
-        } else {this.waitLift=0.0;}
-        if this.waitLift>=0.075 {
+        if edge || resisted || (mag(sensed)<2.0 && now-this.attempt.at<0.18) {
             this.departure=period;
-            log("Ground pull / direct / anchor "+old.anchor+" / start "+pos);
+            this.stepRate=limit(dot(sensed,unit(diff(old.anchor,pos))),0.0,c.maximumReelSpeed);
         }
     }
     if want && this.departure>0.0 {
@@ -1114,6 +1140,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
         native("0xF863094301664992",[0,ctl,true]);
     }
+    if want && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=cmd;}
     this.driveV=cmd;
     if this.reaction && live.motor {
         // The chord remains a bounded probe. Commit only observed motion.
@@ -1143,7 +1170,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     if this.hud {this.showPhysics(live,pos,this.dir,stick,dive,want,now,planes);}
     let status=if want {"PULL"} else if live.taut {"TAUT"} else {"SLACK"};
     draw_text(status+"    |    Hold A to pull    Release RT to let go",0.327,0.89);
-    if now>=this.trace {
+    if this.hud && now>=this.trace {
         log("Body / "+status+" / pos "+pos+" / velocity "+live.v+" / command "+cmd+" / length "+live.length+" / distance "+mag(diff(live.p,live.anchor))+" / tension "+live.tension+" / drift "+this.error);
         this.trace=now+0.65;
     }
@@ -1190,6 +1217,8 @@ fn tick() {
         this.tickNo=frame;this.stamp=stamp;
     }
     if !held && this.live.linked {
+        this.finishPull(pos,if want {"RT-"} else {"A-/RT-"});
+        log("HL44 RT- "+pos);
         // Account only for whole missing host callbacks before RT-up.
         // Keep the last accepted contact velocity when motion was blocked.
         let releaseDt=native_float("0xEB31C3C7A18DFDD6",[]);
