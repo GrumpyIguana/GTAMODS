@@ -25,7 +25,7 @@ fn skinPoint(palm,v,dt) {
     diff(palm,cap(scale(v,dt),1.05))
 }
 // Host adapter for the Swing profile. One velocity output owns movement.
-// Only the free-flight observer reads displacement to estimate momentum.
+// Read measured travel to reconcile engine impacts and free flight.
 fn wipeQueries() {
     this.options=[];this.fan=[];this.ranked=[];this.fanAt= -10.0;this.look=zero();
     this.near=[];this.probes=[];this.forecast=[];this.forecastAt= -1.0;
@@ -69,22 +69,20 @@ fn start() {
     }
     for k in ["PAD_RB","PAD_LEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.ready=true;
-    notify("Highline Arc 4.4-L2b Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
-    log("Highline 4.4-L2b Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
+    notify("Highline Arc 4.4-L3 Locking Winch ready   |   RT web   |   RB + D-pad Left toggles");
+    log("Highline 4.4-L3 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.maximumReelSpeed);
 }
 fn restore(release) {
     if this.owner==() {return;}
     this.finishPull(this.live.p,"stop");
     let who=this.owner;
     let b=this.live;
-    let keepNative=!this.cfg.customCollisionPrevention && b.motor;
     let v=b.unhook();
     // Restore per-actor gravity on RT up, shutdown, script reload, and
     // invalid gameplay transitions. No global physics changes.
     if !this.stride && native_bool("0xD1F0E9882BD42914",[who]) {
         native("0x5EF7C058F31248D7",[who,true]);
         if this.brace {native("0xA95AB1D54ED7C88F",[who,true]);}
-        if release && !keepNative && finite(v) {native("0x91692E90E3664484",[who,v]);}
     }
     this.stride=false;this.owner=();this.live=b;this.sim=b;
     this.freeAge=if release {0.0} else {10.0};this.releaseV=v;
@@ -125,7 +123,8 @@ fn latch(ped,pos,hit,now) {
     this.struck=now;this.trace=now;this.error=0.0;
     this.seed=sin(0.41*b.anchor.x+0.17*b.anchor.y+0.15*b.anchor.z)*3.14;
     this.clearPose();this.wipeQueries();
-    this.sweep=();this.stepRate=0.0;this.departure=0.0;this.launchZ=pos.z;this.waitLift=0.0;this.driveV=zero();this.reject=();this.limiter=b.length;this.seatedAt=pos;this.still=0.0;this.reaction=false;this.returnRate=0.0;
+    this.seatedAt=pos;this.paid=b.length;this.plan=b.length;this.driveV=b.v;
+    this.kicked=false;this.stall=0.0;this.expected=pos;
     this.owner=ped;this.brace=false;
     // An inward run or a supported standing start can leave the line unloaded.
     // Keep the game's gait, gravity and controls until the line engages.
@@ -163,136 +162,29 @@ fn observeFree(ped,pos,dt) {
         else {this.freeAge=10.0;}
     } else {this.freeAge=10.0;}
 }
-// Authoritative full steps plus a read-only remainder sample. Commit the
-// remainder at input edges to avoid retroactively applying a new force.
-fn catchUp(old,dt,planes) {
-    let c=this.cfg;
-    let missed=limit(this.interval-dt,0.0,0.075);
-    if missed>0.003 && old.count>0 {
-        for k in 0..10 {
-            if missed<=1.0e-8 {break;}
-            let h=limit(missed,0.0,old.h);
-            old.advance(c,this.prevStick,this.lastDive,planes,h);
-            missed-=h;
-        }
-        old.clock=0.0;return old;
+// Commit only actual winch travel. The next solver prediction is provisional.
+fn settleCable(b,pos,period) {
+    let d=mag(diff(pos,b.anchor));
+    this.presentation=scale(diff(pos,this.seatedAt),1.0/period);
+    let gap=mag(diff(pos,this.expected));
+    this.error=gap;
+    if b.motor {
+        this.paid=limit(d,this.plan,this.paid);
+        if d>this.plan+0.002 && this.plan<this.paid {
+            this.stall+=period;
+            if this.attempt!=() {this.attempt.blocked+=1;}
+        } else {this.stall=0.0;}
     }
-    ()
-}
-// A step requires a completed, unobstructed capsule corridor at all
-// three heights. Do not spend time accumulated during a stall or a hitch.
-fn clearStep(ped,pos,u,now,distance) {
-    let c=this.cfg;let ready=false;
-    if this.sweep!=() {
-        let job=this.sweep;let pending=false;let blocked=false;
-        for i in 0..job.ids.len() {
-            if job.ids[i]==0 {continue;}
-            let hit=readShape(job.ids[i]);
-            if hit[0]==1 {pending=true;}
-            else if hit[0]==0 {job.ids[i]=0;}
-            else {
-                blocked=true;
-                if hit[0]==2 {this.attempt.blocked+=1;} else {this.attempt.invalid+=1;}
-            }
-        }
-        let delta=diff(pos,job.p);let along=dot(delta,job.u);
-        let fresh=now-job.at<0.105 && along>= -0.025 && along+distance<=job.span
-            && mag(plane(delta,job.u))+distance*mag(diff(u,job.u))<0.045;
-        if fresh && pending && !blocked {this.attempt.pending+=1;this.sweep=job;return false;}
-        ready=fresh && !pending && !blocked;
+    let rejected=gap>0.003+period*0.3 || this.stall>0.04;
+    if rejected && period>0.0 && b.count>0 {
+        let observed=scale(diff(pos,this.seatedAt),1.0/period);
+        if finite(observed) {b.v=observed;}
+        // Never bank a missed turn of the drum or a velocity through a wall.
+        if this.stall>0.04 {b.reelSpeed=limit(-dot(b.v,unit(diff(pos,b.anchor))),0.0,b.reelSpeed);}
     }
-    let span=limit(mag(diff(this.hook,pos))-c.minLength,0.0,0.64);
-    let ids=[];this.sweep=();
-    let offset=c.halfHeight-c.bodyRadius;
-    let base=0.09-offset;
-    if this.floorBelow(pos,now) && u.z>0.0 {
-        base=limit(this.foot.p.z-pos.z+c.bodyRadius+0.075,base,0.0);
-    }
-    for z in [base,0.0,offset] {
-        let a=plus(pos,vec3(0.0,0.0,z));
-        let id=native_int("0x7075537FD7A862E4",[a,plus(a,scale(u,span)),c.bodyRadius+0.05,17,ped,0]);
-        if id==0 {this.attempt.invalid+=1;return false;}
-        ids.push(id);
-    }
-    this.sweep=#{ids:ids,p:pos,u:u,span:span,at:now};
-    ready
-}
-fn directPull(ped,pos,b,dt,now,stick,dive,planes,actual,period,sensed) {
-    let c=this.cfg;let u=unit(diff(b.anchor,pos));
-    let remaining=limit(actual-c.minLength,0.0,1.0e6);
-    let top=limit(sqrt(2.0*c.reelAcceleration*remaining),0.0,c.maximumReelSpeed);
-    let rate=limit(this.stepRate+c.reelAcceleration*dt,0.0,top);
-    let step=limit(rate*dt,0.0,limit(remaining,0.0,0.27));
-    for w in planes {
-        let into= -dot(u,w.n);
-        if into>0.0001 {step=limit((dot(pos,w.n)-w.b)/into,0.0,step);}
-    }
-    for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
-        native("0xF863094301664992",[0,ctl,true]);
-    }
-    // Legacy checked steps are opt-in.
-    let next=pos;
-    if step<=0.000001 && remaining>0.001 {this.attempt.blocked+=1;}
-    if step/dt>mag(this.attempt.req) && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=scale(u,step/dt);}
-    let pendingBefore=this.attempt.pending;
-    if step>0.000001 && this.clearStep(ped,pos,u,now,step) {
-        native("0x53E25C7ADC65CCAE",[ped,plus(pos,scale(u,step)),true,true,false,0.0]);
-        next=native_vec3("GET_ENTITY_COORDS",[ped,false]);
-        if !finite(next) {this.restore(false);return;}
-    }
-    let achieved=mag(diff(b.anchor,next));
-    let progress=limit(actual-achieved,0.0,step);
-    this.stepRate=if achieved<=c.minLength+0.00001 {0.0} else if this.attempt.pending>pendingBefore {this.stepRate} else {progress/dt};
-    b.p=next;b.length=limit(achieved,c.minLength,1.0e6);b.clock=0.0;
-    let previous=b.v;b.v=scale(u,if progress>0.0 {this.stepRate} else {0.0});b.a=scale(diff(b.v,previous),1.0/dt);
-    b.setMotor(true,c);b.reelSpeed=this.stepRate;b.sampleMotion();
-    b.taut=true;b.impulse=0.0;b.pull=scale(u,limit(dot(diff(b.a,b.g),u),0.0,1.0e4));
-    b.tension=b.mass*mag(b.pull);
-    this.limiter=b.length;this.live=b;this.sim=b;this.driveV=b.v;
-    this.reaction=false;this.still=0.0;this.returnRate=0.0;
-    this.renderDt=0.0;this.displayLine(ped,next,now,b,stick,dive,true,planes,b.v);
-}
-// L2: GTA resolves the velocity command against its own world.
-fn tug(ped,pos,dt,now,stick,dive) {
-    let c=this.cfg;let b=this.live;
-    let delta=diff(b.anchor,pos);let u=unit(delta);
-    let remaining=limit(mag(delta)-c.minLength,0.0,1.0e6);
-    let grounded=this.floorBelow(pos,now) && !native_bool("0xB68DFF497791C813",[ped]);
-    if !b.motor {
-        this.stepRate=limit(dot(b.v,u),0.0,c.maximumReelSpeed);
-        log("HL44 tug / grounded "+grounded+" / anchor "+b.anchor);
-    }
-    let top=limit(sqrt(2.0*c.reelAcceleration*remaining),0.0,c.maximumReelSpeed);
-    let lift=grounded && delta.z>0.15 && remaining>0.25;
-    this.stepRate=limit(this.stepRate+c.reelAcceleration*dt,if lift && top>5.0 {5.0} else {0.0},top);
-    let tangent=scale(plane(b.v,u),limit(1.0-3.0*dt,0.0,1.0));
-    let cmd=plus(scale(u,this.stepRate),tangent);
-    if lift && cmd.z<4.0 {cmd.z=limit(4.0,0.0,top);}
-    cmd=cap(cmd,c.maximumReelSpeed);
-    if !finite(cmd) {this.restore(false);return;}
-    for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
-        native("0xF863094301664992",[0,ctl,true]);
-    }
-    b.p=pos;b.length=limit(mag(delta),c.minLength,1.0e6);b.clock=0.0;
-    b.a=scale(diff(cmd,b.v),1.0/dt);b.v=cmd;b.setMotor(true,c);
-    b.reelSpeed=dot(cmd,u);b.taut=true;b.sampleMotion();
-    b.pull=scale(u,limit(dot(diff(b.a,b.g),u),0.0,1.0e4));b.tension=b.mass*mag(b.pull);
-    // Correct sustained under-travel along the rope only. No stored impulse.
-    let span=if this.interval>dt {this.interval} else {dt};
-    let along=dot(diff(pos,this.seatedAt),u)/span;
-    let deficit=dot(cmd,u)-along;
-    let assist=if remaining>1.0 && now-this.attempt.at>0.05 && span<=0.08 {
-        limit((deficit-0.6)*3.0,0.0,12.0)
-    } else {0.0};
-    this.seatedAt=pos;this.limiter=b.length;this.live=b;this.sim=b;this.driveV=cmd;
-    this.still=0.0;this.reaction=false;this.returnRate=0.0;this.reject=();
-    if this.attempt.airAt==() || mag(this.attempt.req)==0.0 {this.attempt.req=cmd;}
-    native("0x91692E90E3664484",[ped,cmd]);
-    if assist>0.0 && native_exists("0xACCB24C8CE258313") {
-        native("0xACCB24C8CE258313",[ped,0,scale(u,assist),false,false,true,false]);
-        this.attempt.assisted+=1;
-    }
-    this.renderDt=dt;this.displayLine(ped,pos,now,b,stick,dive,true,[],cmd);
+    b.length=this.paid;b.p=pos;b.clock=0.0;b.sampleMotion();
+    this.seatedAt=pos;
+    b
 }
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
@@ -334,134 +226,50 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         if !inside {g.solveLimits(this.live.p,[]);g.sampleMotion();}
         this.live=g;this.sim=g;this.takePhysics(ped);
     }
-    let b=this.sim;let old=this.live;
-    if !c.customCollisionPrevention && want {
-        this.tug(ped,pos,dt,now,stick,dive);return;
-    }
-    let planes=if c.customCollisionPrevention {this.contactsAt(ped,pos,old.v,now)} else {[]};
-    if !c.customCollisionPrevention && old.motor {
-        // Lock at actual A-up position. Use observed travel after native impacts.
-        let elapsedStep=if this.interval>dt {this.interval} else {dt};
-        old.p=pos;old.clock=0.0;old.v=cap(scale(diff(pos,this.seatedAt),1.0/elapsedStep),c.maximumReelSpeed);
-        old.length=limit(mag(diff(pos,old.anchor)),c.minLength,1.0e6);
-        old.sampleMotion();this.limiter=old.length;b=old;this.interval=0.0;
-    }
-    // A sustained grounded obstruction can have no sweep hit (walking
-    // controller or a railing). Infer support only from consecutive actual
-    // positions. Never touch an airborne, moving or newly attached body.
     let period=if this.interval>dt {this.interval} else {dt};
-    let solid=native_exists("0x38B06F0020E78AE1") && native_bool("0x38B06F0020E78AE1",[ped]);
-    let travel=diff(pos,this.seatedAt);
-    this.presentation=if period>=0.003 && period<=0.06 {scale(travel,1.0/period)} else {zero()};
-    let response=if c.customCollisionPrevention {slideReaction(old.v,travel,period,solid,this.reject)} else {[old.v,()]};
-    this.reject=response[1];
-    if mag(diff(old.v,response[0]))>0.00001 {
-        old.v=response[0];old.clock=0.0;old.contacts+=1;old.sampleMotion();b=old;
-    }
-    this.seatedAt=pos;
-    let sensed=scale(travel,1.0/period);
-    let ask=mag(this.driveV);
-    let speed=dot(sensed,unit(this.driveV));
-    let resisted=c.customCollisionPrevention && period<=0.10 && ask>0.025 && speed<0.55*ask;
-    if resisted {this.still+=period;} else {this.still=0.0;}
-    this.reaction=this.still>=0.075;
-    if this.reaction && this.attempt!=() && this.still-period<0.075 {this.attempt.blocked+=1;}
-    if this.reaction && this.still-period<0.075 {
-        log("Winch rejected / request "+this.driveV+" / observed "+sensed+" / contact "+solid);
-    }
-    // Predict missed time only until the next trustworthy observation.
-    if !this.reaction {
-        let caught=this.catchUp(old,dt,planes);
-        if caught!=() {old=caught;b=old;}
-    }
-    this.prevStick=stick;
-    this.error=mag(diff(pos,old.p));
-    let actual=mag(diff(pos,old.anchor));
-    let edge=want!=old.motor;
-    if edge || !want {
-        this.sweep=();this.stepRate=0.0;this.departure=0.0;this.waitLift=0.0;this.launchZ=pos.z;
-    }
-    // A grounded start gets a checked step immediately, even while walking.
-    if want && this.departure==0.0 && actual>c.minLength && this.floorBelow(pos,now)
-       && !native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0x0E3B205C046D5EFD",[ped]) {
-        if edge || resisted || (mag(sensed)<2.0 && now-this.attempt.at<0.18) {
-            this.departure=period;
-            this.stepRate=limit(dot(sensed,unit(diff(old.anchor,pos))),0.0,c.maximumReelSpeed);
-        }
-    }
-    if want && this.departure>0.0 {
-        this.directPull(ped,pos,old,dt,now,stick,dive,planes,actual,period,sensed);
-        return;
-    }
-    let missed=old.motor && actual>old.length+0.00001 && old.length<this.limiter;
-    if missed {
-        old.length=limit(actual,old.length,this.limiter);
-        // Never accumulate powered speed against a rejected shortening.
-        let paid=limit((this.limiter-actual)/period,0.0,c.maximumReelSpeed);
-        old.reelSpeed=limit(old.reelSpeed,0.0,paid);
-        let n=radiusDir(old);
-        if radialSpeed(old)< -paid {old.v=diff(plane(old.v,n),scale(n,paid));}
-    }
-    if this.reaction {
-        // Remove only unsupported velocity along the measured deficit.
-        let lost=diff(old.v,sensed);let axis=unit(lost);
-        old.v=diff(old.v,scale(axis,limit(dot(old.v,axis),0.0,mag(lost))));
-        old.reelSpeed=0.0;
-    }
-    if edge || missed || this.reaction || this.error>0.025 || old.contacts!=b.contacts || this.lastDive!=dive {
-        let previous=old.p;
-        old.p=pos;old.clock=0.0;
-        if !(edge && !want) {old.solveLimits(previous,planes);}
-        old.sampleMotion();b=old;
-    }
-    this.limiter=old.length;
+    let b=this.settleCable(this.live,pos,period);
+    let edge=b.motor!=want;
     if edge {
-        log("Motor "+want+" / pos "+b.p+" / v "+b.v+" / radial "+radialSpeed(b)+" / length "+b.length);
-        this.forecastAt= -1.0;
+        this.kicked=false;this.stall=0.0;this.forecastAt= -1.0;
+        b.setMotor(want,c);
+        this.paid=b.length;
+        log("Motor "+want+" / length "+b.length+" / v "+b.v);
     }
-    let reconciled=if this.error>0.025 {b.p} else {old.p};
-    b.setMotor(want,c);
-    if edge && !want {this.limiter=b.length;this.returnRate=0.0;}
+    let n=radiusDir(b);
+    // A single radial impulse breaks grounded locomotion if the initial
+    // tension failed to lift us. Feed it through the same velocity write.
+    if want && !this.kicked && this.attempt.airAt==() && now-this.attempt.at>=0.09
+       && this.floorBelow(pos,now) && n.z< -0.04 && b.length>c.minLength+0.25
+       && mag(diff(pos,b.anchor))>=b.length-0.01 && radialSpeed(b)> -0.8 {
+        let kick=limit(3.0+radialSpeed(b),0.0,3.0);
+        b.v=diff(b.v,scale(n,kick));b.sampleMotion();
+        this.kicked=true;this.attempt.assisted+=1;
+    }
+    let planes=if c.customCollisionPrevention {this.contactsAt(ped,pos,b.v,now)} else {[]};
+    // Outside the constraint after a native impact, solve at the boundary.
+    // Recover the gap by bounded radial velocity only. No position writes.
+    let excess=limit(mag(diff(pos,b.anchor))-b.length,0.0,1.0e6);
+    if excess>0.0 {b.p=plus(b.anchor,scale(n,b.length));}
+    let origin=b.p;
     let total=b.fixedCount(dt);
     for j in 0..total {b.advance(c,stick,dive,planes,b.h);}
-    let live=b;
-    if b.clock>1.0e-10 {live.advance(c,stick,dive,planes,b.clock);}
-    live.clock=0.0;
-    if !finite(live.v) || !finite(live.p) {
-        log("Invalid body state");this.restore(true);this.enabled=false;return;
+    if b.clock>1.0e-10 {b.advance(c,stick,dive,planes,b.clock);}
+    b.clock=0.0;
+    let cmd=scale(diff(b.p,origin),1.0/dt);
+    if excess>0.0 {
+        let room=limit(c.maximumReelSpeed+dot(cmd,n),0.0,c.maximumReelSpeed);
+        cmd=diff(cmd,scale(n,limit(excess/(0.12+dt),0.0,room)));
     }
-    this.sim=b;this.live=live;this.lastDive=dive;
-    // Match the integrated chord with a velocity, never a coordinate
-    // write. Continuous momentum lives in live.v, not the chord average.
-    // Keep a missed host displacement separate from the integrated
-    // chord. Resolve an overstretched web over several callbacks instead
-    // of demanding an unbounded one-frame correction through an obstacle.
-    let cmd=scale(diff(live.p,reconciled),1.0/dt);
-    // Smooth out actor-side delays, only along an overstretched radius.
-    // The limited correction is never stored as momentum or passed to RT up.
-    let stretch=limit(actual-this.limiter,0.0,1.0e4);
-    let desired=limit(stretch/(0.12+dt),0.0,6.0);
-    this.returnRate=limit(desired,0.0,this.returnRate+dt*25.0);
-    if this.returnRate>0.0 {
-        cmd=plus(cmd,scale(unit(diff(live.anchor,pos)),this.returnRate));
-    }
-    for w in planes {
-        let gap=limit(dot(pos,w.n)-w.b,0.0,1.0e9);
-        let normal=dot(cmd,w.n);
-        if normal< -gap/dt {cmd=plus(cmd,scale(w.n,-gap/dt-normal));}
-    }
+    if !finite(cmd) || !finite(b.v) {this.restore(false);this.enabled=false;return;}
+    this.plan=b.length;this.expected=plus(pos,scale(cmd,dt));
+    // Store the monotone accepted length separately from the next sample.
+    b.length=this.paid;this.live=b;this.sim=b;this.driveV=cmd;
+    if want && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=cmd;}
     for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
         native("0xF863094301664992",[0,ctl,true]);
     }
-    if want && (this.attempt.airAt==() || mag(this.attempt.req)==0.0) {this.attempt.req=cmd;}
-    this.driveV=cmd;
-    if this.reaction && live.motor {
-        // The chord remains a bounded probe. Commit only observed motion.
-        live.p=pos;live.length=this.limiter;live.v=old.v;live.reelSpeed=0.0;
-        live.sampleMotion();this.live=live;this.sim=live;
-    }
     native("0x91692E90E3664484",[ped,cmd]);
-    this.renderDt=dt;this.displayLine(ped,pos,now,live,stick,dive,want,planes,cmd);
+    this.renderDt=dt;this.displayLine(ped,pos,now,b,stick,dive,want,planes,cmd);
 }
 fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     let tumble=native_bool("0xA7E3A4AAB81B1688",[ped]);
@@ -545,30 +353,14 @@ fn tick() {
     if !held && this.live.linked {
         this.finishPull(pos,if want {"RT-"} else {"A-/RT-"});
         log("HL44 RT- "+pos);
-        if !this.cfg.customCollisionPrevention && this.live.motor {
-            // Leave the engine's current velocity untouched, including impacts.
-            let h=native_float("0xEB31C3C7A18DFDD6",[]);
-            if this.interval>h {h=this.interval;}
-            if h>0.0 {this.live.v=cap(scale(diff(pos,this.seatedAt),1.0/h),this.cfg.maximumReelSpeed);}
-            this.restore(true);this.rt=false;this.lastPos=pos;return;
+        // Preserve the native post-impact velocity. Restore gravity only.
+        let h=native_float("0xEB31C3C7A18DFDD6",[]);
+        if this.interval>h {h=this.interval;}
+        if h>0.0 && this.live.count>0 {
+            let observed=scale(diff(pos,this.seatedAt),1.0/h);
+            if finite(observed) {this.live.v=observed;}
         }
-        // Account only for whole missing host callbacks before RT-up.
-        // Keep the last accepted contact velocity when motion was blocked.
-        let releaseDt=native_float("0xEB31C3C7A18DFDD6",[]);
-        if !this.reaction && releaseDt>0.0 && this.interval-releaseDt>0.003
-            && native_bool("0x0430B50DC8065BD9",[]) {
-            let planes=if this.cfg.customCollisionPrevention {this.contactsAt(ped,pos,this.live.v,now)} else {[]};
-            let caught=this.catchUp(this.live,releaseDt,planes);
-            if caught!=() && finite(caught.v) {this.live=caught;}
-        }
-        if !this.stride && releaseDt>0.0 && this.live.motor {
-            let observed=mag(diff(pos,this.live.anchor));
-            if observed>this.live.length+0.001 && observed>=this.limiter-0.001 {
-                this.live.v=plane(this.live.v,radiusDir(this.live));
-            }
-        }
-        this.restore(true);this.rt=false;this.lastPos=pos;
-        return;
+        this.restore(true);this.rt=false;this.lastPos=pos;return;
     }
     let dt=native_float("0xEB31C3C7A18DFDD6",[]);
     if elapsed>0.25 || !(dt>0.0 && dt<=0.12) || !native_bool("0x0430B50DC8065BD9",[]) {

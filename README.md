@@ -1,6 +1,6 @@
 # Highline | GTAMODS
 
-Web traversal for an offline, single-player Swing profile. **Highline 4.4-L2b** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
+Web traversal for an offline, single-player Swing profile. **Highline 4.4-L3** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
 
 ## Play
 
@@ -19,7 +19,7 @@ Live development mode skips penthouse relocation. [Gameplay log for 4.4-L1](diag
 | Dive | LB | C |
 | Debug overlay | RB + D-pad Down | F7 |
 
-For a first swing, pick a high solid ledge, move sideways, then pull briefly. Hold A to reel toward the original hit at up to 8 m/s. Holding RT suppresses jump and sprint. L2b uses a velocity command and adds force toward the anchor when movement falls behind. GTA handles collisions. Set customCollisionPrevention to true in traversal/settings.rhai to restore custom handling before rebuilding. Release A to lock the rope length and swing.
+For a first swing, pick a high solid ledge, move sideways, then pull briefly. Hold A to wind in the cable at up to 12 m/s with 20 m/s² acceleration and a 2 m minimum length. The same pendulum solver runs throughout. GTA handles collisions. Release A to lock the rope length and swing.
 
 ## Rebuild
 
@@ -30,7 +30,7 @@ python build.py --check
 python build.py --experimental
 ```
 
-The first command checks that `build/4.4-L2b/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
+The first command checks that `build/4.4-L3/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
 
 **Experimental v49** adds passive slack take-up, bounded redirection, radial braking, wrist targeting and movement diagnostics. It omits the terrace startup. The unassisted settings remain available in the intermediate v49 script. Ground launches can stall or tumble. Wall recovery and hand alignment vary. The experimental output has passed script checks. Live trials used an instrumented test driver. Development is paused.
 

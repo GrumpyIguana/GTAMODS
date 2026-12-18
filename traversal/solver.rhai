@@ -28,7 +28,7 @@ fn setMotor(on,c) {
         // Intentional gameplay brake. Lock at the attained radius only
         // when a tensile reaction can support the body. Never push it out.
         if d>=c.minLength-1.0e-8 && support>=0.0 {
-            this.length=d;this.v=tangent;this.taut=true;
+            this.length=limit(d,c.minLength,this.length);this.v=tangent;this.taut=true;
             this.tension=this.mass*support;this.sampleMotion();
         } else {this.taut=false;this.tension=0.0;}
     }
@@ -101,7 +101,7 @@ fn integrateLine(a,c,h) {
     let radial=dot(this.v,n);
     let speed=this.reelSpeed;
     let next=if this.motor {limit(speed+c.reelAcceleration*h,0.0,c.maximumReelSpeed)} else {0.0};
-    let finish=limit(l-next*h,limit(c.minLength,0.0,l),l);
+    let finish=limit(l-0.5*(speed+next)*h,limit(c.minLength,0.0,l),l);
     if finish<=c.minLength {next=0.0;}
     let rate=(l-finish)/h;
     let accel=limit((next-speed)/h,0.0,c.reelAcceleration);
