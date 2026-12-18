@@ -1,0 +1,94 @@
+// Existing RhaiHook input, projection and silk renderer bindings.
+fn facing(rot) {
+    let yaw = rot.z;
+    vec3(-sin(yaw),cos(yaw),0.0)
+}
+fn readMove() {
+    let x=0.0; let y=0.0;
+    if this.analog {
+        x=native_float("0xACD84A9C13C36472",[0,this.moveX]);
+        y=-native_float("0xACD84A9C13C36472",[0,this.moveY]);
+        if !(abs(x)>0.16 && abs(x)<1.05) {x=0.0;}
+        if !(abs(y)>0.16 && abs(y)<1.05) {y=0.0;}
+    }
+    if key_down("W") {y=1.0;} else if key_down("S") {y=-1.0;}
+    if key_down("D") {x=1.0;} else if key_down("A") {x=-1.0;}
+    cap(vec3(x,y,0.0),1.0)
+}
+fn moveDir(dir,axes) {
+    plus(scale(dir,axes.y),scale(vec3(dir.y,-dir.x,0.0),axes.x))
+}
+fn screen(point) {
+    let x = out(); let y = out();
+    if !native_bool("0x3374F13934AF2850",[point,x,y]) { return (); }
+    let u=x.float(); let v=y.float();
+    if u >= 0.0 && u <= 1.0 && v >= 0.0 && v <= 1.0 { return [u,v]; }
+    ()
+}
+// Clip on the real wrist-to-anchor segment, including near-plane crossings.
+// Perspective sends a 3D line to a 2D line. Only continue toward the
+// viewport edge for a confirmed viewport exit with two
+// distinct visible points. A near-axial strand has no reliable direction.
+fn silk_exit(base,uv,hidden,start,fraction) {
+    if uv[0]<0.001 || uv[0]>0.999 || uv[1]<0.001 || uv[1]>0.999 {return uv;}
+    let x=uv[0]-base[0];let y=uv[1]-base[1];
+    if x*x+y*y<0.000016 {return uv;}
+    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
+    if !finite(eye) || !finite(rot) {return uv;}
+    let forward=vec3(-sin(rot.z)*cos(rot.x),cos(rot.z)*cos(rot.x),sin(rot.x));
+    let depth=dot(diff(hidden,eye),forward);
+    let startZ=dot(diff(start,eye),forward);
+    if startZ<=0.0 {return uv;}
+    let q=1.0e6;
+    if x>0.000001 {q=(1.0-uv[0])/x;} else if x< -0.000001 {q= -uv[0]/x;}
+    if y>0.000001 {q=limit((1.0-uv[1])/y,0.0,q);} else if y< -0.000001 {q=limit(-uv[1]/y,0.0,q);}
+    if depth>0.0 {
+        // A point in front of the camera can fail the engine screen test
+        // before reaching the viewport border. Continue only if the real
+        // endpoint projects beyond that border by perspective division.
+        if fraction<0.0001 || fraction>=1.0 {return uv;}
+        let available=startZ*(1.0-fraction)/(fraction*depth);
+        if q>available {return uv;}
+    }
+    [limit(uv[0]+q*x,0.0,1.0),limit(uv[1]+q*y,0.0,1.0)]
+}
+fn silk_border(origin,span,inside,outside,uv) {
+    let from=inside;let to=outside;
+    let base=uv;let hidden=plus(origin,scale(span,outside));
+    for j in 0..16 {
+        let t=(inside+outside)*0.5;
+        let pt=screen(plus(origin,scale(span,t)));
+        if pt==() {outside=t;} else {inside=t;uv=pt;}
+    }
+    silk_exit(base,uv,hidden,plus(origin,scale(span,from)),(inside-from)/(to-from))
+}
+fn silk(pos,hook,age,tension,seed) {
+    let a=screen(pos);let b=screen(hook);
+    let tip=if b!=() {1.0} else {0.0};
+    let span=diff(hook,pos);
+    if a==() || b==() {
+        let part=if a!=() {0.0} else {1.0};
+        let uv=if a!=() {a} else {b};
+        if uv==() {
+            for step in [0.001,0.002,0.004,0.008,0.016,0.032,0.064,0.125,0.25,0.5,0.75,0.875] {
+                uv=screen(plus(pos,scale(span,step)));
+                if uv!=() {part=step;break;}
+            }
+            if uv==() {return;}
+        }
+        if a==() {a=silk_border(pos,span,part,0.0,uv);}
+        if b==() {b=silk_border(pos,span,part,1.0,uv);}
+    }
+    draw_silk([a[0],a[1],b[0],b[1],age,mag(diff(hook,pos)),tension,tip,seed]);
+}
+fn marker() {
+    draw_rect(0.4965,0.4988,0.007,0.0024,"#c2fff6");
+    draw_rect(0.4993,0.4938,0.0014,0.0124,"#c2fff6");
+}
+fn bracket(x,y) {
+    for a in [-1.0,1.0] {
+        draw_rect(x+0.0075*a-0.0006,y-0.0037,0.0012,0.0074,"#82ffdd");
+        draw_rect(x-0.0021,y+0.0133*a-0.001,0.0042,0.002,"#82ffdd");
+    }
+}
