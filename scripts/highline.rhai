@@ -1,9 +1,9 @@
-// Highline 4.4-L5-P25 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P26 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
-// Highline 4.4-L5-P25 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P26 locking winch. SI units, +Z up.
 fn swingSettings() {
-    #{controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
+    #{handCannon:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
       steering:26.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
       autoUp:0.0, elasticity:0.0, assist:false, showHud:false,
       velocityScale:0.23, forceScale:0.003, bodyRadius:0.39, halfHeight:0.91}
@@ -1114,6 +1114,31 @@ fn shotTarget(ped,pos) {
     }
     far
 }
+// Scripted shell. Use the free wrist, or a shoulder-relative fallback when
+// animation streaming has not provided a usable bone sample yet.
+fn handShell(ped,pos,now) {
+    if !native_exists("0x5CE1AA79C886F927") || !native_exists("0x6256DACF8290A709") {
+        notify("Hand cannon unavailable");this.fireAt= -1.0;return;
+    }
+    let aim=this.pressTarget;this.pressTarget=();
+    if aim==() {aim=this.shotTarget(ped,pos);}
+    if aim==() {return;}
+    let right=!this.live.linked || this.lead!=4;
+    let bone=if right {7966} else {34606};
+    let forward=unit(horizontal(diff(aim,pos)));
+    let side=vec3(forward.y,-forward.x,0.0);
+    let start=plus(plus(pos,vec3(0.0,0.0,0.38)),scale(side,if right {0.32} else {-0.32}));
+    if this.bones {
+        let wrist=native_vec3("0xBF1794B1E83F8039",[ped,bone,zero()]);
+        let reach=mag(diff(wrist,pos));
+        if finite(wrist) && reach>0.035 && reach<1.5 {start=wrist;}
+    }
+    let ray=diff(aim,start);
+    if mag(ray)<0.01 {return;}
+    this.nextShot=now+0.55;
+    this.rounds.push(#{p:start,v:scale(unit(ray),190.0),age:0.0,owner:ped,cannon:true});
+    log("RB hand cannon "+bone+" from "+start+" target "+aim+" linked "+this.live.linked);
+}
 fn swingFire(ped,pos,now,rb,edge,shortcut) {
     if shortcut {this.fireAt= -1.0;return;}
     if rb {native("0xF863094301664992",[0,this.coverKey,true]);}
@@ -1125,6 +1150,7 @@ fn swingFire(ped,pos,now,rb,edge,shortcut) {
     if rb && now<this.fireAt {return;}
     if !rb {this.fireAt= -1.0;}
     if now<this.nextShot || !localSession(ped) {return;}
+    if this.cfg.handCannon {this.handShell(ped,pos,now);return;}
     this.nextShot=now+0.125;
     if !this.gunReady {notify("Swing fire unavailable");this.fireAt= -1.0;return;}
     if native_bool("0x739BA6AEDB4EFF39",[ped]) {return;}
@@ -1157,7 +1183,7 @@ fn swingFire(ped,pos,now,rb,edge,shortcut) {
         let travel=limit(mag(ray)/78.0,0.05,3.5);
         let velocity=scale(ray,1.0/travel);
         velocity.z+=0.5*this.cfg.gravity*travel;
-        this.rounds.push(#{p:start,v:velocity,age:0.0,owner:ped});
+        this.rounds.push(#{p:start,v:velocity,age:0.0,owner:ped,cannon:false});
         log("RB launcher fired linked "+this.live.linked+" target "+aim);
         return;
     }
@@ -1173,18 +1199,20 @@ fn flyRounds(ped,dt) {
     let keep=[];let gravity=vec3(0.0,0.0,-this.cfg.gravity);
     for round in this.rounds {
         if round.owner!=ped {continue;}
-        let dest=ballistic(round.p,round.v,gravity,dt);
+        let accel=if round.cannon {zero()} else {gravity};
+        let dest=ballistic(round.p,round.v,accel,dt);
         let id=native_int("0x5CE1AA79C886F927",[round.p,dest,511,ped,0]);
         let hit=readShape(id);
         if hit[0]==2 {
             let point=plus(hit[1],scale(hit[2],0.06));
-            native("0x6256DACF8290A709",[point,0,1.0,true,false,0.25]);
-            log("RB launcher impact "+point);continue;
+            let power=if round.cannon {3.0} else {1.0};
+            native("0x6256DACF8290A709",[point,0,power,true,false,0.25]);
+            log("RB impact cannon "+round.cannon+" at "+point);continue;
         }
         if hit[0]!=0 {log("RB launcher sweep unavailable");continue;}
         round.age+=dt;
-        if round.age>=3.6 {log("RB launcher miss");continue;}
-        round.p=dest;round.v=plus(round.v,scale(gravity,dt));
+        if (round.cannon && round.age>=1.4) || round.age>=3.6 {log("RB launcher miss");continue;}
+        round.p=dest;round.v=plus(round.v,scale(accel,dt));
         if this.project {
             let xy=screen(dest);
             if xy!=() {
@@ -1294,7 +1322,7 @@ fn start() {
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
     this.readSwitch();
-    log("Highline 4.4-L5-P25 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    log("Highline 4.4-L5-P26 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     this.pin=();this.pinVelocity=zero();
@@ -1745,7 +1773,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     if this.hud {this.showPhysics(live,pos,this.dir,stick,dive,want,now,planes);}
     let status=if want {"PULL "+(live.reelSpeed*10.0).round()/10.0+" m/s  LT "+(this.pressure*100.0).round().to_int()+"%"} else if live.taut {"TAUT"} else {"SLACK"};
     if this.pin!=() {status=if want {"CAR GRAPPLE"} else if this.towActive {"TOW"} else {"CAR LINK"};}
-    draw_text(status+"    |    A reel    LT boost    RB fire    RT hold",0.327,0.89);
+    draw_text(status+"    |    A reel    LT boost    RB cannon    RT hold",0.327,0.89);
     if this.hud && now>=this.trace {
         log("Body / "+status+" / pos "+pos+" / velocity "+live.v+" / command "+cmd+" / length "+live.length+" / distance "+mag(diff(live.p,live.anchor))+" / tension "+live.tension+" / drift "+this.error);
         this.trace=now+0.65;
@@ -1761,7 +1789,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P25 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P26 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -1865,7 +1893,7 @@ fn tick() {
         marker(held,now);
         if !this.aimShown {log("P6c center reticle submitted");this.aimShown=true;}
     }
-    if held && !this.webInput {
+    if !this.cfg.handCannon && held && !this.webInput {
         let current=this.captureGun(ped);
         if current!=0 || (!native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped])) {this.gun=current;}
     }

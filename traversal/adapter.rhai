@@ -94,7 +94,7 @@ fn start() {
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
     this.readSwitch();
-    log("Highline 4.4-L5-P25 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    log("Highline 4.4-L5-P26 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     this.pin=();this.pinVelocity=zero();
@@ -545,7 +545,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     if this.hud {this.showPhysics(live,pos,this.dir,stick,dive,want,now,planes);}
     let status=if want {"PULL "+(live.reelSpeed*10.0).round()/10.0+" m/s  LT "+(this.pressure*100.0).round().to_int()+"%"} else if live.taut {"TAUT"} else {"SLACK"};
     if this.pin!=() {status=if want {"CAR GRAPPLE"} else if this.towActive {"TOW"} else {"CAR LINK"};}
-    draw_text(status+"    |    A reel    LT boost    RB fire    RT hold",0.327,0.89);
+    draw_text(status+"    |    A reel    LT boost    RB cannon    RT hold",0.327,0.89);
     if this.hud && now>=this.trace {
         log("Body / "+status+" / pos "+pos+" / velocity "+live.v+" / command "+cmd+" / length "+live.length+" / distance "+mag(diff(live.p,live.anchor))+" / tension "+live.tension+" / drift "+this.error);
         this.trace=now+0.65;
@@ -561,7 +561,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P25 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P26 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -665,7 +665,7 @@ fn tick() {
         marker(held,now);
         if !this.aimShown {log("P6c center reticle submitted");this.aimShown=true;}
     }
-    if held && !this.webInput {
+    if !this.cfg.handCannon && held && !this.webInput {
         let current=this.captureGun(ped);
         if current!=0 || (!native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped])) {this.gun=current;}
     }

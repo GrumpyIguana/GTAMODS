@@ -1,3 +1,18 @@
+let solo=s;solo.armed=false;solo.blasts=0;solo.shots=0;solo.keys=["PAD_RB"];
+solo.frame();solo.keys=[];solo.frame();
+if solo.rounds.len()!=1 || solo.lastBone!=7966 || solo.shots!=0 {throw "unarmed cannon";}
+let shell=solo.rounds[0];
+if !shell.cannon || mag(cross(unit(shell.v),diff(solo.crossPoint,shell.p)))>0.001 {throw "aim";}
+solo.frame();solo.frame();if solo.blasts!=1 || solo.power!=3.0 {throw "shell impact";}
+let swing=s;swing.air=true;swing.noFloor=true;swing.keys=["PAD_RT"];swing.blasts=0;
+for i in 0..5 {swing.frame();}
+swing.tumbling=true;swing.keys.push("PAD_RB");
+for i in 0..31 {swing.frame();}
+if !swing.live.linked || swing.blasts!=2 {throw ["cannon burst",swing.blasts];}
+let shortcut=s;shortcut.keys=["PAD_RB","PAD_RIGHT"];shortcut.blasts=0;
+for i in 0..10 {shortcut.frame();}
+if shortcut.rounds.len()!=0 || shortcut.blasts!=0 {throw "shortcut fired cannon";}
+s.cfg.handCannon=false;
 let ground=s;ground.shots=0;ground.gunId=123;ground.armed=true;
 ground.keys=["PAD_RB"];ground.frame();let target=ground.crossPoint;
 ground.keys=[];ground.angle=1.2;ground.frame();

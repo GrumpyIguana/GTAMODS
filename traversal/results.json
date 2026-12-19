@@ -1,6 +1,6 @@
 {
   "scope": "Rhai WASM and mocked game host. No live gameplay.",
-  "script_sha256": "9832b3d3a17d135c46aa07c50f461cf9b6c1a207dde5c8b0c7a87aa5313082ae",
+  "script_sha256": "e17bc3a25dedc20227666cb2cbd81e8d339b70d8221b836236374e8b2b16df21",
   "runtime_sha256": "4aa7eb923d5772cb6da4b03c019e4ae203573a63a987396829f05381e79def37",
   "sdk_checked": true,
   "results": {

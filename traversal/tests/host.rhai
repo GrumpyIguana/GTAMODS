@@ -50,7 +50,7 @@ fn native_vec3(name,args) {
     if name=="GET_ENTITY_COORDS" {return this.pos;}
     if name=="0x13D4BE90ACAD1FDA" {return plus(this.pos,vec3(0.0,-3.0,2.0));}
     if name=="0x7A22D9359FD97A42" {if this.rendering==true && this.contains("mockRot") {return this.mockRot;} return vec3(0.42,0.0,this.angle);}
-    if name=="0xBF1794B1E83F8039" {return plus(this.pos,vec3(0.16,0.55,0.47));}
+    if name=="0xBF1794B1E83F8039" {this.lastBone=args[1];return plus(this.pos,vec3(0.16,0.55,0.47));}
     throw name;
 }
 fn native_bool(name,args) {
@@ -120,7 +120,7 @@ fn native_int(name,args) {
     throw name;
 }
 fn native(name,args) {
-    if name=="0x6256DACF8290A709" {this.blasts+=1;return;}
+    if name=="0x6256DACF8290A709" {this.blasts+=1;this.power=args[2];return;}
     if name=="0x389F90D37989AB34" {
         if args[4]!=this.gunId || this.online==true {throw "invalid swing shot";}
         this.shots+=1;this.shotStart=args[0];this.shotDir=unit(diff(args[1],args[0]));return;
