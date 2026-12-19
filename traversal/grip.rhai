@@ -124,7 +124,13 @@ fn airGrip(ped,pos,live,now,tumble) {
     // Slightly forward, relaxed elbow, held in body space during rolls.
     let rest=vec3(-sign*0.28,0.13,0.055);
     let balance=plus(rest,cap(scale(diff(arms[1],rest),0.24),0.11));
-    this.poseAt=now;
+    if this.experimental {
+        balance=balance28(this.controlPose,-sign);
+        if this.controlPose=="hang" {
+            balance=plus(vec3(-sign*0.16,0.0,0.42),scale(unit(line),0.48));
+        }
+    }
+    this.poseAt=now;this.ikAt=now;
     // Reduce tracking lag when the actor rolls under the fixed world anchor.
     let moving=tumble || this.poseMode=="fall";
     this.poseLead=poseBlend(this.poseLead,arms[0],dt,if moving {0.033} else {0.065},if moving {6.0} else {3.2});

@@ -1,6 +1,6 @@
 {
   "scope": "Rhai WASM and mocked game host. No live gameplay.",
-  "script_sha256": "f84560546c5217b42cc24325995f495218e596975d3c1d71cbbf28ed399f5d63",
+  "script_sha256": "44da83679aa7b227005a188142e510feec25a67c91eb28669c9da3a529265c5b",
   "runtime_sha256": "4aa7eb923d5772cb6da4b03c019e4ae203573a63a987396829f05381e79def37",
   "sdk_checked": true,
   "results": {
@@ -378,6 +378,9 @@
     ],
     "airborne": [
       "spin damping, pose persistence, trajectory parity, work accounting"
+    ],
+    "controlled": [
+      "guard on departure, paired motor, release, native recovery, chain, F4, landing"
     ]
   }
 }

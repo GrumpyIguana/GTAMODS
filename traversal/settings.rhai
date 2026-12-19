@@ -1,4 +1,4 @@
-// Highline 4.4-L5-P27 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P28 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{bodyStabilization:true,airbornePosing:true,winchTuning:false,bodyTelemetry:true,
       bodyFrequency:4.0,angularAccel:32.0,maxTurnRate:3.5,winchPower:160000.0,winchAccel:110.0,

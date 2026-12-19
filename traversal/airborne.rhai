@@ -70,7 +70,7 @@ fn rootControl(ped,pos,v,h,air,rag) {
     let target=unit(plus(z,plus(scale(heading,lean),scale(turn,0.22))));
     this.goalUp=unit(plus(this.goalUp,scale(diff(target,this.goalUp),blendGain(dt,0.14))));
     let error=tiltAxis(u,this.goalUp,f);this.tilt=mag(error);
-    if !air || !this.cfg.bodyStabilization || !this.spinWrite || this.omega==() {return;}
+    if this.experimental || !air || !this.cfg.bodyStabilization || !this.spinWrite || this.omega==() {return;}
     // Only act on an airborne physical body or clear runaway spin.
     // A discontinuity at a task/actor transition is not a spin sample.
     if mag(this.omega)>24.0 || (!rag && mag(this.omega)<2.5) {return;}
@@ -89,8 +89,13 @@ fn fallArms(ped,now,v) {
     let spread=0.47+limit(-v.z/140.0,0.0,0.16);
     let lift=0.29+limit(v.z*0.004,-0.07,0.11);
     let other=if this.lead==3 {4} else {3};
-    this.poseLead=poseBlend(this.poseLead,vec3(sign*spread,0.17,lift),dt,0.15,2.8);
-    this.poseFree=poseBlend(this.poseFree,vec3(-sign*spread,0.17,lift),dt,0.15,2.8);
+    let right=vec3(sign*spread,0.17,lift);let left=vec3(-sign*spread,0.17,lift);
+    if this.experimental {
+        right=balance28(this.controlPose,sign);left=balance28(this.controlPose,-sign);
+    }
+    this.poseLead=poseBlend(this.poseLead,right,dt,0.15,2.8);
+    this.poseFree=poseBlend(this.poseFree,left,dt,0.15,2.8);
+    this.ikAt=now;
     this.poseAt=now;this.poseMode="fall";
     native("0x903113263CD8863E",[ped,this.lead,ped,-1,this.poseLead,0,90,140]);
     native("0x903113263CD8863E",[ped,other,ped,-1,this.poseFree,0,90,140]);
@@ -102,7 +107,7 @@ fn traceVector(v) {
     [v.x,v.y,v.z]
 }
 fn flushAir() {
-    if this.airRows.len()>0 {log("HL27 "+this.airRows);this.airRows=[];}
+    if this.airRows.len()>0 {log("HL28 "+this.airRows);this.airRows=[];}
 }
 fn bodyFrame(now) {
     if !this.bodyValid {return;}
@@ -117,30 +122,45 @@ fn bodyFrame(now) {
     let air=this.actualAir || this.actualFall;let rag=this.actualRag;
     let linked=this.live.linked;
     let previous=this.bodyPhase;
+    if this.releasedNow && mag(this.releaseV)>15.0 {this.releaseUntil=now+0.26;}
+    this.controlPose=this.phase28(now,linked,this.live.motor,motion);
+    let trial=this.experimental && this.bypass=="" && !this.special28;
     if air {this.flightUntil=now+0.12;}
     if air || now<this.flightUntil {
         this.bodyPhase=if linked {if this.live.motor {"pull"} else {"swing"}} else if motion.z>1.0 {"ascent"} else {"fall"};
         if v==() {this.axisF=();this.axisU=();}
         this.rootControl(ped,pos,motion,h,air,rag);
-        if !linked && air {this.fallArms(ped,now,motion);}
+        if !linked && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
+            this.fallArms(ped,now,motion);
+        }
     } else if previous!="ground" {
         this.resetFlight();
     }
     this.bodyPos=pos;this.bodyStamp=now;
-    if !this.cfg.bodyTelemetry {return;}
+    if !this.cfg.bodyTelemetry {this.recordControl(now);return;}
     let bits=(if this.buttonRT {1} else {0})+(if this.buttonA {2} else {0})+(if this.buttonLT {4} else {0});
     let edge=bits!=this.inputBits || previous!=this.bodyPhase || this.wasLinked!=linked;
     edge=edge || this.lastRag!=rag || this.lastAir!=this.actualAir || this.lastFall!=this.actualFall;
     this.lastRag=rag;this.lastAir=this.actualAir;this.lastFall=this.actualFall;
     this.inputBits=bits;this.wasLinked=linked;
+    let braced=this.brace==true || this.guardPed28!=();
+    edge=edge || this.modeEdge || this.controlPose!=this.lastPhase28 || this.lastBrace28!=braced;
+    this.modeEdge=false;this.lastPhase28=this.controlPose;this.lastBrace28=braced;
     if edge || (now>=this.airNext && (linked || air || rag)) {
         let cmd=if linked && !this.stride {this.driveV} else if this.releasedNow {this.releaseV} else {()};
         let cost=this.armUs+((seconds()-t)*1000000.0).round().to_int();
+        let observed=if rag {"ragdoll"} else if this.upState {"getting up"} else if this.chute28 {"parachute fall"}
+            else if this.actualFall {"falling"} else if this.actualAir {"air"} else {"ground flags"};
+        let selected=if this.experimental {"P28"} else {"P27"};
+        let ikAge=if this.ikAt>=0.0 {now-this.ikAt} else {()};
         this.airRows.push([now,bits,this.rawLT,this.pressure,this.actualAir,this.actualFall,rag,this.bodyPhase,
             linked,traceVector(this.axisF),traceVector(this.axisU),traceVector(this.omega),traceVector(this.spinCmd),this.tilt,this.alignment,traceVector(v),traceVector(cmd),h,cost,
-            this.motorJ,this.residualJ,this.reconcileJ,this.controlJ,this.frameMs,this.brace==true,this.lossJ,this.setupJ,this.live.length,this.live.reelSpeed,this.live.tension,this.pin!=(),this.poseMode,this.cfg.bodyStabilization,this.cfg.airbornePosing && this.cfg.controlledSwingPose,this.cfg.winchTuning]);
+            this.motorJ,this.residualJ,this.reconcileJ,this.controlJ,this.frameMs,braced,this.lossJ,this.setupJ,this.live.length,this.live.reelSpeed,this.live.tension,this.pin!=(),this.poseMode,this.cfg.bodyStabilization && !this.experimental,this.cfg.airbornePosing && this.cfg.controlledSwingPose,this.cfg.winchTuning,
+            selected,this.controlPose,observed,this.priorDrive,this.priorMode,traceVector(this.priorCmd),
+            traceVector(this.travelDelta),this.trackingError,this.contact28,this.bypass,ikAge]);
         this.motorJ=0.0;this.residualJ=0.0;this.reconcileJ=0.0;this.controlJ=0.0;this.lossJ=0.0;this.setupJ=0.0;
         this.airNext=now+0.12;
     }
+    this.recordControl(now);
     if this.airRows.len()>=8 || now>=this.airFlush {this.flushAir();this.airFlush=now+1.4;}
 }

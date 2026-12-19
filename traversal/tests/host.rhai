@@ -58,6 +58,7 @@ fn native_vec3(name,args) {
     throw name;
 }
 fn native_bool(name,args) {
+    if ["0x0D0FF113D58B1E2A","0xF0E3EDFF82317425","0xED6A4B3D621CD89C","0xB74019DCAC1734B0"].contains(name) {return false;}
     if name=="0xA03313B33C26950B" {return args[0]==55 && this.gone!=true;}
     if name=="0x739BA6AEDB4EFF39" {return false;}
     if name=="0xF5C1568E3496F097" {
@@ -74,7 +75,7 @@ fn native_bool(name,args) {
     if ["0xFF5F4068312543A6","0xD464F8E521B3E7B4"].contains(name) {return false;}
     if ["0x4D5F4AE35AED4C0E","0x4C80A64DFE011982","0x1070FE7F53D6DAC1"].contains(name) {return true;}
     if name=="0x0E3B205C046D5EFD" {return false;}
-    if name=="0x38B06F0020E78AE1" {return false;}
+    if name=="0x38B06F0020E78AE1" {return this.mockCollision==true;}
     if name=="0xE890D75D3AD79003" {return this.running==true;}
     if name=="0xD3F03E97A81BA832" {return this.sprinting==true;}
     if name=="0x0430B50DC8065BD9" || name=="0xD1F0E9882BD42914" {return true;}
@@ -155,7 +156,7 @@ fn native(name,args) {
         }
         this.hand=args[1];this.aim=args[4];return;
     }
-    if name=="0xA95AB1D54ED7C88F" {this.rag=args[1];return;}
+    if name=="0xA95AB1D54ED7C88F" {this.rag=args[1];this.braceChanges+=1;return;}
     if name=="0x5EF7C058F31248D7" {
         if this.gravityOn==args[1] {throw "gravity twice";}
         this.gravityOn=args[1];this.toggles+=1;return;
@@ -175,7 +176,7 @@ fn frame() {
     this.hostV=plus(this.hostV,scale(g,this.dt));
     this.tick();this.press=[];
 }
-let s=#{fireBlocks:0,pos:zero(),hostV:zero(),time:0.0,dt:0.025,writeAt: -1.0,gravityOn:true,toggles:0,writes:0,
+let s=#{braceChanges:0,fireBlocks:0,pos:zero(),hostV:zero(),time:0.0,dt:0.025,writeAt: -1.0,gravityOn:true,toggles:0,writes:0,
   surface:vec3(0.0,108.0,81.0),normal:vec3(0.0,-1.0,0.0),angle:0.0,heading:0.0,
   missing:"",keys:[],press:[],air:false,car:false,hit:true,occluded:false,status:2,panel:false,wall:zero()};
 s.start();s.frame();s.keys=["PAD_RB","PAD_LEFT"];s.frame();
