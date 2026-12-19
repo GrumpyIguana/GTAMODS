@@ -12,7 +12,7 @@ if error>0.00001 || stretch>1.0e-8 {throw [error,stretch];}
 let a=bodyState(vec3(0.0,0.0,-100.0),zero(),c);
 a.bindLine(zero());a.setMotor(true,c);
 for i in 0..240 {a.advance(c,zero(),false,[],h);}
-if abs(a.v.z-c.maximumReelSpeed)>1.0e-6 || abs(a.length-79.6)>0.00001 {throw a;}
+if abs(a.v.z-c.maximumReelSpeed)>1.0e-6 || abs(a.length-68.05)>0.00001 {throw a;}
 let left=a.length;let previous=a.v;
 a.setMotor(false,c);if mag(a.v)>1.0e-8 || a.pull!=zero() {throw "A release";}
 a.advance(c,zero(),false,[],h);

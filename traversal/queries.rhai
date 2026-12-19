@@ -1,6 +1,8 @@
 // RhaiHook shape tests. World mask 17 and result protocol are the
 // same as the working Arc 1.6 probes. Zero handles never authorize hits.
 fn worldRay(ped,a,b) { native_int("0xC22B06F181160A27",[a,b,17,ped,0]) }
+// Add vehicle intersections only to web targeting, never floor/clearance.
+fn webRay(ped,a,b) {native_int("0xC22B06F181160A27",[a,b,19,ped,0])}
 fn readShape(h) {
     if h==0 {return [-1];}
     let found=out();let point=out();let normal=out();let actor=out();
@@ -10,7 +12,7 @@ fn readShape(h) {
     if !found.bool() {return [0];}
     let p=point.vec3();let n=normal.vec3();
     if !finite(p) || !finite(n) || mag(n)<0.80 || mag(n)>1.25 {return [-1];}
-    [2,p,unit(n)]
+    [2,p,unit(n),actor.entity()]
 }
 fn beginFan(ped,eye,view,yaw,now) {
     this.fan=[];this.ranked=[];this.fanAt=now;
@@ -18,7 +20,7 @@ fn beginFan(ped,eye,view,yaw,now) {
     for i in 0..rays.len() {
         let ray=rays[i];
         let reach=if i==0 {198.0} else {155.0};
-        let id=worldRay(ped,eye,plus(eye,scale(ray,reach)));
+        let id=webRay(ped,eye,plus(eye,scale(ray,reach)));
         if id!=0 {
             this.fan.push(#{id:id,ray:ray,view:view,direct:i==0,checking:false,eye:eye});
         }
@@ -35,18 +37,21 @@ fn scanAnchors(ped,pos,eye,view,yaw,stick,v,now,held) {
         if hit[0]== -1 {expired=true;continue;}
         if job.checking {
             // A clear second ray must terminate just short of the hit.
-            if hit[0]==0 {
+            let sameCar=job.pin!=() && hit[0]==2 && hit.len()>3 && hit[3]==job.pin.car;
+            if hit[0]==0 || sameCar {
                 job.visible=true;job.checked=now;this.ranked.push(job);
             }
             continue;
         }
         if hit[0]!=2 {continue;}
         let p=hit[1];let n=hit[2];
+        job.pinTime=now;job.pin=if hit.len()>3 {this.vehiclePin(hit[3],p)} else {()};
+        if type_of(job.pin)=="bool" {continue;}
         if mag(diff(pos,p))<this.cfg.minLength || scoreHit(pos,v,view,stick,p,n,job.direct)<=0.0 {continue;}
         let from=plus(pos,vec3(0.0,0.0,0.34));
         let tip=plus(p,scale(n,0.085));
         if dot(diff(from,p),n)<0.02 {continue;}
-        job.id=worldRay(ped,from,tip);
+        job.id=webRay(ped,from,tip);
         job.p=p;job.n=n;job.source=pos;job.checking=true;
         if job.id!=0 {pending.push(job);}
     }

@@ -23,7 +23,7 @@ for fps in [30,60,120,144] {
     b.setMotor(true,c);b.trial(2*fps,fps,c);
     let motorSpeed=mag(b.v);
     if abs(cross(b.p,b.v).z-angular)>1.0e-6 || abs(radialSpeed(b)+c.maximumReelSpeed)>1.0e-7
-       || abs(b.length-114.6)>0.00001 || abs(mag(b.p)-b.length)>1.0e-7
+       || abs(b.length-103.05)>0.00001 || abs(mag(b.p)-b.length)>1.0e-7
        || kinetic(b)+potential(b)<=energy {throw ["2",b];}
     let pre=b.v;let side=b.tangent;let len=b.length;let p=b.p;b.setMotor(false,c);
     let change=mag(diff(b.v,pre));

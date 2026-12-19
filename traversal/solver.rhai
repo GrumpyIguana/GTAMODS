@@ -71,7 +71,9 @@ fn orbit(n,a,h) {
     let normal=dot(a,n);let lateral=plane(a,n);let u=vt;
     for j in 0..6 {
         let f=0.5*h/(1.0+k*k*dot(u,u));
-        u=scale(plus(vt,scale(lateral,f)),1.0/(1.0+f*k*normal));
+        let nextU=scale(plus(vt,scale(lateral,f)),1.0/(1.0+f*k*normal));
+        if nextU.x==u.x && nextU.y==u.y && nextU.z==u.z {break;}
+        u=nextU;
     }
     let arm=plus(n,scale(u,k));let factor=2.0/(1.0+k*k*dot(u,u));
     let dest=unit(diff(scale(arm,factor),n));
@@ -125,10 +127,12 @@ fn integrateLine(a,c,h) {
         this.length=finish;return;
     }
     let lo=0.0;let hi=h;
+    let c0=dot(r,r)-l*l;let c1=2.0*(dot(r,this.v)+l*rate);
+    let c2=dot(this.v,this.v)+dot(r,a)-rate*rate;
+    let c3=dot(this.v,a);let c4=0.25*dot(a,a);
     for j in 0..29 {
-        let mid=0.5*(lo+hi);let q=ballistic(r,this.v,a,mid);
-        let bound=l-rate*mid;
-        if dot(q,q)>bound*bound {hi=mid;} else {lo=mid;}
+        let mid=0.5*(lo+hi);
+        if (((c4*mid+c3)*mid+c2)*mid+c1)*mid+c0>0.0 {hi=mid;} else {lo=mid;}
     }
     n=unit(ballistic(r,this.v,a,hi));
     this.v=plus(this.v,scale(a,hi));
@@ -139,7 +143,19 @@ fn loads(c,stick,dive) {
     let a=this.g;
     if !this.linked {return a;}
     let n=radiusDir(this);
-    if mag(stick)>0.0 {a=plus(a,scale(plane(cap(stick,1.0),n),c.steering));}
+    if mag(stick)>0.0 {
+        // Camera-relative thrust cannot pay out cable or pull radially.
+        // Recover steering authority at oblique angles without normalizing
+        // a near-zero projection or changing the stick's analog magnitude.
+        let axis=cap(stick,1.0);
+        let steer=plane(axis,n);
+        let boost=limit(mag(axis)/limit(mag(steer),0.001,1.0),1.0,1.6);
+        // Lean across the current arc at speed, without braking the forward component.
+        let travel=plane(this.v,n);
+        let side=plane(steer,unit(travel));
+        let lean=limit((mag(travel)-4.0)/20.0,0.0,1.0);
+        a=plus(a,scale(plus(steer,scale(side,0.45*lean)),c.steering*boost));
+    }
     if dive {a=plus(a,plane(vec3(0.0,0.0,-c.dive),n));}
     if c.assist && c.damping>0.0 {a=diff(a,scale(this.v,c.damping));}
     a

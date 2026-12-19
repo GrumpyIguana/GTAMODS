@@ -1,3 +1,32 @@
+let guard=s;
+if guard.damageAllowed!=false {throw "protection missing";}
+guard.keys=["F9"];guard.frame();
+if !guard.damageAllowed {throw "protection release";}
+guard.keys=[];guard.frame();guard.keys=["F9"];guard.frame();
+if guard.damageAllowed {throw "protection toggle";}
+guard.stop();if !guard.damageAllowed {throw "protection cleanup";}
+let controls=s;controls.start();controls.keys=["PAD_RT"];controls.frame();
+if controls.enabled || controls.fireBlocks!=0 {throw "weapon blocked at startup";}
+controls.keys=["F6"];controls.frame();controls.keys=[];controls.frame();
+if !controls.enabled || controls.fireBlocks!=0 {throw "idle weapon block";}
+controls.keys=["PAD_RT"];controls.frame();
+if controls.fireBlocks!=2 {throw "trigger not reserved";}
+controls.keys=[];controls.frame();
+if controls.fireBlocks!=2 {throw "weapon block persisted";}
+let sw=s;sw.command=#{switchId:"one",mode:"on"};sw.start();sw.frame();
+if !sw.enabled {throw "launcher on";}
+sw.command=#{switchId:"two",mode:"off"};sw.time+=1.0;sw.frame();
+if sw.enabled {throw "launcher off";}
+for mode in ["fresh","reload","missing floor","away","online"] {
+    let y=s;y.street=true;y.cold=mode!="reload";y.moves=0;y.online=mode=="online";
+    y.pos=if mode=="away" {zero()} else {vec3(-22.12,-926.37,184.36)};
+    y.surface=vec3(-114.54,-861.24,8.58);y.normal=vec3(0.0,0.0,1.0);
+    y.hit=mode!="missing floor";y.command=#{switchId:"fresh",mode:"on"};
+    y.start();for j in 0..40 {y.frame();}
+    if mode=="fresh" {
+        if y.moves!=1 || abs(y.pos.z-9.61)>0.001 {throw ["street",y.moves,y.pos];}
+    } else if y.moves!=0 {throw ["unexpected spawn",mode];}
+}
 let runs=[];
 for variant in ["stop","toggle","vehicle","RT","reload"] {
     let x=s;x.keys=["SPACE","SHIFT"];x.press=["F7"];
@@ -18,6 +47,14 @@ for kind in ["left","right","both","F6"] {
     if kind=="F6" {k=["F6"];}
     q.keys=k;for j in 0..20 {q.frame();if !q.enabled {throw ["toggle",kind];}}
     q.keys=[];q.frame();q.keys=k;q.frame();if q.enabled {throw "off";}
+}
+for initial in [true,false] {
+    let t=s;t.enabled=initial;t.time+=3.0;t.keys=[];t.frame();
+    t.keys=["PAD_RB","PAD_LEFT"];
+    for i in 0..50 {t.frame();}
+    if !t.enabled || !t.chordDone {throw "resume hold";}
+    t.keys=[];t.frame();t.time+=0.4;t.keys=["PAD_RB","PAD_LEFT"];t.frame();
+    if t.enabled {throw "tap after recovery";}
 }
 let m=s;m.missing="0x5EF7C058F31248D7";m.start();m.keys=["PAD_RT"];m.frame();
 if m.ready || !m.gravityOn || m.writes>0 {throw "unsupported";}

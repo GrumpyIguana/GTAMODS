@@ -8,8 +8,19 @@ fn readMove() {
     if this.analog {
         x=native_float("0xACD84A9C13C36472",[0,this.moveX]);
         y=-native_float("0xACD84A9C13C36472",[0,this.moveY]);
-        if !(abs(x)>0.16 && abs(x)<1.05) {x=0.0;}
-        if !(abs(y)>0.16 && abs(y)<1.05) {y=0.0;}
+    }
+    // Movement actions are suppressed during traversal. Read the unbound
+    // pair when the normal input channel is neutral, never sum both.
+    if this.unboundMove && this.live.linked && !(x*x+y*y>0.0144) {
+        x=native_float("0x13ADF63AA47B2F63",[0,this.moveX]);
+        y=-native_float("0x13ADF63AA47B2F63",[0,this.moveY]);
+    }
+    if !(abs(x)<=1.05 && abs(y)<=1.05) {x=0.0;y=0.0;}
+    let radius=sqrt(x*x+y*y);
+    if radius<=0.12 {x=0.0;y=0.0;}
+    else {
+        let gain=limit((radius-0.12)/0.88,0.0,1.0)/radius;
+        x*=gain;y*=gain;
     }
     if key_down("W") {y=1.0;} else if key_down("S") {y=-1.0;}
     if key_down("D") {x=1.0;} else if key_down("A") {x=-1.0;}
@@ -56,7 +67,7 @@ fn silk_exit(base,uv,hidden,start,fraction) {
 fn silk_border(origin,span,inside,outside,uv) {
     let from=inside;let to=outside;
     let base=uv;let hidden=plus(origin,scale(span,outside));
-    for j in 0..16 {
+    for j in 0..10 {
         let t=(inside+outside)*0.5;
         let pt=screen(plus(origin,scale(span,t)));
         if pt==() {outside=t;} else {inside=t;uv=pt;}
@@ -82,9 +93,19 @@ fn silk(pos,hook,age,tension,seed) {
     }
     draw_silk([a[0],a[1],b[0],b[1],age,mag(diff(hook,pos)),tension,tip,seed]);
 }
-fn marker() {
-    draw_rect(0.4965,0.4988,0.007,0.0024,"#c2fff6");
-    draw_rect(0.4993,0.4938,0.0014,0.0124,"#c2fff6");
+// Screen-space reticle. Outline stays visible against sky and walls.
+fn marker(held,now) {
+    let ink="#10171f";
+    let bright=if held {"#65ffcd"} else if sin(now*5.0)>0.0 {"#ffffff"} else {"#e2fff9"};
+    for sign in [-1.0,1.0] {
+        let x=0.5+sign*0.0075;let y=0.5+sign*0.0133;
+        draw_rect(x-0.004,0.4972,0.008,0.0056,ink);
+        draw_rect(0.4984,y-0.0071,0.0032,0.0142,ink);
+        draw_rect(x-0.0033,0.4986,0.0066,0.0028,bright);
+        draw_rect(0.4992,y-0.0058,0.0016,0.0116,bright);
+    }
+    draw_rect(0.498,0.4964,0.004,0.0072,ink);
+    draw_rect(0.499,0.4982,0.002,0.0036,bright);
 }
 fn bracket(x,y) {
     for a in [-1.0,1.0] {
