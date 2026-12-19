@@ -1,0 +1,10 @@
+[15:50:55.376] [highline.rhai] HL28 launch P27 seconds 0.07828089999999932 rise 0.7192535400390625 lifted true rag false
+[15:52:22.903] [highline.rhai] HL28 launch P27 seconds 0.11646319999999832 rise 1.3256263732910156 lifted true rag false
+[15:53:20.641] [highline.rhai] P28 | Controlled trial
+[15:53:23.562] [highline.rhai] HL28 launch P28 seconds 0.12311459999997965 rise 1.2464711666107178 lifted true rag false
+[15:53:52.279] [highline.rhai] P28 | Controlled trial
+[15:53:56.419] [highline.rhai] HL28 launch P28 seconds 0.13181710000000635 rise 1.8470518589019775 lifted true rag false
+[15:53:59.162] [highline.rhai] P28 | Controlled trial
+[15:54:00.604] [highline.rhai] HL28 launch P28 seconds 0.05248979999998937 rise 0.6058998107910156 lifted true rag false
+[15:54:01.219] [highline.rhai] HL28 native recovery blocked
+[15:54:02.080] [highline.rhai] HL28 launch P28 seconds 0.1318270999999811 rise 1.7531352043151855 lifted true rag false

@@ -1,0 +1,198 @@
+[15:50:25.415] [highline.rhai] started
+[15:50:25.418] [highline.rhai] HL28 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge
+[15:50:25.418] notification : Highline 4.4-L5-P28 ON
+[15:50:25.418] [highline.rhai] Highline 4.4-L5-P28 ON / launcher switch
+[15:50:25.419] [highline.rhai] Highline 4.4-L5-P28 Locking Winch ready / continuous / Hz 120.0 / reel limit 42.0
+[15:50:25.419] [highline.rhai] Offline player can take damage: false
+[15:50:25.419] notification : Test protection ON | F9 toggles
+[15:50:25.420] [highline.rhai] P6c center reticle submitted
+[15:50:45.452] [highline.rhai] Offline player can take damage: false
+[15:50:51.642] [highline.rhai] HL45 RT pressed
+[15:50:52.138] [highline.rhai] HL45 released without anchor
+[15:50:52.296] [highline.rhai] HL45 RT pressed
+[15:50:52.740] [highline.rhai] HL45 released without anchor
+[15:50:53.485] [highline.rhai] HL45 RT pressed
+[15:50:54.005] [highline.rhai] HL45 released without anchor
+[15:50:54.310] [highline.rhai] HL45 RT pressed
+[15:50:54.494] [highline.rhai] HL45 released without anchor
+[15:50:54.705] [highline.rhai] HL45 RT pressed
+[15:50:54.753] [highline.rhai] Attach / anchor (-91.53, -842.40, 209.74) / length 107.95474939539919 / incoming (-0.17, 1.33, 0.00) / v (-0.17, 1.33, 0.00)
+[15:50:55.373] [highline.rhai] Orbit start 3 fov 49.55027770996094
+[15:50:55.376] [highline.rhai] HL28 launch P27 seconds 0.07828089999999932 rise 0.7192535400390625 lifted true rag false
+[15:50:58.098] [highline.rhai] HL45 pull / A- start 107.95474939539919 final 61.57154397675489 min 61.57154397675489 retracted 46.3832054186443 peakTarget 20.0 peakIn 20.097244879889068 takeoffBefore 16.424841329672173 after 17.48222405463457 airborneTransitions 2 horizontal 49.463614312009994 rise 8.187713623046875 outgoing (-4.82, 10.29, -22.24) shortfalls 18 stalls 2 groundTicks 2 resets 1 reason A-
+[15:51:00.935] [highline.rhai] HL45 pull / RT- start 61.57154397675489 final 48.19553994193593 min 48.19553994193593 retracted 13.376004034818962 peakTarget 0.0 peakIn 38.95645183518151 takeoffBefore  after  airborneTransitions 0 horizontal 29.56936155872725 rise 41.97166442871094 outgoing (-30.77, 23.28, 67.35) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason RT-
+[15:51:00.936] [highline.rhai] HL45 RT- (-122.44, -811.40, 191.85)
+[15:51:00.936] [highline.rhai] Detach / handoff true / velocity (-30.77, 23.28, 67.35)
+[15:51:12.396] [highline.rhai] HL45 RT pressed
+[15:51:12.473] [highline.rhai] Attach / anchor (-507.93, -500.69, 231.13) / length 175.8556051580378 / incoming (-13.70, 15.22, -32.22) / v (-13.70, 15.22, -32.22)
+[15:51:16.388] [highline.rhai] HL45 pull / A- start 175.8556051580378 final 152.7883378992385 min 152.7883378992385 retracted 23.06726725879929 peakTarget 20.0 peakIn 19.977825777861934 takeoffBefore  after  airborneTransitions 0 horizontal 66.86683193867817 rise 0.0 outgoing (-53.92, 31.78, -25.54) shortfalls 15 stalls 2 groundTicks 0 resets 1 reason A-
+[15:51:17.058] [highline.rhai] HL45 RT- (-474.73, -498.73, 82.02)
+[15:51:17.058] [highline.rhai] Detach / handoff true / velocity (2.61, 7.25, 0.95)
+[15:51:18.462] [highline.rhai] HL45 RT pressed
+[15:51:18.500] [highline.rhai] Attach / anchor (-471.67, -478.99, 71.54) / length 9.769887104125452 / incoming (3.22, 5.82, -10.66) / v (3.22, 5.82, -10.66)
+[15:51:19.702] [highline.rhai] HL45 RT- (-468.92, -476.85, 62.39)
+[15:51:19.703] [highline.rhai] Detach / handoff true / velocity (-7.66, 14.26, 0.85)
+[15:51:21.714] [highline.rhai] HL45 RT pressed
+[15:51:21.752] [highline.rhai] Attach / anchor (-481.05, -453.38, 53.01) / length 17.855012718238793 / incoming (2.43, 5.28, -12.45) / v (2.26, 5.39, -12.43)
+[15:51:23.274] [highline.rhai] HL45 RT- (-479.63, -439.56, 41.72)
+[15:51:23.275] [highline.rhai] Detach / handoff true / velocity (-20.42, 13.04, 11.92)
+[15:51:25.268] [highline.rhai] HL45 RT pressed
+[15:51:25.303] [highline.rhai] Attach / anchor (-601.00, -442.71, 93.44) / length 96.39121048039613 / incoming (-19.31, 12.83, -0.84) / v (-19.31, 12.83, -0.84)
+[15:51:28.635] [highline.rhai] HL45 pull / A- start 96.39121048039613 final 96.39121048039613 min 96.39121048039613 retracted 0.0 peakTarget 0.0 peakIn 8.85680564569873 takeoffBefore  after  airborneTransitions 0 horizontal 96.86050645583465 rise 25.747238159179688 outgoing (-261.46, -165.82, 183.10) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason A-
+[15:51:28.654] [highline.rhai] HL45 RT- (-666.30, -376.47, 63.68)
+[15:51:28.655] [highline.rhai] Detach / handoff true / velocity (-55.05, -39.10, 41.23)
+[15:51:31.687] [highline.rhai] HL45 RT pressed
+[15:51:31.776] [highline.rhai] Attach / anchor (-807.39, -451.68, 141.82) / length 16.05036633915651 / incoming (-35.08, -22.78, 8.25) / v (-37.91, -10.54, 10.32)
+[15:51:32.321] [highline.rhai] HL45 RT- (-821.96, -458.00, 144.20)
+[15:51:32.322] [highline.rhai] Detach / handoff true / velocity (-14.74, 38.09, 4.35)
+[15:51:33.271] [highline.rhai] HL45 RT pressed
+[15:51:33.314] [highline.rhai] Attach / anchor (-822.89, -420.56, 142.12) / length 12.442069525158182 / incoming (-12.15, 35.26, -4.16) / v (-5.07, 36.07, -5.37)
+[15:51:33.828] [highline.rhai] HL45 RT- (-824.80, -408.65, 139.38)
+[15:51:33.828] [highline.rhai] Detach / handoff true / velocity (37.58, 3.40, -9.23)
+[15:51:35.245] [highline.rhai] HL45 RT pressed
+[15:51:35.387] [highline.rhai] Attach / anchor (-690.33, -470.95, 184.19) / length 148.35021897459225 / incoming (2.88, 1.68, -12.10) / v (5.35, 0.36, -10.94)
+[15:51:37.296] [highline.rhai] HL45 pull / A- start 148.35021897459225 final 143.49542872177102 min 143.49542872177102 retracted 4.854790252821232 peakTarget 20.0 peakIn 20.30799683574556 takeoffBefore  after  airborneTransitions 0 horizontal 9.680356967235763 rise 0.0 outgoing (18.29, -4.62, -22.90) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason A-
+[15:51:37.579] [highline.rhai] HL45 RT- (-779.91, -411.27, 89.30)
+[15:51:37.580] [highline.rhai] Detach / handoff true / velocity (20.65, -6.17, -23.38)
+[15:51:38.919] [highline.rhai] HL45 RT pressed
+[15:51:38.955] [highline.rhai] Attach / anchor (-695.77, -455.90, 95.12) / length 79.87166954482537 / incoming (19.11, -5.17, -29.72) / v (19.12, -5.18, -29.72)
+[15:51:40.730] [highline.rhai] HL45 pull / A- start 79.87166954482537 final 55.642557938971 min 55.642557938971 retracted 24.229111605854364 peakTarget 42.0 peakIn 41.79820289958096 takeoffBefore  after  airborneTransitions 0 horizontal 18.14442884182235 rise 15.60171127319336 outgoing (-1.29, -6.57, -2.57) shortfalls 17 stalls 2 groundTicks 0 resets 1 reason A-
+[15:51:40.742] [highline.rhai] HL45 RT- (-733.34, -434.85, 59.89)
+[15:51:40.743] [highline.rhai] Detach / handoff true / velocity (-1.50, -6.92, -2.42)
+[15:51:41.612] [highline.rhai] HL45 RT pressed
+[15:51:42.101] [highline.rhai] HL45 released without anchor
+[15:51:42.429] [highline.rhai] HL45 RT pressed
+[15:51:42.465] [highline.rhai] Attach / anchor (-696.15, -460.07, 83.16) / length 56.39128663587632 / incoming (0.93, -2.82, -11.87) / v (5.27, -4.78, -7.65)
+[15:51:45.492] [highline.rhai] HL45 pull / RT- start 56.39128663587632 final 3.7236242755121856 min 3.7236242755121856 retracted 52.66766236036413 peakTarget 10.073316058398266 peakIn 39.89577753185823 takeoffBefore  after  airborneTransitions 0 horizontal 39.528306527548494 rise 41.4035758972168 outgoing (-35.75, 66.38, -1.49) shortfalls 47 stalls 3 groundTicks 0 resets 1 reason RT-
+[15:51:45.492] [highline.rhai] HL45 RT- (-696.46, -459.93, 86.87)
+[15:51:45.492] [highline.rhai] Detach / handoff true / velocity (-35.75, 66.38, -1.49)
+[15:51:46.907] [highline.rhai] HL45 RT pressed
+[15:51:46.959] [highline.rhai] Attach / anchor (-681.69, -421.89, 127.45) / length 96.40579760857712 / incoming (-27.95, 53.66, -12.11) / v (7.02, 24.20, 16.39)
+[15:51:47.744] [highline.rhai] HL45 pull / A- start 96.40579760857712 final 82.7253400005588 min 82.7253400005588 retracted 13.680457608018315 peakTarget 42.0 peakIn 41.96183438269291 takeoffBefore  after  airborneTransitions 0 horizontal 14.38954216057371 rise 12.994384765625 outgoing (17.62, 21.51, 16.51) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason A-
+[15:51:47.799] [highline.rhai] HL45 RT- (-725.57, -359.21, 96.00)
+[15:51:47.799] [highline.rhai] Detach / handoff true / velocity (18.07, 20.89, 16.36)
+[15:51:49.059] [highline.rhai] HL45 RT pressed
+[15:51:49.096] [highline.rhai] Attach / anchor (-620.21, -431.38, 123.13) / length 129.8736193957389 / incoming (15.80, 19.59, 4.19) / v (18.63, 16.20, 4.65)
+[15:51:50.320] [highline.rhai] HL45 pull / A- start 129.8736193957389 final 97.74459825479728 min 97.74459825479728 retracted 32.12902114094162 peakTarget 42.0 peakIn 41.842060431245564 takeoffBefore  after  airborneTransitions 0 horizontal 42.25145928210609 rise 1.31689453125 outgoing (32.94, 12.70, -7.35) shortfalls 16 stalls 1 groundTicks 0 resets 1 reason A-
+[15:51:50.432] [highline.rhai] HL45 RT- (-653.62, -340.36, 110.64)
+[15:51:50.432] [highline.rhai] Detach / handoff true / velocity (33.52, 11.20, -8.26)
+[15:51:51.273] [highline.rhai] HL45 RT pressed
+[15:51:51.312] [highline.rhai] Attach / anchor (-618.36, -432.97, 131.71) / length 106.06550067531714 / incoming (32.31, 8.45, -13.55) / v (32.91, -1.17, -10.62)
+[15:51:54.008] [highline.rhai] HL45 pull / A-/RT- start 106.06550067531714 final 57.96537892649037 min 57.96537892649037 retracted 48.10012174882677 peakTarget 2.005529962480068 peakIn 23.510327639587423 takeoffBefore  after  airborneTransitions 0 horizontal 128.80329447462069 rise 4.306983947753906 outgoing (-22.14, -68.59, 21.94) shortfalls 39 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[15:51:54.008] [highline.rhai] HL45 RT- (-574.15, -455.38, 101.67)
+[15:51:54.008] [highline.rhai] Detach / handoff true / velocity (-22.14, -68.59, 21.94)
+[15:51:57.207] [highline.rhai] HL45 RT pressed
+[15:51:57.355] [highline.rhai] Attach / anchor (-656.21, -616.30, 119.37) / length 26.192064791413863 / incoming (-12.76, -36.73, -14.10) / v (-12.76, -36.73, -14.10)
+[15:51:58.239] [highline.rhai] HL45 RT- (-656.69, -639.14, 106.56)
+[15:51:58.239] [highline.rhai] Detach / handoff true / velocity (-42.75, 1.21, -0.66)
+[15:51:58.979] [highline.rhai] HL45 RT pressed
+[15:51:59.013] [highline.rhai] Attach / anchor (-689.03, -612.42, 106.41) / length 26.222972064299693 / incoming (-39.24, 0.71, -9.32) / v (-39.24, 0.71, -9.32)
+[15:51:59.539] [highline.rhai] HL45 RT- (-707.10, -629.57, 98.21)
+[15:51:59.539] [highline.rhai] Detach / handoff true / velocity (-26.29, 31.31, -6.26)
+[15:52:00.193] [highline.rhai] HL45 RT pressed
+[15:52:00.229] [highline.rhai] Attach / anchor (-710.79, -600.82, 94.74) / length 16.61608572341757 / incoming (-25.50, 29.35, -13.22) / v (-15.58, 34.53, -11.01)
+[15:52:00.823] [highline.rhai] HL45 RT- (-718.87, -587.74, 88.43)
+[15:52:00.823] [highline.rhai] Detach / handoff true / velocity (33.24, 22.26, 2.75)
+[15:52:01.315] [highline.rhai] HL45 RT pressed
+[15:52:01.353] [highline.rhai] Attach / anchor (-659.54, -553.43, 97.75) / length 55.0070843388682 / incoming (30.62, 23.16, -1.64) / v (30.62, 23.16, -1.64)
+[15:52:01.833] [highline.rhai] HL45 RT- (-692.51, -568.25, 86.78)
+[15:52:01.834] [highline.rhai] Detach / handoff true / velocity (30.62, 23.16, -6.38)
+[15:52:01.891] [highline.rhai] HL45 RT pressed
+[15:52:01.944] [highline.rhai] HL45 released without anchor
+[15:52:03.561] [highline.rhai] HL45 RT pressed
+[15:52:03.598] [highline.rhai] Attach / anchor (-576.06, -546.50, 103.97) / length 79.70252717836719 / incoming (28.34, 18.58, -21.85) / v (28.34, 18.58, -21.85)
+[15:52:05.349] [highline.rhai] HL45 pull / A-/RT- start 79.70252717836719 final 57.47838034070401 min 57.47838034070401 retracted 22.224146837663184 peakTarget 18.744643244696217 peakIn 41.548158313896124 takeoffBefore  after  airborneTransitions 0 horizontal 58.004397243601716 rise 14.564781188964844 outgoing (71.13, -13.94, 27.76) shortfalls 9 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[15:52:05.349] [highline.rhai] HL45 RT- (-560.33, -523.05, 57.37)
+[15:52:05.349] [highline.rhai] Detach / handoff true / velocity (71.13, -13.94, 27.76)
+[15:52:06.817] [highline.rhai] HL45 RT pressed
+[15:52:07.105] [highline.rhai] Attach / anchor (-280.03, -545.39, 159.35) / length 190.31691308362582 / incoming (52.18, -10.18, 0.54) / v (52.18, -10.18, 0.54)
+[15:52:08.266] [highline.rhai] HL45 RT- (-392.88, -555.59, 74.98)
+[15:52:08.266] [highline.rhai] Detach / handoff true / velocity (52.18, -10.18, -10.86)
+[15:52:08.710] [highline.rhai] HL45 RT pressed
+[15:52:08.750] [highline.rhai] Attach / anchor (-290.34, -507.66, 96.84) / length 98.45593112732669 / incoming (49.51, -11.03, -14.41) / v (49.51, -11.03, -14.41)
+[15:52:10.088] [highline.rhai] HL45 pull / A- start 98.45593112732669 final 79.81379053206835 min 79.81379053206835 retracted 18.64214059525834 peakTarget 42.0 peakIn 42.084860382610685 takeoffBefore  after  airborneTransitions 0 horizontal 6.557129197131667 rise 0.0 outgoing (2.06, 7.36, -10.67) shortfalls 2 stalls 0 groundTicks 0 resets 1 reason A-
+[15:52:10.160] [highline.rhai] HL45 RT- (-329.43, -560.55, 51.63)
+[15:52:10.161] [highline.rhai] Detach / handoff true / velocity (2.22, 7.54, -10.92)
+[15:52:11.649] [highline.rhai] HL45 RT pressed
+[15:52:11.976] [highline.rhai] Attach / anchor (-326.79, -546.39, 26.60) / length 2.8256933576578485 / incoming (0.96, 1.79, 0.62) / v (0.96, 1.79, 0.62)
+[15:52:12.364] [highline.rhai] HL45 pull / A-/RT- start 2.8256933576578485 final 2.0 min 2.0 retracted 0.8256933576578485 peakTarget 0.0 peakIn 9.032061577844928 takeoffBefore  after  airborneTransitions 0 horizontal 1.3605780378749042 rise 1.3530235290527344 outgoing (0.08, 0.43, 0.90) shortfalls 3 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[15:52:12.364] [highline.rhai] HL45 RT- (-327.14, -546.01, 25.57)
+[15:52:12.364] [highline.rhai] Detach / handoff true / velocity (0.08, 0.43, 0.90)
+[15:52:13.412] [highline.rhai] Orbit released
+[15:52:22.223] [highline.rhai] HL45 RT pressed
+[15:52:22.263] [highline.rhai] Attach / anchor (-267.20, -511.74, 65.89) / length 67.53590688082319 / incoming (4.24, 3.85, 0.02) / v (4.24, 3.85, 0.02)
+[15:52:22.901] [highline.rhai] Orbit start 4 fov 49.55027770996094
+[15:52:22.903] [highline.rhai] HL28 launch P27 seconds 0.11646319999999832 rise 1.3256263732910156 lifted true rag false
+[15:52:26.240] [highline.rhai] HL45 pull / RT- start 67.53590688082319 final 13.073626447510408 min 13.073626447510408 retracted 54.462280433312785 peakTarget 20.0 peakIn 23.073130239898845 takeoffBefore 17.534646041691303 after 17.953566037118435 airborneTransitions 2 horizontal 60.42100759566445 rise 39.671165466308594 outgoing (9.57, 53.60, 25.19) shortfalls 37 stalls 2 groundTicks 1 resets 1 reason RT-
+[15:52:26.240] [highline.rhai] HL45 RT- (-255.39, -515.18, 62.30)
+[15:52:26.240] [highline.rhai] Detach / handoff true / velocity (9.57, 53.60, 25.19)
+[15:52:28.452] [highline.rhai] HL45 RT pressed
+[15:52:28.487] [highline.rhai] Attach / anchor (-255.54, -492.82, 78.82) / length 20.58207627703048 / incoming (2.58, 0.04, -8.66) / v (-1.29, 3.48, -3.00)
+[15:52:31.103] [highline.rhai] HL45 pull / A- start 20.58207627703048 final 10.511855700129168 min 10.511855700129168 retracted 10.070220576901313 peakTarget 15.929621803892399 peakIn 15.924076375594348 takeoffBefore  after  airborneTransitions 0 horizontal 0.8171938719966008 rise 10.526351928710938 outgoing (6.02, 1.38, 0.76) shortfalls 21 stalls 1 groundTicks 0 resets 1 reason A-
+[15:52:31.136] [highline.rhai] HL45 RT- (-255.22, -488.12, 69.43)
+[15:52:31.136] [highline.rhai] Detach / handoff true / velocity (6.22, 1.40, 0.90)
+[15:52:32.518] [highline.rhai] HL45 RT pressed
+[15:52:32.553] [highline.rhai] Attach / anchor (-261.50, -475.73, 81.08) / length 23.34556508255459 / incoming (4.56, 3.04, -7.36) / v (0.47, 5.60, -2.61)
+[15:52:34.119] [highline.rhai] HL45 pull / A- start 23.34556508255459 final 6.674982026992027 min 6.674982026992027 retracted 16.670583055562563 peakTarget 16.71411821476118 peakIn 16.79609579327344 takeoffBefore  after  airborneTransitions 0 horizontal 19.83342293914806 rise 15.477054595947266 outgoing (-22.43, 1.80, 30.81) shortfalls 16 stalls 0 groundTicks 0 resets 1 reason A-
+[15:52:34.153] [highline.rhai] HL45 RT- (-265.47, -470.60, 79.51)
+[15:52:34.153] [highline.rhai] Detach / handoff true / velocity (-19.09, -2.95, 32.39)
+[15:52:37.574] [highline.rhai] HL45 RT pressed
+[15:52:37.609] [highline.rhai] Attach / anchor (-292.95, -487.54, 128.09) / length 41.74581585957252 / incoming (-4.20, 6.48, -5.56) / v (-4.73, -0.38, -1.16)
+[15:52:40.082] [highline.rhai] HL45 pull / A-/RT- start 41.74581585957252 final 7.932343579531695 min 7.932343579531695 retracted 33.81347228004082 peakTarget 20.0 peakIn 20.10376070515025 takeoffBefore  after  airborneTransitions 0 horizontal 37.61563481214238 rise 20.741287231445313 outgoing (3.83, 8.46, 23.52) shortfalls 36 stalls 2 groundTicks 0 resets 1 reason A-/RT-
+[15:52:40.082] [highline.rhai] HL45 RT- (-298.15, -491.67, 123.77)
+[15:52:40.082] [highline.rhai] Detach / handoff true / velocity (3.83, 8.46, 23.52)
+[15:52:44.306] [highline.rhai] HL45 RT pressed
+[15:52:44.346] [highline.rhai] Attach / anchor (-396.96, -468.71, 147.84) / length 112.85377502641116 / incoming (1.72, 7.90, -11.12) / v (-1.75, 7.44, -10.88)
+[15:52:48.431] [highline.rhai] HL45 pull / A- start 112.85377502641116 final 43.47896732809945 min 43.47896732809945 retracted 69.37480769831171 peakTarget 20.0 peakIn 20.12822127761237 takeoffBefore  after  airborneTransitions 0 horizontal 142.49265241684662 rise 0.0 outgoing (-24.65, 15.72, 32.61) shortfalls 59 stalls 1 groundTicks 0 resets 1 reason A-
+[15:52:48.468] [highline.rhai] HL45 RT- (-429.52, -458.87, 120.76)
+[15:52:48.468] [highline.rhai] Detach / handoff true / velocity (-23.17, 15.28, 33.52)
+[15:52:53.901] [highline.rhai] HL45 RT pressed
+[15:52:53.934] [highline.rhai] Attach / anchor (-504.47, -430.85, 217.09) / length 70.10211551755955 / incoming (-14.82, 15.09, -7.92) / v (-8.08, 0.34, 4.71)
+[15:52:57.755] [highline.rhai] HL45 pull / A- start 70.10211551755955 final 13.935663440688991 min 13.935663440688991 retracted 56.16645207687056 peakTarget 20.0 peakIn 21.246992506987596 takeoffBefore  after  airborneTransitions 0 horizontal 66.66243053447464 rise 37.15394592285156 outgoing (-2.53, -10.91, 35.51) shortfalls 40 stalls 0 groundTicks 0 resets 1 reason A-
+[15:52:57.770] [highline.rhai] HL45 RT- (-507.47, -443.97, 213.50)
+[15:52:57.770] [highline.rhai] Detach / handoff true / velocity (-2.17, -9.32, 35.82)
+[15:53:01.247] [highline.rhai] HL45 RT pressed
+[15:53:01.288] [highline.rhai] Attach / anchor (-515.30, -495.16, 243.69) / length 32.580916907743045 / incoming (-1.84, -9.22, -2.01) / v (-1.84, -9.22, -2.01)
+[15:53:01.790] [highline.rhai] HL45 RT- (-516.33, -477.10, 264.86)
+[15:53:01.790] [highline.rhai] Detach / handoff true / velocity (-1.84, -9.22, -6.96)
+[15:53:16.996] [highline.rhai] Orbit released
+[15:53:20.641] [highline.rhai] P28 | Controlled trial
+[15:53:23.157] [highline.rhai] HL45 RT pressed
+[15:53:23.194] [highline.rhai] Attach / anchor (-503.71, -501.61, 90.03) / length 99.9452870522529 / incoming (1.81, -0.11, 0.02) / v (1.81, -0.11, 0.02)
+[15:53:23.560] [highline.rhai] Orbit start 5 fov 49.55027770996094
+[15:53:23.562] [highline.rhai] HL28 launch P28 seconds 0.12311459999997965 rise 1.2464711666107178 lifted true rag false
+[15:53:26.254] [highline.rhai] HL45 pull / A- start 99.9452870522529 final 97.6874698610591 min 97.6874698610591 retracted 2.2578171911937943 peakTarget 20.0 peakIn 19.318869828420254 takeoffBefore 17.591312028467655 after 17.980856023728848 airborneTransitions 6 horizontal 2.00381015153054 rise 2.2810723781585693 outgoing (-6.95, -6.03, 5.15) shortfalls 104 stalls 2 groundTicks 2 resets 1 reason A-
+[15:53:26.274] [highline.rhai] HL45 RT- (-540.10, -532.56, 4.66)
+[15:53:26.274] [highline.rhai] Detach / handoff true / velocity (0.14, 0.01, -0.47)
+[15:53:26.909] [highline.rhai] Orbit released
+[15:53:52.279] [highline.rhai] P28 | Controlled trial
+[15:53:55.959] [highline.rhai] HL45 RT pressed
+[15:53:55.999] [highline.rhai] Attach / anchor (-406.17, -526.46, 87.76) / length 156.11763744700906 / incoming (1.74, -0.52, 0.03) / v (1.74, -0.52, 0.03)
+[15:53:56.417] [highline.rhai] Orbit start 6 fov 49.55027770996094
+[15:53:56.419] [highline.rhai] HL28 launch P28 seconds 0.13181710000000635 rise 1.8470518589019775 lifted true rag false
+[15:53:58.355] [highline.rhai] HL45 pull / A- start 156.11763744700906 final 154.24390628326276 min 154.24390628326276 retracted 1.8737311637462994 peakTarget 20.0 peakIn 12.373694173476405 takeoffBefore 17.75976399332285 after 18.248243987560272 airborneTransitions 4 horizontal 1.0557765177380332 rise 1.857616662979126 outgoing (2.15, 0.13, -3.32) shortfalls 66 stalls 1 groundTicks 2 resets 1 reason A-
+[15:53:58.490] [highline.rhai] HL45 RT- (-535.72, -535.20, 3.68)
+[15:53:58.490] [highline.rhai] Detach / handoff true / velocity (0.43, -0.02, 3.75)
+[15:53:58.579] [highline.rhai] Orbit released
+[15:53:58.649] [highline.rhai] Orbit start 7 fov 49.55027770996094
+[15:53:59.162] [highline.rhai] P28 | Controlled trial
+[15:53:59.183] [highline.rhai] Orbit released
+[15:54:00.423] [highline.rhai] HL45 RT pressed
+[15:54:00.458] [highline.rhai] Attach / anchor (-426.54, -522.86, 80.36) / length 133.92063100944554 / incoming (0.51, 0.01, -0.00) / v (0.51, 0.01, -0.00)
+[15:54:00.603] [highline.rhai] Orbit start 8 fov 47.760902404785156
+[15:54:00.604] [highline.rhai] HL28 launch P28 seconds 0.05248979999998937 rise 0.6058998107910156 lifted true rag false
+[15:54:01.219] [highline.rhai] HL28 native recovery blocked
+[15:54:01.758] [highline.rhai] HL45 pull / A-/RT- start 133.92063100944554 final 130.77048782308543 min 130.77048782308543 retracted 3.1501431863601113 peakTarget 42.0 peakIn 34.383198069338775 takeoffBefore 24.686052194883942 after 27.686052351346135 airborneTransitions 3 horizontal 0.5582443057940893 rise 4.877139568328857 outgoing (0.40, 0.05, -10.08) shortfalls 56 stalls 1 groundTicks 1 resets 1 reason A-/RT-
+[15:54:01.758] [highline.rhai] HL45 RT- (-534.78, -535.18, 3.81)
+[15:54:01.758] [highline.rhai] Detach / handoff true / velocity (0.40, 0.05, -10.08)
+[15:54:01.911] [highline.rhai] HL45 RT pressed
+[15:54:01.948] [highline.rhai] Attach / anchor (-434.05, -521.39, 78.44) / length 126.33880572027034 / incoming (1.34, 0.20, -0.34) / v (1.34, 0.20, -0.34)
+[15:54:02.080] [highline.rhai] HL28 launch P28 seconds 0.1318270999999811 rise 1.7531352043151855 lifted true rag false
+[15:54:02.935] [highline.rhai] HL45 pull / A- start 126.33880572027034 final 125.14763264566236 min 125.14763264566236 retracted 1.1911730746079883 peakTarget 20.0 peakIn 13.375104798846298 takeoffBefore 17.435967348515987 after 17.81133333593607 airborneTransitions 2 horizontal 0.6776645690410856 rise 1.7704076766967773 outgoing (-8.62, -1.18, 11.80) shortfalls 43 stalls 2 groundTicks 2 resets 1 reason A-
+[15:54:03.773] [highline.rhai] HL45 RT- (-533.66, -535.01, 3.73)
+[15:54:03.773] [highline.rhai] Detach / handoff true / velocity (0.30, 0.04, -3.16)
+[15:54:03.885] [highline.rhai] HL45 RT pressed
+[15:54:03.924] [highline.rhai] Attach / anchor (-434.04, -521.37, 78.02) / length 125.12992675559214 / incoming (1.36, 0.20, -1.12) / v (1.36, 0.20, -1.12)
+[15:54:04.127] [highline.rhai] Orbit released
+[15:54:04.127] [highline.rhai] HL45 RT- (-533.14, -534.94, 3.25)
+[15:54:04.127] [highline.rhai] Detach / handoff true / velocity (1.98, 0.28, -0.74)
