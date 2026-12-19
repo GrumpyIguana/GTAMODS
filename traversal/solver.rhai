@@ -2,7 +2,7 @@
 // Radial vectors point away from the anchor. Positive radial speed is outward.
 fn bodyState(p,v,c) {
     #{p:p,v:v,a:zero(),mass:c.mass,g:vec3(0.0,0.0,-c.gravity),anchor:zero(),
-      linked:false,length:0.0,taut:false,tension:0.0,impulse:0.0,contacts:0,
+      audit:false,windJ:0.0,catchJ:0.0,otherJ:0.0,driftJ:0.0,linked:false,length:0.0,taut:false,tension:0.0,impulse:0.0,contacts:0,
       radial:zero(),tangent:v,pull:zero(),motor:false,motorTarget:0.0,reelSpeed:0.0,motorForce:0.0,clock:0.0,count:0,h:1.0/c.hz}
 }
 fn kinetic(b) {0.5*b.mass*dot(b.v,b.v)}
@@ -93,6 +93,16 @@ fn wind(n,a,h,start,finish,speed) {
         dest=plus(scale(n,cos(angle)),scale(u,sin(angle)/speedT));
         tangent=diff(scale(u,cos(angle)),scale(n,speedT*sin(angle)));
     }
+    if this.audit {
+        // Work on a contracting sphere: angular momentum gain, changing
+        // radial speed, and radial load against the applied acceleration.
+        let radial=dot(this.v,n);
+        let ratio=start/finish;
+        let closing=limit(-radial,0.0,1.0e6);
+        this.catchJ-=0.5*this.mass*(radial*radial-closing*closing);
+        this.windJ+=this.mass*(0.5*(speedT*speedT*(ratio*ratio-1.0)+speed*speed-closing*closing)
+            +0.5*(start-finish)*dot(a,plus(n,dest)));
+    }
     this.length=finish;this.p=plus(this.anchor,scale(dest,finish));
     this.v=plus(scale(tangent,start/finish),scale(plane(a,dest),0.5*h));
     this.v=diff(this.v,scale(dest,speed));
@@ -117,7 +127,10 @@ fn integrateLine(a,c,h) {
     if d>=l-1.0e-9 && radial>= -speed-1.0e-7 && dot(a,n)+dot(vt,vt)/l+accel>=0.0 {
         if radial>0.0 {this.impulse=this.mass*radial;}
         if finish<l {this.wind(n,a,h,l,finish,next);}
-        else {this.v=vt;this.orbit(n,a,h);}
+        else {
+            if this.audit {this.catchJ-=0.5*this.mass*radial*radial;}
+            this.v=vt;this.orbit(n,a,h);
+        }
         return;
     }
     // True slack. Intersect the ballistic path with the contracting sphere.
@@ -166,8 +179,15 @@ fn advance(c,stick,dive,planes,h) {
     let a=this.loads(c,stick,dive);
     let paid=this.length;let prior=this.reelSpeed;
     this.pull=zero();this.motorForce=0.0;
+    let accounted=this.windJ+this.catchJ;
     if this.linked {this.integrateLine(a,c,h);}
     else {this.p=ballistic(this.p,this.v,a,h);this.v=plus(this.v,scale(a,h));}
+    if this.audit {
+        let dx=diff(this.p,oldP);
+        let change=0.5*this.mass*(dot(this.v,this.v)-dot(oldV,oldV));
+        this.otherJ+=this.mass*dot(diff(a,this.g),dx);
+        this.driftJ+=change-this.mass*dot(a,dx)-(this.windJ+this.catchJ-accounted);
+    }
     if planes.len()>0 {this.contacts(oldP,oldV,planes,a,paid);}
     this.sampleMotion();
     if this.linked {

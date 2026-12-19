@@ -12,7 +12,22 @@ impl P {
  fn mix(self,b:P,t:f32)->P { self.add(b.sub(self).mul(t)) }
 }
 pub struct Stroke(pub P,pub P,pub f32,pub usize);
-pub const PALETTE:[u32;8]=[0x0c1e3380,0x57728a98,0xafc8d9dd,0xeff7fff0,0xfffffff8,0xe4f6ffb0,0xd5edf56b,0x334d667a];
+// Cool silver RGBA. Keep the dark edge legible against bright sky.
+pub const PALETTE:[u32;8]=[0x19232e66,0x626d787e,0xacb4bbcf,0xc5cbd0db,0xd6dbe0e2,0xbac2c89a,0xb6bec45b,0x39444f70];
+// Warm red fibers over two translucent layers of scattered red light.
+// Keep geometry, cast timing and the number of strand passes identical.
+pub const NIGHT:[u32;8]=[0xff071725,0xff0b1848,0xff2435f0,0xff4551f2,0xff8485fa,0xff253ad0,0xff495d91,0x78041992];
+pub fn is_night(hour:i64)->bool { matches!(hour,0..=5 | 20..=23) }
+pub fn glow(strokes:&mut [Stroke],height:f32) {
+ let k=height/1080.;
+ for Stroke(_,_,width,index) in strokes {
+  match *index {
+   0=>*width=(*width*2.65).clamp(3.*k,12.*k),
+   1=>*width=(*width*1.85).clamp(2.*k,7.*k),
+   _=>{}
+  }
+ }
+}
 fn step(t:f32)->f32 {let a=t.clamp(0.,1.);a*a*(3.-2.*a)}
 fn bez(a:P,b:P,c:P,t:f32)->P { a.mix(b,t).mix(b.mix(c,t),t) }
 fn curve(out:&mut Vec<Stroke>,a:P,b:P,c:P,w:f32,col:usize) {
@@ -39,12 +54,12 @@ fn rosette(out:&mut Vec<Stroke>,c:P,r:f32,k:f32,seed:f32) {
   let end=c.add(v);
   curve(out,c,ctrl,end,2.45*k,0);
   curve(out,c,ctrl,end,1.42*k,3);
-  if i%3!=1 {
+  if i%2==0 {
    let fork=c.add(v.mul(0.88)).add(v.normal().mul(0.22));
    curve(out,bez(c,ctrl,end,0.57),c.add(v.mul(0.74)),fork,0.84*k,5);
   }
   for lane in 0..2 {
-   if lane==1 && i%3==0 {continue}
+   if lane==1 && i%2==0 {continue}
    let u=[0.28,0.67][lane];
    let left=bez(c,ctrl,end,u);
    let right=c.add(next.mul(u));
@@ -99,15 +114,13 @@ pub fn weave(data:&[f32;9],w:f32,h:f32)->Vec<Stroke> {
   let shift=match j {
    0=>phase*outer,
    1=>-phase*outer*(0.77+0.28*(31.*t).sin()),
-   2=>outer*(0.32*(t*56.+seed).sin()+0.44*phase),
    3=>width(t)*1.32*twist.sin()*open,
-   4=>width(t)*1.14*(twist+2.8).sin()*open,
-   _=>width(t)*0.58*(twist+0.9).sin()*open,
+   _=>width(t)*1.14*(twist+2.8).sin()*open,
   };
   wave(t).add(n.mul(shift))
  };
  let samples=((len*lead/(4.0*k)) as usize).clamp(20,212);
- for (j,thick,col) in [(0,2.12,0),(1,2.09,0),(0,1.01,3),(1,0.96,5),(2,0.9,5),(3,3.6,0),(4,3.2,1),(3,1.7,2),(4,1.2,4),(5,1.27,3)] {
+ for (j,thick,col) in [(0,1.85,0),(1,1.8,0),(0,0.91,3),(1,0.86,5),(3,3.05,0),(4,2.65,1),(3,1.46,2),(4,1.08,4)] {
   let mut prev=strand(0.,j);
   for i in 1..=samples {
    let t=lead*(i as f32/samples as f32);
@@ -118,8 +131,8 @@ pub fn weave(data:&[f32;9],w:f32,h:f32)->Vec<Stroke> {
   }
  }
  // Wisps bridge split fibers at uneven intervals.
- for i in 1..=16 {
-  let t=(i as f32+0.22*(i as f32*2.5).sin())/17.;
+ for i in 1..=11 {
+  let t=(i as f32+0.22*(i as f32*2.5).sin())/12.;
   if t+0.024>=lead {continue}
   let a=strand(t,i%2);let b=strand(t+0.024,1-i%2);
   curve(&mut out,a,wave(t+0.023),b,0.73*size,6);
@@ -140,8 +153,8 @@ pub fn weave(data:&[f32;9],w:f32,h:f32)->Vec<Stroke> {
   let bloom=step((time-reach)/0.095);
   let radius=(47./(1.+dist/31.)+8.)*k*bloom;
   rosette(&mut out,end,radius.min(len*0.30),k,seed);
-  for i in -2..=2 {
-   let attach=end.add(n.mul(i as f32*radius*0.24));
+  for i in -1..=1 {
+   let attach=end.add(n.mul(i as f32*radius*0.40));
    let mid=wave(0.982).add(n.mul(i as f32*radius*0.045));
    curve(&mut out,wave(0.86),mid,attach,1.25*k,3);
   }
@@ -172,6 +185,22 @@ mod silk_grip {
   assert!(spread(0.10,0.)>spread(1.,1.)*2.0);
   assert!(spread(1.,1.)<9.0 && spread(1.,1.)>0.5);
   assert!(web(0.75,1.,1.).len()>web(0.75,1.,0.).len());
+ }
+ #[test] fn night_edges_and_halo() {
+  for h in [-1,6,12,19,24] {assert!(!is_night(h));}
+  for h in [20,23,0,5] {assert!(is_night(h));}
+  let day=web(1.,1.,1.);let mut night=web(1.,1.,1.);
+  glow(&mut night,1080.);
+  assert!(night[0].2>day[0].2);
+  for (a,b) in night.iter().zip(&day) {
+   assert_eq!((a.0.0,a.0.1,a.1.0,a.1.1,a.3),(b.0.0,b.0.1,b.1.0,b.1.1,b.3));
+   assert!(NIGHT[a.3]>>24 > (NIGHT[a.3]>>16)&255);
+   if a.3>1 {assert_eq!(a.2,b.2);}
+  }
+ }
+ #[test] fn silver_braid_budget() {
+  assert!(web(1.,1.,0.).len()<1800);
+  assert!(PALETTE.iter().all(|color| (color >> 24)<=214 && ((color >> 8)&255)<=224));
  }
  #[test] fn no_nan_or_dangling_strokes() {
   assert!(web(f32::NAN,0.,1.).is_empty());

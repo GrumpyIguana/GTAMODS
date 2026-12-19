@@ -42,10 +42,10 @@ fn followPivot(raw,h) {
 fn airOrbit(ped,pos,rot,dt,now) {
     if !this.cfg.customCamera {this.endOrbit();return;}
     if !this.orbitOK {return;}
-    let airborne=native_bool("0xB68DFF497791C813",[ped]) || native_bool("0x0E3B205C046D5EFD",[ped]);
-    let tumble=native_bool("0xA7E3A4AAB81B1688",[ped]);
+    let airborne=this.actualAir || this.actualFall || now<this.flightUntil;
+    let tumble=this.actualRag;
     if airborne || (tumble && (this.live.linked || this.orbit!=0 || key_down("PAD_RT"))) {
-        this.orbitUntil=now+0.26;
+        this.orbitUntil=now+0.18;
     } else if now>this.orbitUntil {this.endOrbit();return;}
     let pivot=this.followPivot(plus(pos,vec3(0.0,0.0,0.55)),dt);
     if this.orbit==0 {

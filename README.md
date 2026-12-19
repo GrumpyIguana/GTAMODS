@@ -1,25 +1,26 @@
 # Highline | GTAMODS
 
-Web traversal for an offline, single-player Swing profile. **Highline 4.4-L5** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
+Web traversal for an offline, single-player Swing profile. **Highline 4.4-L5-P27** is the installed build. The [ready-to-use script](scripts/highline.rhai) is built from [traversal](traversal). The [v49 experiment](experimental/v49) is separate.
 
 ## Play
 
 Use your existing compatible setup (game build 1794606036, Highline's RhaiHook 0.1.0 with the Silk renderer). Back up your script outside the scripts directory. With the game closed, put only `scripts/highline.rhai` in `mods/RhaiHook/scripts`. Keep the existing display loader and launcher. No game files or saves are included.
 
-Live development mode skips penthouse relocation. The [latest L5 gameplay log](diagnostics/2026-12-18-150437-4.4-L5.txt) includes [pull summaries](diagnostics/2026-12-18-150437-4.4-L5-pulls.csv) and [movement samples](diagnostics/2026-12-18-150437-4.4-L5-samples.csv). Blank takeoff fields indicate a missing transition sample.
+Use RB + D-pad Left or F6 to toggle Highline. The ON and OFF commands beside the Swing launcher also work while the game is running. Fresh penthouse launches check for a street-level landing near the towers. Script reloads keep your current position. See the [P27 gameplay diagnostics](diagnostics/2026-12-19-125852-P27/) and [airborne controller notes](diagnostics/P27-investigation.md).
 
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
+| Toggle airborne arm pose | RB + D-pad Right | F8 |
 | Toggle Highline | RB + D-pad Left | F6 |
 | Attach and hold | RT | Space |
 | Reel toward the hit | Hold A with RT | Hold Shift with Space |
 | Swing | Release A, keep RT held | Release Shift, keep Space held |
 | Detach | Release RT | Release Space |
-| Steer | Left stick | WASD |
+| Steer relative to the camera | Left stick | WASD |
 | Dive | LB | C |
 | Debug overlay | RB + D-pad Down | F7 |
 
-For a first swing, pick a high solid ledge, move sideways, then pull briefly. Hold A to wind in the cable at up to 12 m/s with 20 m/s² acceleration and a 2 m minimum length. The same pendulum solver runs throughout. GTA handles collisions. Release A to lock the rope length and swing.
+For a first swing, pick a high solid ledge, move sideways, then pull briefly. Hold A to wind in the cable at up to 18 m/s with 40 m/s² acceleration and a 2 m minimum length. The same pendulum solver runs throughout. GTA handles collisions. Release A to lock the rope length and swing.
 
 ## Rebuild
 
@@ -30,7 +31,7 @@ python build.py --check
 python build.py --experimental
 ```
 
-The first command checks that `build/4.4-L5/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
+The first command checks that `build/4.4-L5-P27/highline.rhai` matches the tracked script byte for byte. The second writes `build/v49/assisted.rhai`. Neither command installs files or launches the game.
 
 **Experimental v49** adds passive slack take-up, bounded redirection, radial braking, wrist targeting and movement diagnostics. It omits the terrace startup. The unassisted settings remain available in the intermediate v49 script. Ground launches can stall or tumble. Wall recovery and hand alignment vary. The experimental output has passed script checks. Live trials used an instrumented test driver. Development is paused.
 

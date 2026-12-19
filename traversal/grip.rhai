@@ -6,7 +6,7 @@ fn armBasis(ped) {
     }
     if this.armForward!=() {this.armForward} else {this.dir}
 }
-fn sampleGrip(ped,pos,age,tumbling) {
+fn sampleGrip(ped,pos,now,tumbling) {
     let forward=if tumbling && this.lead!=0 {this.dir} else {this.armBasis(ped)};
     if !tumbling {this.armForward=forward;}
     let side=vec3(forward.y,-forward.x,0.0);
@@ -15,20 +15,17 @@ fn sampleGrip(ped,pos,age,tumbling) {
         this.lead=if dot(diff(this.hook,chest),side)< -0.02 {3} else {4};
         this.handBone=if this.lead==3 {34606} else {7966};
     }
-    if tumbling && !this.cfg.controlledSwingPose {this.palmLocal=();}
     if !this.bones || this.lead==0 {return ();}
     let wrist=native_vec3("0xBF1794B1E83F8039",[ped,this.handBone,zero()]);
     let offset=diff(wrist,pos);
     let valid=finite(wrist) && mag(offset)>0.035 && mag(offset)<1.48;
-    // Follow a valid sample even during a fast change of pose. Only bridge a missing sample.
-    // Never drive the IK solver from wrist feedback.
-    if this.palmLocal!=() && !this.skipBone && !valid {
-        this.skipBone=true;
-        return this.palmLocal;
+    // Never filter valid samples or extrapolate them using body velocity.
+    if valid {
+        this.palmLocal=offset;this.wristAt=now;
+        return offset;
     }
-    this.skipBone=false;
-    this.palmLocal=if valid {offset} else {()};
-    this.palmLocal
+    if now>=this.wristAt && now-this.wristAt<=0.050 {return this.palmLocal;}
+    this.palmLocal=();()
 }
 
 // Use the measured root. The game accepts a world-space IK point.
@@ -84,10 +81,10 @@ fn swingArms(line,distance,velocity,accel,up,sign,load,reel) {
     balance=diff(balance,scale(lateral,0.09));
     [hand,plus(other,cap(balance,0.55))]
 }
-fn poseBlend(old,next,dt) {
+fn poseBlend(old,next,dt,tau,speed) {
     if old==() {return next;}
-    let k=blendGain(dt,0.065);
-    plus(old,cap(scale(diff(next,old),k),dt*4.0))
+    let k=blendGain(dt,tau);
+    plus(old,cap(scale(diff(next,old),k),dt*speed))
 }
 fn poseVector(ped,pos,v,origin,forward) {
     if origin!=() {
@@ -107,23 +104,31 @@ fn airGrip(ped,pos,live,now,tumble) {
         if !finite(origin) || mag(origin)>0.35 {origin=();}
     }
     if origin==() && tumble {return false;}
-    let f=this.armForward;
+    let f=if this.armForward==() {this.dir} else {this.armForward};
     let n=unit(diff(this.hook,pos));
     let line=this.poseVector(ped,pos,n,origin,f);
     let up=this.poseVector(ped,pos,vec3(0.0,0.0,1.0),origin,f);
     if !finite(line) || !finite(up) || abs(mag(line)-1.0)>0.08 || abs(mag(up)-1.0)>0.08 {return false;}
-    let actual=if this.contains("presentation") && live.count>1 {this.presentation} else {live.v};
-    let v=this.poseVector(ped,pos,cap(actual,55.0),origin,f);
-    let a=this.poseVector(ped,pos,cap(live.a,35.0),origin,f);
-    if !finite(v) || !finite(a) {return false;}
+    // The pose reads motion but cannot drive it. Keep the spare arm
+    // near the body instead of mirroring ragdoll acceleration spikes.
+    let v=this.poseVector(ped,pos,cap(live.v,18.0),origin,f);
+    if !finite(v) {return false;}
     let sign=if this.lead==3 {-1.0} else {1.0};
     let load=limit(live.tension/(live.mass*9.81),0.0,1.0);
-    let arms=swingArms(unit(line),mag(diff(this.hook,pos)),v,a,unit(up),sign,load,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0));
-    if this.poseAt==() || now-this.poseAt>0.18 {this.poseLead=();this.poseFree=();}
-    let dt=if this.poseAt==() {0.016} else {limit(now-this.poseAt,0.001,0.05)};
+    let fresh=this.poseAt==() || now-this.poseAt>0.18;
+    let dt=if fresh {0.016} else {limit(now-this.poseAt,0.001,0.05)};
+    if fresh {this.poseLead=();this.poseFree=();this.poseLoad=load;}
+    if this.poseLoad==() {this.poseLoad=load;}
+    this.poseLoad+=(load-this.poseLoad)*blendGain(dt,0.14);
+    let arms=swingArms(unit(line),mag(diff(this.hook,pos)),scale(v,0.35),zero(),unit(up),sign,this.poseLoad,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0));
+    // Slightly forward, relaxed elbow, held in body space during rolls.
+    let rest=vec3(-sign*0.28,0.13,0.055);
+    let balance=plus(rest,cap(scale(diff(arms[1],rest),0.24),0.11));
     this.poseAt=now;
-    this.poseLead=poseBlend(this.poseLead,arms[0],dt);
-    this.poseFree=poseBlend(this.poseFree,arms[1],dt);
+    // Reduce tracking lag when the actor rolls under the fixed world anchor.
+    let moving=tumble || this.poseMode=="fall";
+    this.poseLead=poseBlend(this.poseLead,arms[0],dt,if moving {0.033} else {0.065},if moving {6.0} else {3.2});
+    this.poseFree=poseBlend(this.poseFree,balance,dt,0.16,0.85);
     let other=if this.lead==3 {4} else {3};
     native("0x903113263CD8863E",[ped,other,ped,-1,this.poseFree,0,110,160]);
     native("0x903113263CD8863E",[ped,this.lead,ped,-1,this.poseLead,0,75,125]);

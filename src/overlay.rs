@@ -58,6 +58,7 @@ pub enum Align {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Item {
     Silk([f32;9]),
+    NightSilk([f32;9]),
     Text { x: f32, y: f32, text: String, size: f32, color: u32, align: Align, shadow: bool },
     Rect { x: f32, y: f32, w: f32, h: f32, color: u32 },
 }
@@ -118,7 +119,7 @@ fn rgba(c: u32, fade: f32) -> D2D1_COLOR_F {
 /// What a frame shows, laid out: rectangles and texts, in pixels of the
 /// game's area.
 enum Prim {
-    Silk(Vec<crate::silk::Stroke>,Bounds),
+    Silk(Vec<crate::silk::Stroke>,Bounds,bool),
     Fill { r: D2D_RECT_F, radius: f32, color: D2D1_COLOR_F },
     Text { at: Vector2, layout: IDWriteTextLayout, color: D2D1_COLOR_F },
 }
@@ -275,12 +276,14 @@ impl Painter {
         let mut prims = Vec::new();
         for item in items {
             match item {
-                Item::Silk(data) => {
-                    let strokes=crate::silk::weave(data,w,h);
+                Item::Silk(data) | Item::NightSilk(data) => {
+                    let night=matches!(item,Item::NightSilk(_));
+                    let mut strokes=crate::silk::weave(data,w,h);
+                    if night {crate::silk::glow(&mut strokes,h);}
                     if let Some(bounds)=strokes.iter().map(|crate::silk::Stroke(a,b,thickness,_)| Bounds {
                         left:a.0.min(b.0)-thickness, right:a.0.max(b.0)+thickness,
                         top:a.1.min(b.1)-thickness, bottom:a.1.max(b.1)+thickness
-                    }).reduce(Bounds::union) { prims.push(Prim::Silk(strokes,bounds)); }
+                    }).reduce(Bounds::union) { prims.push(Prim::Silk(strokes,bounds,night)); }
                 }
                 Item::Rect { x, y, w: rw, h: rh, color } => prims.push(Prim::Fill {
                     r: D2D_RECT_F { left: x * w, top: y * h, right: (x + rw) * w, bottom: (y + rh) * h },
@@ -345,7 +348,7 @@ impl Painter {
             .iter()
             .map(|p| match p {
                 Prim::Fill { r, .. } => Bounds::of(r),
-                Prim::Silk(_,bounds) => *bounds,
+                Prim::Silk(_,bounds,_) => *bounds,
                 Prim::Text { at, layout, .. } => {
                     let mut m = DWRITE_TEXT_METRICS::default();
                     // SAFETY: a query on a layout.
@@ -375,8 +378,9 @@ impl Painter {
             self.target.Clear(Some(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }));
             for p in prims {
                 match p {
-                    Prim::Silk(strokes,_) => {
-                        let brushes=crate::silk::PALETTE.iter().map(|c|self.target.CreateSolidColorBrush(&rgba(*c,1.0),None)).collect::<windows::core::Result<Vec<_>>>()?;
+                    Prim::Silk(strokes,_,night) => {
+                        let palette=if *night {&crate::silk::NIGHT} else {&crate::silk::PALETTE};
+                        let brushes=palette.iter().map(|c|self.target.CreateSolidColorBrush(&rgba(*c,1.0),None)).collect::<windows::core::Result<Vec<_>>>()?;
                         for crate::silk::Stroke(a,b,size,index) in strokes {
                             let x=Vector2 { X:a.0-ox, Y:a.1-oy };
                             let y=Vector2 { X:b.0-ox, Y:b.1-oy };

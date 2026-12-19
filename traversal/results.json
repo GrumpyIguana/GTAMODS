@@ -1,6 +1,6 @@
 {
   "scope": "Rhai WASM and mocked game host. No live gameplay.",
-  "script_sha256": "c6163e4bc61c064edc77bf7f60b8b5841fdffca3f3d063aa593ac7081eb85094",
+  "script_sha256": "f84560546c5217b42cc24325995f495218e596975d3c1d71cbbf28ed399f5d63",
   "runtime_sha256": "4aa7eb923d5772cb6da4b03c019e4ae203573a63a987396829f05381e79def37",
   "sdk_checked": true,
   "results": {
@@ -335,7 +335,7 @@
       }
     ],
     "pose": [
-      "pose parity, tumble, toggle, release"
+      "pose parity, tumble, toggle, release, hand tracking"
     ],
     "steering": [
       "camera steering",
@@ -375,6 +375,9 @@
     ],
     "stability": [
       "hysteresis, dropout, step budget and profile controls"
+    ],
+    "airborne": [
+      "spin damping, pose persistence, trajectory parity, work accounting"
     ]
   }
 }

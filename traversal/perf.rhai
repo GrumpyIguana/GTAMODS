@@ -20,7 +20,9 @@ fn tick() {
         this.countdown=if this.cfg.diagnosticMode {2} else {7};
     }
     this.countdown-=1;
+    this.bodyValid=false;this.alignment=();this.armUs=0;this.releasedNow=false;
     this.travelTick(startTime);
+    if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
     if this.sample {
         let total=((seconds()-startTime)*1000000.0).round().to_int();
         this.cost[0]=if !this.enabled {0} else if !this.live.linked {1} else if this.live.motor {3} else {4};

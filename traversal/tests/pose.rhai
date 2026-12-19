@@ -16,5 +16,14 @@ active.keys=["PAD_RT"];for j in 0..14 {active.frame();}
 active.keys.push("F8");active.frame();
 if !active.cfg.controlledSwingPose || active.poseMode!="flight" {throw "key toggle";}
 active.keys=[];active.frame();
-if active.live.linked || active.poseAt!=() {throw "cleanup";}
-["pose parity, tumble, toggle, release"]
+if active.live.linked || active.poseAt==() || active.bodyPhase=="ground" {throw "lost pose on release";}
+active.air=false;for i in 0..8 {active.frame();}
+if active.poseAt!=() || active.bodyPhase!="ground" {throw "landing cleanup";}
+let grip=original;
+for offset in [vec3(0.2,0.4,0.5),vec3(-0.3,0.15,0.8)] {
+    grip.handOffset=offset;
+    if mag(diff(grip.sampleGrip(1,grip.pos,5.0,true),offset))>0.00001 {throw "hand lag";}
+}
+grip.handOffset=zero();
+if grip.sampleGrip(1,grip.pos,5.03,true)==() || grip.sampleGrip(1,grip.pos,5.06,true)!=() {throw "stale hand";}
+["pose parity, tumble, toggle, release, hand tracking"]

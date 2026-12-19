@@ -47,10 +47,14 @@ fn native_vec3(name,args) {
         let f=vec3(-sin(this.heading),cos(this.heading),0.0);
         return vec3(dot(x,vec3(f.y,-f.x,0.0)),dot(x,f),x.z);
     }
+    if name=="0x4F1ED7B7E7660CD7" {
+        let v=args[1];let r=if this.contains("roll") {this.roll} else {0.0};
+        return plus(this.pos,vec3(v.x*cos(r)+v.z*sin(r),v.y,v.z*cos(r)-v.x*sin(r)));
+    }
     if name=="GET_ENTITY_COORDS" {return this.pos;}
     if name=="0x13D4BE90ACAD1FDA" {return plus(this.pos,vec3(0.0,-3.0,2.0));}
     if name=="0x7A22D9359FD97A42" {if this.rendering==true && this.contains("mockRot") {return this.mockRot;} return vec3(0.42,0.0,this.angle);}
-    if name=="0xBF1794B1E83F8039" {this.lastBone=args[1];return plus(this.pos,vec3(0.16,0.55,0.47));}
+    if name=="0xBF1794B1E83F8039" {this.lastBone=args[1];if this.contains("handOffset") {return plus(this.pos,this.handOffset);}return plus(this.pos,vec3(0.16,0.55,0.47));}
     throw name;
 }
 fn native_bool(name,args) {
@@ -120,6 +124,7 @@ fn native_int(name,args) {
     throw name;
 }
 fn native(name,args) {
+    if name=="0x6C024422F1CAC1EA" {this.angularRequest=args[1];return;}
     if name=="0x6256DACF8290A709" {this.blasts+=1;this.power=args[2];return;}
     if name=="0x389F90D37989AB34" {
         if args[4]!=this.gunId || this.online==true {throw "invalid swing shot";}

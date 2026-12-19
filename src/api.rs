@@ -417,12 +417,44 @@ fn text_item(text: String, x: f64, y: f64, opts: &Map) -> RhaiResultOf<Item> {
     Ok(item)
 }
 
+// Clock reads run only on the game thread, never on the overlay thread.
+fn night_silk() -> bool {
+    thread_local! {
+        static SAMPLE: std::cell::Cell<Option<(Instant,bool)>> = const { std::cell::Cell::new(None) };
+    }
+    SAMPLE.with(|cache| {
+        if let Some((t,night))=cache.get() {
+            if t.elapsed()<Duration::from_millis(500) {return night;}
+        }
+        let read=|| invoke("GET_CLOCK_HOURS",&[],Ret::Int).ok()?.try_cast::<i64>();
+        let Some(mut hour)=read().filter(|h|(0..24).contains(h)) else {return false;};
+        // An explicitly requested preview is consumed once, on the first
+        // visible web of this installation. No marker means read-only.
+        static PREVIEW: OnceLock<()> = OnceLock::new();
+        PREVIEW.get_or_init(|| {
+            if let Some(dir)=DATA_DIR.get() {
+                let marker=dir.join("highline-night-preview.once");
+                if std::fs::read_to_string(&marker).as_deref().ok()==Some("22")
+                    && std::fs::remove_file(marker).is_ok() && hour!=22 {
+                    let args=[Dynamic::from((22-hour).rem_euclid(24)),Dynamic::from(0_i64),Dynamic::from(0_i64)];
+                    if invoke("ADD_TO_CLOCK_TIME",&args,Ret::Unit).is_ok() {
+                        hour=read().unwrap_or(hour);
+                    }
+                }
+            }
+        });
+        let night=crate::silk::is_night(hour);
+        cache.set(Some((Instant::now(),night)));
+        night
+    })
+}
+
 fn drawing(e: &mut Engine) {
     e.register_fn("draw_silk", |args: Array| -> RhaiResultOf<()> {
         if args.len()!=9 {return Err("silk: expected 9 parameters".into());}
         let mut data=[0.0f32;9];
         for (dest,v) in data.iter_mut().zip(args.iter()) { *dest=number(v)? as f32; }
-        push_item(Item::Silk(data))
+        push_item(if night_silk() {Item::NightSilk(data)} else {Item::Silk(data)})
     });
     e.register_fn("draw_text", |text: Dynamic, x: Dynamic, y: Dynamic| -> RhaiResultOf<()> {
         push_item(text_item(text.to_string(), number(&x)?, number(&y)?, &Map::new())?)

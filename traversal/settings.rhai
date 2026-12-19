@@ -1,6 +1,8 @@
-// Highline 4.4-L5-P26-S2 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P27 locking winch. SI units, +Z up.
 fn swingSettings() {
-    #{cameraSmoothing:true, customCamera:true, inputSmoothing:true, performanceLogging:true, diagnosticMode:false,
+    #{bodyStabilization:true,airbornePosing:true,winchTuning:false,bodyTelemetry:true,
+      bodyFrequency:4.0,angularAccel:32.0,maxTurnRate:3.5,winchPower:160000.0,winchAccel:110.0,
+      cameraSmoothing:true, customCamera:true, inputSmoothing:true, performanceLogging:true, diagnosticMode:false,
       steerOn:0.18, steerOff:0.10, steerTime:0.05, dropoutTime:0.075,
       pivotTime:0.092, turnTime:0.032, lookAhead:0.006, fovTime:0.14, turnAccel:72.0,
       handCannon:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
@@ -11,7 +13,8 @@ fn swingSettings() {
 fn checkSettings(c) {
     // An elastic rope, auto launch or automatic thrust would change the
     // physical model. Reject incompatible settings instead of ignoring them.
-    c.steerOn>c.steerOff && c.steerOff>=0.0 && c.steerOn<1.0 && c.steerTime>0.0 && c.mass>0.0 && c.gravity>=0.0 && c.maximumReelSpeed>0.0 && c.reelAcceleration>0.0 && c.minLength>=0.20
+    c.bodyFrequency>0.0 && c.angularAccel>0.0 && c.maxTurnRate>0.0 && c.winchPower>0.0 && c.winchAccel>0.0
+    && c.steerOn>c.steerOff && c.steerOff>=0.0 && c.steerOn<1.0 && c.steerTime>0.0 && c.mass>0.0 && c.gravity>=0.0 && c.maximumReelSpeed>0.0 && c.reelAcceleration>0.0 && c.minLength>=0.20
     && c.hz>=60.0 && c.hz<=240.0 && c.damping>=0.0 && c.steering>=0.0
     && c.dive>=0.0 && c.autoUp==0.0 && c.autoForward==0.0 && c.elasticity==0.0
     && c.bodyRadius>0.0 && c.halfHeight>=c.bodyRadius
