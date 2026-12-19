@@ -1,6 +1,6 @@
 {
   "scope": "Rhai WASM and mocked game host. No live gameplay.",
-  "script_sha256": "e17bc3a25dedc20227666cb2cbd81e8d339b70d8221b836236374e8b2b16df21",
+  "script_sha256": "c6163e4bc61c064edc77bf7f60b8b5841fdffca3f3d063aa593ac7081eb85094",
   "runtime_sha256": "4aa7eb923d5772cb6da4b03c019e4ae203573a63a987396829f05381e79def37",
   "sdk_checked": true,
   "results": {
@@ -343,26 +343,26 @@
         [
           true,
           true,
-          1.6668435705189917,
-          -1.4459938399210885
+          1.7172169286322387,
+          -1.4922839793828608
         ],
         [
           true,
           false,
-          1.6668435705189917,
-          -1.4459938399210885
+          1.7172169286322387,
+          -1.4922839793828608
         ],
         [
           false,
           true,
-          1.675840539416746,
-          -1.454022066051486
+          1.7267853466199026,
+          -1.5008241811840335
         ],
         [
           false,
           false,
-          1.675840539416746,
-          -1.454022066051486
+          1.7267853466199026,
+          -1.5008241811840335
         ]
       ]
     ],
@@ -372,6 +372,9 @@
     ],
     "vehicle": [
       "vehicle attach, translation, rotation, removal, release"
+    ],
+    "stability": [
+      "hysteresis, dropout, step budget and profile controls"
     ]
   }
 }

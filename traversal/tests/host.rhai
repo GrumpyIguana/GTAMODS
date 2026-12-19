@@ -13,14 +13,14 @@ fn hide() {}
 fn notify(msg) {}
 fn log(msg) {}
 fn load_data() {if this.contains("command") {this.command} else {#{}}}
-fn seconds() {this.time+=this.dt;this.time}
+fn seconds() {this.time}
 fn hostTick() {if this.cold==true {1} else {1000}}
 fn native_exists(name) {if name=="0x53E25C7ADC65CCAE" {return this.street==true;}name!=this.missing}
 fn key_down(k) {this.keys.contains(k)}
 fn key_pressed(k) {this.press.contains(k)}
 fn in_vehicle() {this.car}
 fn native_float(name,args) {
-    if name=="0xE1AF7095FB508868" {return 1.0;}
+    if name=="0x311391AF095691A5" || name=="0xE1AF7095FB508868" {return 1.0;}
     if name=="0x5ACC207E04945AEF" {return mag(this.hostV);}
     if name=="0xEB31C3C7A18DFDD6" {return this.dt;}
     if name=="0x91D0AAF83DCF226A" {return this.heading;}
@@ -126,6 +126,7 @@ fn native(name,args) {
         this.shots+=1;this.shotStart=args[0];this.shotDir=unit(diff(args[1],args[0]));return;
     }
     if name=="0x0F1DF8CF8EFCEE52" {this.awake=true;return;}
+    if name=="0x77262BD6D89991A6" {this.fovOut=args[1];return;}
     if name=="0xF52878E69C20597E" {this.mockRot=args[1];return;}
     if name=="0x1B6BD1B0CCD7EE98" {this.rendering=args[0];return;}
     if name=="0x2802AEBAB1981F49" || name=="0x611B6219061182BE" {return;}
@@ -163,6 +164,7 @@ fn native(name,args) {
 // the game whenever detached. No movement, steering or update is injected
 // by the harness inside a callback.
 fn frame() {
+    this.time+=this.dt;
     let g=if this.gravityOn && this.air {vec3(0.0,0.0,-9.81)} else {zero()};
     this.pos=ballistic(this.pos,this.hostV,g,this.dt);
     this.hostV=plus(this.hostV,scale(g,this.dt));

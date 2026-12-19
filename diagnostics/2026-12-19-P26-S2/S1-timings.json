@@ -1,0 +1,289 @@
+{
+  "units": "microseconds",
+  "dropped_us": 15657,
+  "counts": {
+    "steer_edges": 354,
+    "active_zeroes": 411,
+    "stick_source_changes": 35,
+    "lt_gaps": 878,
+    "digital_lt_starts": 19,
+    "lt_edges": 51,
+    "pose_edges": 29,
+    "tumble_frames": 1661,
+    "linked_frames": 1734
+  },
+  "previous_log_write": {
+    "n": 26,
+    "median": 35.5,
+    "p95": 75,
+    "p99": 79,
+    "maximum": 79
+  },
+  "timings": {
+    "A_disabled": {},
+    "B_detached": {
+      "tick": {
+        "n": 351,
+        "median": 694,
+        "p95": 942,
+        "p99": 1182,
+        "maximum": 1373
+      },
+      "integration": {
+        "n": 351,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "movement_natives": {
+        "n": 351,
+        "median": 6,
+        "p95": 9,
+        "p99": 15,
+        "maximum": 33
+      },
+      "floor_and_target": {
+        "n": 351,
+        "median": 65,
+        "p95": 226,
+        "p99": 312,
+        "maximum": 352
+      },
+      "controls": {
+        "n": 351,
+        "median": 46,
+        "p95": 68,
+        "p99": 83,
+        "maximum": 166
+      },
+      "silk": {
+        "n": 351,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "pose": {
+        "n": 351,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "camera": {
+        "n": 351,
+        "median": 217,
+        "p95": 284,
+        "p99": 328,
+        "maximum": 523
+      },
+      "hud": {
+        "n": 351,
+        "median": 6,
+        "p95": 9,
+        "p99": 11,
+        "maximum": 14
+      }
+    },
+    "C_attached": {
+      "tick": {
+        "n": 251,
+        "median": 1911,
+        "p95": 2604,
+        "p99": 2906,
+        "maximum": 3359
+      },
+      "integration": {
+        "n": 251,
+        "median": 611,
+        "p95": 1048,
+        "p99": 1357,
+        "maximum": 1750
+      },
+      "movement_natives": {
+        "n": 251,
+        "median": 24,
+        "p95": 36,
+        "p99": 42,
+        "maximum": 47
+      },
+      "floor_and_target": {
+        "n": 251,
+        "median": 31,
+        "p95": 60,
+        "p99": 205,
+        "maximum": 301
+      },
+      "controls": {
+        "n": 251,
+        "median": 70,
+        "p95": 103,
+        "p99": 134,
+        "maximum": 273
+      },
+      "silk": {
+        "n": 251,
+        "median": 40,
+        "p95": 184,
+        "p99": 272,
+        "maximum": 352
+      },
+      "pose": {
+        "n": 251,
+        "median": 264,
+        "p95": 388,
+        "p99": 463,
+        "maximum": 646
+      },
+      "camera": {
+        "n": 251,
+        "median": 222,
+        "p95": 303,
+        "p99": 348,
+        "maximum": 500
+      },
+      "hud": {
+        "n": 251,
+        "median": 9,
+        "p95": 15,
+        "p99": 17,
+        "maximum": 24
+      }
+    },
+    "D_reeling": {
+      "tick": {
+        "n": 169,
+        "median": 2027,
+        "p95": 2609,
+        "p99": 3071,
+        "maximum": 3359
+      },
+      "integration": {
+        "n": 169,
+        "median": 652,
+        "p95": 1086,
+        "p99": 1357,
+        "maximum": 1750
+      },
+      "movement_natives": {
+        "n": 169,
+        "median": 25,
+        "p95": 36,
+        "p99": 42,
+        "maximum": 43
+      },
+      "floor_and_target": {
+        "n": 169,
+        "median": 33,
+        "p95": 53,
+        "p99": 78,
+        "maximum": 98
+      },
+      "controls": {
+        "n": 169,
+        "median": 75,
+        "p95": 105,
+        "p99": 134,
+        "maximum": 149
+      },
+      "silk": {
+        "n": 169,
+        "median": 84,
+        "p95": 188,
+        "p99": 272,
+        "maximum": 292
+      },
+      "pose": {
+        "n": 169,
+        "median": 271,
+        "p95": 399,
+        "p99": 463,
+        "maximum": 646
+      },
+      "camera": {
+        "n": 169,
+        "median": 222,
+        "p95": 306,
+        "p99": 387,
+        "maximum": 500
+      },
+      "hud": {
+        "n": 169,
+        "median": 10,
+        "p95": 16,
+        "p99": 18,
+        "maximum": 24
+      }
+    },
+    "E_passive": {
+      "tick": {
+        "n": 82,
+        "median": 1667.5,
+        "p95": 2434,
+        "p99": 2906,
+        "maximum": 2906
+      },
+      "integration": {
+        "n": 82,
+        "median": 511.0,
+        "p95": 862,
+        "p99": 1406,
+        "maximum": 1406
+      },
+      "movement_natives": {
+        "n": 82,
+        "median": 22.0,
+        "p95": 34,
+        "p99": 47,
+        "maximum": 47
+      },
+      "floor_and_target": {
+        "n": 82,
+        "median": 0.0,
+        "p95": 164,
+        "p99": 301,
+        "maximum": 301
+      },
+      "controls": {
+        "n": 82,
+        "median": 61.5,
+        "p95": 86,
+        "p99": 273,
+        "maximum": 273
+      },
+      "silk": {
+        "n": 82,
+        "median": 36.0,
+        "p95": 167,
+        "p99": 352,
+        "maximum": 352
+      },
+      "pose": {
+        "n": 82,
+        "median": 233.0,
+        "p95": 385,
+        "p99": 479,
+        "maximum": 479
+      },
+      "camera": {
+        "n": 82,
+        "median": 222.0,
+        "p95": 272,
+        "p99": 344,
+        "maximum": 344
+      },
+      "hud": {
+        "n": 82,
+        "median": 9.0,
+        "p95": 14,
+        "p99": 15,
+        "maximum": 15
+      }
+    },
+    "F_camera_off": {},
+    "G_pose_off": {}
+  },
+  "batches": 27,
+  "script_sha256": "1d758dc59fcfa6ea97b79dafd799b4f07fde45e4b7956dd33a559b274682da26"
+}

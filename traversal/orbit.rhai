@@ -1,6 +1,7 @@
 // Independent yaw/pitch, in the same radians as the final rendered view.
 fn initOrbit() {
     this.orbit=0;this.orbitOK=true;this.orbitUntil= -1.0;this.boomRay=0;
+    this.haveFov=native_exists("0x311391AF095691A5") && native_exists("0x77262BD6D89991A6");
     this.lookX=joaat("INPUT_LOOK_LR");
     for id in ["0x1B6BD1B0CCD7EE98","0x2802AEBAB1981F49","0x3AC92C60BBEA0759","0x611B6219061182BE","0x89B028FBEAC52BA8","0xB7CB1BED799F158E","0xD81D29F467466460","0xE1AF7095FB508868","0xF52878E69C20597E"] {
         if !native_exists(id) {this.orbitOK=false;log("Orbit unavailable "+id);break;}
@@ -27,23 +28,24 @@ fn orbitAxis(control) {
 // Follow travel without copying high-frequency ragdoll displacement.
 // Critically damped position and velocity observer; never feeds the body.
 fn followPivot(raw,h) {
-    if this.orbit==0 || h>0.09 || mag(diff(raw,this.followAt))>7.5 {
+    if !this.cfg.cameraSmoothing || h<=0.0 || this.orbit==0 || h>0.09 || mag(diff(raw,this.followAt))>7.5 {
         this.followAt=raw;this.followV=zero();return raw;
     }
     let predicted=plus(this.followAt,scale(this.followV,h));
     let error=diff(raw,predicted);
-    let gain=h/(0.082+h);
+    let gain=blendGain(h,this.cfg.pivotTime);
     this.followV=cap(plus(this.followV,scale(error,gain*gain/h)),85.0);
     let lag=cap(scale(error,(1.0-gain)*(1.0-gain)),limit(this.boom*0.20,0.04,0.80));
     this.followAt=diff(raw,lag);
-    this.followAt
+    plus(this.followAt,cap(scale(this.followV,this.cfg.lookAhead),0.22))
 }
 fn airOrbit(ped,pos,rot,dt,now) {
+    if !this.cfg.customCamera {this.endOrbit();return;}
     if !this.orbitOK {return;}
     let airborne=native_bool("0xB68DFF497791C813",[ped]) || native_bool("0x0E3B205C046D5EFD",[ped]);
     let tumble=native_bool("0xA7E3A4AAB81B1688",[ped]);
     if airborne || (tumble && (this.live.linked || this.orbit!=0 || key_down("PAD_RT"))) {
-        this.orbitUntil=now+0.20;
+        this.orbitUntil=now+0.26;
     } else if now>this.orbitUntil {this.endOrbit();return;}
     let pivot=this.followPivot(plus(pos,vec3(0.0,0.0,0.55)),dt);
     if this.orbit==0 {
@@ -55,7 +57,7 @@ fn airOrbit(ped,pos,rot,dt,now) {
         if id<=0 || !native_bool("0x89B028FBEAC52BA8",[id]) {
             this.orbitOK=false;log("Orbit creation failed "+id);return;
         }
-        this.orbit=id;this.orbitYaw=rot.z;this.orbitPitch=rot.x;
+        this.turn=zero();this.fov=fov;this.fovAt=now;this.goalFov=fov;this.orbit=id;this.orbitYaw=rot.z;this.orbitPitch=rot.x;
         this.boom=limit(mag(diff(eye,pivot)),0.45,4.2);this.clearBoom=this.boom;this.orbitStart=now;
         native("0x1B6BD1B0CCD7EE98",[true,false,0,true,false,0]);
         log("Orbit start "+id+" fov "+fov);
@@ -65,8 +67,26 @@ fn airOrbit(ped,pos,rot,dt,now) {
     }
     let x=this.orbitAxis(this.lookX);
     let y=this.orbitAxis(this.lookY);
-    this.orbitYaw-=x*dt*3.8;
-    this.orbitPitch=limit(this.orbitPitch-y*dt*2.8,-1.5706,1.5706);
+    let rate=vec3(x*3.8,y*2.8,0.0);
+    if this.cfg.cameraSmoothing {
+        let change=scale(diff(rate,this.turn),blendGain(dt,this.cfg.turnTime));
+        rate=plus(this.turn,cap(change,this.cfg.turnAccel*dt));
+    }
+    this.turn=rate;
+    this.orbitYaw-=rate.x*dt;
+    this.orbitPitch=limit(this.orbitPitch-rate.y*dt,-1.5706,1.5706);
+    if this.haveFov {
+        if now>=this.fovAt {
+            this.fovAt=now+0.20;
+            let target=native_float("0x311391AF095691A5",[]);
+            if target>0.01 && target<179.0 && target>this.fov*0.65 && target<this.fov*1.5 {this.goalFov=target;}
+        }
+        if abs(this.goalFov-this.fov)>0.0005 {
+            let gain=if this.cfg.cameraSmoothing {blendGain(dt,this.cfg.fovTime)} else {1.0};
+            this.fov+=(this.goalFov-this.fov)*gain;
+            native("0x77262BD6D89991A6",[this.orbit,this.fov]);
+        }
+    }
     let angles=vec3(this.orbitPitch,0.0,this.orbitYaw);
     let view=scale(facing(angles),cos(angles.x));view.z=sin(angles.x);
     // Only shorten the camera arm near scenery. Never touch the cable.
@@ -81,7 +101,7 @@ fn airOrbit(ped,pos,rot,dt,now) {
             else if hit[0]==0 {this.clearBoom=4.2;}
         }
     }
-    this.boom+=(this.clearBoom-this.boom)*dt/(0.16+dt);
+    this.boom+=(this.clearBoom-this.boom)*blendGain(dt,0.16);
     if this.boomRay==0 {
         this.boomOrigin=pivot;this.boomView=view;this.boomAt=now;
         this.boomRay=worldRay(ped,pivot,diff(pivot,scale(view,4.45)));

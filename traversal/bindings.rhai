@@ -3,23 +3,51 @@ fn facing(rot) {
     let yaw = rot.z;
     vec3(-sin(yaw),cos(yaw),0.0)
 }
-fn readMove() {
-    let x=0.0; let y=0.0;
-    if this.analog {
-        x=native_float("0xACD84A9C13C36472",[0,this.moveX]);
-        y=-native_float("0xACD84A9C13C36472",[0,this.moveY]);
-    }
-    // Movement actions are suppressed during traversal. Read the unbound
-    // pair when the normal input channel is neutral, never sum both.
-    if this.unboundMove && this.live.linked && !(x*x+y*y>0.0144) {
+fn blendGain(dt,tau) {
+    if tau<=0.0 {return 1.0;}
+    1.0-exp(-dt/tau)
+}
+fn readMove(dt) {
+    this.sinceEdge+=dt;
+    let x=0.0;let y=0.0;let source=0;
+    // Prefer the unsuppressed pair. Never mix axes across channels.
+    if this.unboundMove && this.live.linked {
         x=native_float("0x13ADF63AA47B2F63",[0,this.moveX]);
         y=-native_float("0x13ADF63AA47B2F63",[0,this.moveY]);
+        if abs(x)<=1.05 && abs(y)<=1.05 && x*x+y*y>0.0001 {source=1;}
     }
-    if !(abs(x)<=1.05 && abs(y)<=1.05) {x=0.0;y=0.0;}
+    if source==0 && this.analog {
+        x=native_float("0xACD84A9C13C36472",[0,this.moveX]);
+        y=-native_float("0xACD84A9C13C36472",[0,this.moveY]);
+        if abs(x)<=1.05 && abs(y)<=1.05 && x*x+y*y>0.0001 {source=2;}
+    }
+    if source==0 {
+        if this.activeStick {this.counts[1]+=1;}
+        this.quiet+=dt;x=0.0;y=0.0;
+        // Several missed frames are common even without changing channel.
+        // Bridge the first, decay during the grace period, then expire.
+        if this.activeStick && this.cfg.inputSmoothing && this.quiet<this.cfg.dropoutTime {
+            let fade=1.0-blendGain(limit(this.quiet-0.032,0.0,0.1),0.055);
+            x=this.rawStick.x*fade;y=this.rawStick.y*fade;
+        }
+    } else {
+        if this.moveSource!=source {this.counts[2]+=1;}
+        this.moveSource=source;this.quiet=0.0;this.rawStick=vec3(x,y,0.0);
+    }
     let radius=sqrt(x*x+y*y);
-    if radius<=0.12 {x=0.0;y=0.0;}
+    let bridging=source==0 && this.cfg.inputSmoothing && this.quiet<this.cfg.dropoutTime;
+    let on=if this.activeStick {bridging || radius>this.cfg.steerOff} else {radius>=this.cfg.steerOn};
+    if on!=this.activeStick {
+        this.counts[0]+=1;
+        if this.live.linked {
+            if this.sinceEdge<0.05 {this.counts[9]+=1;}
+            this.sinceEdge=0.0;
+        }
+        this.activeStick=on;
+    }
+    if !on {x=0.0;y=0.0;}
     else {
-        let gain=limit((radius-0.12)/0.88,0.0,1.0)/radius;
+        let gain=limit((radius-this.cfg.steerOff)/(1.0-this.cfg.steerOff),0.0,1.0)/radius;
         x*=gain;y*=gain;
     }
     if key_down("W") {y=1.0;} else if key_down("S") {y=-1.0;}

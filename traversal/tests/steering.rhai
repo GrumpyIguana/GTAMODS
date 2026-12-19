@@ -43,7 +43,9 @@ for motor in [true,false] {
         if q.pos.x<1.0 || left.pos.x> -1.0 || rotated.pos.y<1.0 || forward.pos.y<1.0 {throw ["direction",q.pos,left.pos,rotated.pos,forward.pos];}
         if mag(horizontal(neutral.steerInput))>0.0 || abs(q.paid-neutral.paid)>0.0001 {throw "drift or payout";}
         q.axes=zero();q.frame();
-        if q.steerInput!=zero() || q.live.v.x<1.0 {throw "coast";}
+        if q.live.v.x<1.0 {throw "coast";}
+        let decay=q;for k in 0..14 {decay.frame();}
+        if mag(decay.steerInput)>0.003 {throw "stale steering";}
         rows.push([motor,raw,q.pos.x,left.pos.x]);
     }
 }

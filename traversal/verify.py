@@ -13,7 +13,7 @@ suites={'parse':'highline'}
 for n in ['core','mandatory','contact','forces','winch']:
     suites[n]=core+'tests/'+n
 suites.update({'target':core+'targeting tests/target','sensors':core+'targeting mockSensors tests/sensors','hud':core+'targeting hud tests/hud'})
-for n in ['adapter','lifecycle','chain','pose','steering','swingfire','vehicle']:
+for n in ['adapter','lifecycle','chain','pose','steering','swingfire','vehicle','stability']:
     suites[n]='mockGame tests/host tests/'+n
 report={'scope':'Rhai WASM and mocked game host. No live gameplay.', 'script_sha256':sha(root/'highline.rhai'),'runtime_sha256':sha(host/'pg.wasm'),'sdk_checked':Path(os.environ.get('HIGHLINE_SDK',root.parent/'natives.h')).is_file(),'results':{}}
 for name,suite in suites.items():

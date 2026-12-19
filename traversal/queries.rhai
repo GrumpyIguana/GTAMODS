@@ -104,11 +104,11 @@ fn contactsAt(ped,pos,v,now) {
     }
     let planes=[];
     for item in keep {planes.push(item.wall);}
-    let ray=diff(pos,this.sim.anchor);
+    let ray=diff(pos,this.live.anchor);
     // A known wall is local to the hit. It is not an infinite plane
     // extending underneath a ledge or through the back of a bridge.
     if mag(plane(ray,this.face))<1.0 && dot(ray,this.face)>=0.0 && mag(ray)<range {
-        planes.push(barrier(this.sim.anchor,this.face,cfg.bodyRadius+(cfg.halfHeight-cfg.bodyRadius)*abs(this.face.z)));
+        planes.push(barrier(this.live.anchor,this.face,cfg.bodyRadius+(cfg.halfHeight-cfg.bodyRadius)*abs(this.face.z)));
     }
     planes
 }

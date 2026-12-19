@@ -7,7 +7,7 @@ fn armBasis(ped) {
     if this.armForward!=() {this.armForward} else {this.dir}
 }
 fn sampleGrip(ped,pos,age,tumbling) {
-    let forward=if tumbling && !this.cfg.controlledSwingPose {this.dir} else {this.armBasis(ped)};
+    let forward=if tumbling && this.lead!=0 {this.dir} else {this.armBasis(ped)};
     if !tumbling {this.armForward=forward;}
     let side=vec3(forward.y,-forward.x,0.0);
     if this.lead==0 {
@@ -86,7 +86,7 @@ fn swingArms(line,distance,velocity,accel,up,sign,load,reel) {
 }
 fn poseBlend(old,next,dt) {
     if old==() {return next;}
-    let k=dt/(0.065+dt);
+    let k=blendGain(dt,0.065);
     plus(old,cap(scale(diff(next,old),k),dt*4.0))
 }
 fn poseVector(ped,pos,v,origin,forward) {
@@ -98,6 +98,7 @@ fn poseVector(ped,pos,v,origin,forward) {
 }
 fn airGrip(ped,pos,live,now,tumble) {
     if this.lead==0 {return false;}
+    if this.poseAt!=() && now-this.poseAt<0.024 {return true;}
     // Transform into the rotating actor frame, including pitch and roll.
     // A heading-only fallback is valid only for upright animation.
     let origin=();
@@ -106,7 +107,7 @@ fn airGrip(ped,pos,live,now,tumble) {
         if !finite(origin) || mag(origin)>0.35 {origin=();}
     }
     if origin==() && tumble {return false;}
-    let f=this.armBasis(ped);
+    let f=this.armForward;
     let n=unit(diff(this.hook,pos));
     let line=this.poseVector(ped,pos,n,origin,f);
     let up=this.poseVector(ped,pos,vec3(0.0,0.0,1.0),origin,f);
@@ -128,7 +129,7 @@ fn airGrip(ped,pos,live,now,tumble) {
     native("0x903113263CD8863E",[ped,this.lead,ped,-1,this.poseLead,0,75,125]);
     let mode=if tumble {"ragdoll"} else {"flight"};
     if this.poseMode!=mode {
-        this.poseMode=mode;log("HL45 pose "+mode+" hand "+this.lead);
+        this.poseMode=mode;this.counts[6]+=1;if this.cfg.diagnosticMode {log("HL45 pose "+mode+" hand "+this.lead);}
     }
     true
 }
