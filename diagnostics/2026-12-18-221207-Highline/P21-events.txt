@@ -1,0 +1,1418 @@
+[22:12:07.955] [highline.rhai] found
+[22:12:53.980] [highline.rhai] started
+[22:12:53.985] [highline.rhai] Highline 4.4-L5-P21 ON / launcher switch
+[22:12:53.986] [highline.rhai] Highline 4.4-L5-P21 Locking Winch ready / continuous / Hz 120.0 / reel limit 42.0
+[22:12:53.986] [highline.rhai] Offline player can take damage: false
+[22:12:53.987] [highline.rhai] P6c center reticle submitted
+[22:13:22.209] [highline.rhai] Offline player can take damage: false
+[22:13:35.472] [highline.rhai] HL45 RT pressed
+[22:13:35.650] [highline.rhai] Attach / anchor (-88.33, -870.51, 208.04) / length 87.61892094688399 / incoming (0.00, 0.00, 0.00) / v (0.00, 0.00, 0.00)
+[22:13:36.260] [highline.rhai] HL45 A+ (-22.88, -923.74, 184.36) length 87.61892094688399
+[22:13:36.260] [highline.rhai] Motor true / length 87.61892094688399 / v (-0.00, 0.00, 0.00)
+[22:13:36.260] [highline.rhai] HL45 launch distance 87.61891809757323 axis (-0.19, 0.15, 0.97) speed 23.55642632061729
+[22:13:36.261] [highline.rhai] HL45 target 11.68994341016959 radialIn 0.0 req (-4.48, 3.65, 22.84) obs (0.00, 0.00, 0.00) paid 87.61891809757323 plan 87.37888965306134 tension 432.4326904853117 motorN 0.0 support true task walk speedAfter 23.56098747253418
+[22:13:36.369] [highline.rhai] Orbit start 3 fov 49.55027770996094
+[22:13:36.371] [highline.rhai] HL45 pose flight hand 4
+[22:13:36.371] [highline.rhai] HL45 grip flight reach 0.9060507976911992 targetReach 0.8754147869965163 alignment 0.9257296564897933
+[22:13:36.421] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:36.575] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:36.618] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:36.638] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:36.689] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:36.691] [highline.rhai] HL45 target 20.0 radialIn -0.7882391408607058 req (-15.76, 13.02, 1.04) obs (-0.20, 0.31, -4.33) paid 87.17119035665156 plan 86.68237236682535 tension 76.01188582242544 motorN 0.0 support false task air speedAfter 20.469932556152344
+[22:13:36.757] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:36.872] [highline.rhai] HL45 pose ragdoll hand 4
+[22:13:37.106] [highline.rhai] HL45 target 20.0 radialIn 21.921860272768956 req (-14.71, 15.26, 6.14) obs (-14.71, 15.26, 6.22) paid 82.53072200700522 plan 81.82774400696039 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 22.069232940673828
+[22:13:37.264] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:37.266] [highline.rhai] HL45 grip ragdoll reach 0.5664151638590796 targetReach 0.8945951767566516 alignment 0.771779769588537
+[22:13:37.293] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:37.366] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:37.387] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:37.460] [highline.rhai] HL45 steer true world (-0.55, 0.84, 0.00) motor true
+[22:13:37.497] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:37.849] [highline.rhai] HL45 steer true world (-0.54, 0.84, 0.00) motor true
+[22:13:37.850] [highline.rhai] HL45 target 20.0 radialIn 338.6708353102255 req (-242.05, 247.92, 40.07) obs (-242.08, 247.87, 40.17) paid 77.0213346032785 plan 76.59907060101494 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 80.0
+[22:13:37.872] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:37.916] [highline.rhai] HL45 steer true world (-0.54, 0.84, 0.00) motor true
+[22:13:38.051] [highline.rhai] HL45 grip ragdoll reach 0.912233111090513 targetReach 0.5883534746205955 alignment -0.6380015032856242
+[22:13:38.075] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:38.300] [highline.rhai] HL45 LT 0.2532288730144501 digitalFallback false
+[22:13:38.301] [highline.rhai] HL45 steer true world (-0.38, 0.92, 0.00) motor true
+[22:13:38.301] [highline.rhai] HL45 target 22.83992404728283 radialIn 60.71833875206772 req (-50.80, 54.61, 3.72) obs (-50.82, 54.51, 3.84) paid 71.2072185648963 plan 70.70138187616207 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 74.67927551269531
+[22:13:38.356] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:38.422] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:38.422] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:38.478] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:38.478] [highline.rhai] HL45 steer true world (-0.38, 0.92, 0.00) motor true
+[22:13:38.555] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:38.556] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:38.627] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:38.627] [highline.rhai] HL45 steer true world (-0.38, 0.92, 0.00) motor true
+[22:13:38.736] [highline.rhai] HL45 target 42.0 radialIn -25.152049799492367 req (-46.30, 50.80, -1.46) obs (-46.23, 50.68, -1.47) paid 62.58707133508853 plan 61.83533011205129 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 68.75149536132813
+[22:13:38.778] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:13:38.778] [highline.rhai] HL45 pull / A- start 87.61892094688399 final 21.0743840881132 min 21.0743840881132 retracted 66.54453685877078 peakTarget 42.0 peakIn 338.6708353102255 takeoffBefore 17.670092046260834 after 18.097352035343647 airborneTransitions 2 horizontal 93.31154190055778 rise 8.857391357421875 outgoing (-49.13, 27.98, 22.57) shortfalls 19 stalls 1 groundTicks 2 resets 1 reason A-
+[22:13:38.778] [highline.rhai] Motor false / length 21.0743840881132 / v (-49.13, 27.98, 22.57)
+[22:13:38.797] [highline.rhai] HL45 RT- (-87.80, -855.32, 193.44)
+[22:13:38.797] [highline.rhai] Detach / handoff true / velocity (-48.88, 27.07, 23.58)
+[22:13:44.546] [highline.rhai] HL45 RT pressed
+[22:13:45.132] [highline.rhai] HL45 released without anchor
+[22:13:45.151] [highline.rhai] HL45 RT pressed
+[22:13:45.340] [highline.rhai] Attach / anchor (-283.92, -574.74, 176.77) / length 161.15924686161546 / incoming (-23.09, 14.00, -34.97) / v (-23.06, 14.16, -34.92)
+[22:13:45.341] [highline.rhai] HL45 pose ragdoll hand 4
+[22:13:45.341] [highline.rhai] HL45 grip ragdoll reach 0.8618252545731918 targetReach 0.7583951384063935 alignment -0.08386729472157683
+[22:13:46.060] [highline.rhai] HL45 steer true world (0.67, 0.09, 0.00) motor false
+[22:13:46.075] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:46.093] [highline.rhai] HL45 grip ragdoll reach 0.6763331533106612 targetReach 0.8502164090756124 alignment 0.1463689548361664
+[22:13:46.211] [highline.rhai] HL45 steer true world (1.00, 0.09, 0.00) motor false
+[22:13:46.228] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:46.501] [highline.rhai] HL45 steer true world (0.99, 0.12, 0.00) motor false
+[22:13:46.521] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:46.609] [highline.rhai] HL45 steer true world (0.99, 0.12, 0.00) motor false
+[22:13:46.674] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:46.734] [highline.rhai] HL45 steer true world (0.99, 0.12, 0.00) motor false
+[22:13:46.789] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:46.852] [highline.rhai] HL45 steer true world (1.00, 0.05, 0.00) motor false
+[22:13:46.854] [highline.rhai] HL45 grip ragdoll reach 0.5084835716890379 targetReach 0.9181134009319767 alignment 0.24079798226344734
+[22:13:47.097] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:47.306] [highline.rhai] HL45 steer true world (0.73, -0.68, 0.00) motor false
+[22:13:47.328] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:47.498] [highline.rhai] HL45 steer true world (0.51, -0.86, 0.00) motor false
+[22:13:47.517] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:47.608] [highline.rhai] HL45 grip ragdoll reach 0.3357381950260869 targetReach 0.9865643417173876 alignment 0.6196280656368918
+[22:13:47.708] [highline.rhai] HL45 steer true world (0.77, -0.63, 0.00) motor false
+[22:13:47.728] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:47.818] [highline.rhai] HL45 steer true world (0.79, -0.62, 0.00) motor false
+[22:13:47.846] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:47.963] [highline.rhai] HL45 steer true world (0.79, -0.62, 0.00) motor false
+[22:13:47.986] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.080] [highline.rhai] HL45 steer true world (0.79, -0.62, 0.00) motor false
+[22:13:48.106] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.180] [highline.rhai] HL45 steer true world (0.82, -0.57, 0.00) motor false
+[22:13:48.317] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.361] [highline.rhai] HL45 grip ragdoll reach 0.5748012365447578 targetReach 0.9141732419795168 alignment 0.3962972827629269
+[22:13:48.447] [highline.rhai] HL45 steer true world (0.93, -0.37, 0.00) motor false
+[22:13:48.476] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.584] [highline.rhai] HL45 steer true world (0.87, -0.50, 0.00) motor false
+[22:13:48.605] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.705] [highline.rhai] HL45 steer true world (0.86, -0.51, 0.00) motor false
+[22:13:48.727] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.774] [highline.rhai] HL45 steer true world (0.86, -0.51, 0.00) motor false
+[22:13:48.800] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:48.951] [highline.rhai] HL45 steer true world (0.86, -0.51, 0.00) motor false
+[22:13:49.072] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:49.147] [highline.rhai] HL45 steer true world (0.86, -0.50, 0.00) motor false
+[22:13:49.148] [highline.rhai] HL45 grip ragdoll reach 0.8781936550208815 targetReach 0.77125859134791 alignment 0.5485518047130669
+[22:13:49.241] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:49.355] [highline.rhai] HL45 steer true world (0.80, -0.60, 0.00) motor false
+[22:13:49.384] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:49.384] [highline.rhai] HL45 A+ (-348.57, -608.16, 32.96) length 161.15924686161546
+[22:13:49.384] [highline.rhai] Motor true / length 161.15924686161546 / v (2.81, 37.12, -9.86)
+[22:13:49.384] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:49.385] [highline.rhai] HL45 target 4.762979932129383 radialIn 0.025009489945297503 req (3.90, 37.67, -7.58) obs (2.81, 37.12, -9.86) paid 161.15924686161546 plan 161.09623025652138 tension 15841.038067768523 motorN 14400.0 support false task ragdoll speedAfter 38.6255989074707
+[22:13:49.537] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:49.537] [highline.rhai] HL45 steer true world (0.78, -0.63, 0.00) motor true
+[22:13:49.558] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:49.560] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:49.673] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:49.673] [highline.rhai] HL45 steer true world (0.78, -0.63, 0.00) motor true
+[22:13:49.705] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:49.705] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:49.804] [highline.rhai] HL45 target 42.0 radialIn 38.24217348144456 req (25.67, 10.77, 29.25) obs (25.67, 10.77, 29.37) paid 151.2181779321664 plan 150.19965271171267 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 40.38047790527344
+[22:13:49.903] [highline.rhai] HL45 grip ragdoll reach 0.8225328149790155 targetReach 0.7011613096248789 alignment -0.609163406806994
+[22:13:50.062] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:13:50.062] [highline.rhai] HL45 pull / A- start 161.15924686161546 final 140.2221158732293 min 140.2221158732293 retracted 20.937130988386144 peakTarget 42.0 peakIn 41.546456791013675 takeoffBefore  after  airborneTransitions 0 horizontal 17.755114309254612 rise 14.865741729736328 outgoing (11.62, 2.15, -4.87) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason A-
+[22:13:50.062] [highline.rhai] Motor false / length 140.2221158732293 / v (11.62, 2.15, -4.87)
+[22:13:50.062] [highline.rhai] HL45 steer true world (0.78, -0.62, 0.00) motor false
+[22:13:50.175] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:50.215] [highline.rhai] HL45 RT- (-331.71, -598.27, 47.18)
+[22:13:50.215] [highline.rhai] Detach / handoff true / velocity (12.02, 3.48, -4.28)
+[22:13:50.627] [highline.rhai] HL45 RT pressed
+[22:13:50.669] [highline.rhai] Attach / anchor (-303.02, -582.09, 49.95) / length 28.188268646022596 / incoming (11.40, 3.61, -7.94) / v (11.40, 3.61, -7.94)
+[22:13:50.669] [highline.rhai] HL45 steer true world (0.82, -0.57, 0.00) motor false
+[22:13:50.670] [highline.rhai] HL45 pose ragdoll hand 4
+[22:13:50.670] [highline.rhai] HL45 grip ragdoll reach 0.5310770625026764 targetReach 0.9025262390053767 alignment 0.27440231015631616
+[22:13:50.727] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:50.768] [highline.rhai] HL45 steer true world (0.85, -0.53, 0.00) motor false
+[22:13:50.826] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:51.122] [highline.rhai] HL45 steer true world (0.61, 0.79, 0.00) motor false
+[22:13:51.146] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:51.335] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor false
+[22:13:51.438] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:51.440] [highline.rhai] HL45 grip ragdoll reach 0.7821030802436397 targetReach 0.60676260164084 alignment -0.2869908588807736
+[22:13:51.616] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor false
+[22:13:51.670] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:51.670] [highline.rhai] HL45 A+ (-315.13, -595.68, 35.05) length 28.188268646022596
+[22:13:51.670] [highline.rhai] Motor true / length 28.188268646022596 / v (3.81, 3.32, -0.39)
+[22:13:51.670] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:51.671] [highline.rhai] HL45 target 3.0000001564621925 radialIn 3.6314951336513217 req (3.81, 3.32, -0.47) obs (3.81, 3.32, -0.39) paid 28.188268646022596 plan 28.16326864341489 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 5.077091693878174
+[22:13:51.786] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:51.786] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor true
+[22:13:51.810] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:51.810] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:51.909] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:51.909] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor true
+[22:13:51.926] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:51.926] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:52.044] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:52.045] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor true
+[22:13:52.073] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:52.073] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:52.074] [highline.rhai] HL45 target 35.2067708949464 radialIn 34.45032979253884 req (17.78, 20.86, 20.84) obs (17.78, 20.86, 20.97) paid 19.254603482578982 plan 18.311463387206224 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.43197250366211
+[22:13:52.213] [highline.rhai] HL45 grip ragdoll reach 0.49621705457432996 targetReach 0.898099276397914 alignment 0.4264774516784715
+[22:13:52.277] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:52.277] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor true
+[22:13:52.296] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:52.296] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:52.389] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:13:52.389] [highline.rhai] HL45 pull / A- start 28.188268646022596 final 7.715827748588883 min 7.715827748588883 retracted 20.472440897433714 peakTarget 35.2067708949464 peakIn 35.18951983545135 takeoffBefore  after  airborneTransitions 0 horizontal 12.788055163423289 rise 9.4443359375 outgoing (-1.15, 5.35, -2.82) shortfalls 1 stalls 0 groundTicks 0 resets 1 reason A-
+[22:13:52.389] [highline.rhai] Motor false / length 7.715827748588883 / v (-1.15, 5.35, -2.82)
+[22:13:52.389] [highline.rhai] HL45 steer true world (-0.31, 0.95, 0.00) motor false
+[22:13:52.410] [highline.rhai] HL45 RT- (-307.01, -585.72, 44.43)
+[22:13:52.410] [highline.rhai] Detach / handoff true / velocity (-1.40, 5.27, -2.97)
+[22:13:53.097] [highline.rhai] HL45 RT pressed
+[22:13:53.137] [highline.rhai] Attach / anchor (-381.93, -505.03, 100.44) / length 123.15651808625348 / incoming (-1.18, 4.51, -9.73) / v (-1.94, 5.30, -9.10)
+[22:13:53.137] [highline.rhai] HL45 steer true world (-0.78, 0.63, 0.00) motor false
+[22:13:53.138] [highline.rhai] HL45 pose ragdoll hand 3
+[22:13:53.138] [highline.rhai] HL45 grip ragdoll reach 0.6848120380064082 targetReach 0.855464493658289 alignment 0.17038727267609816
+[22:13:53.152] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:53.288] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor false
+[22:13:53.304] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:13:53.343] [highline.rhai] HL45 A+ (-308.25, -581.12, 37.57) length 123.15651808625348
+[22:13:53.343] [highline.rhai] Motor true / length 123.15651808625348 / v (-2.35, 6.25, -10.13)
+[22:13:53.344] [highline.rhai] HL45 target 1.8860600888729095 radialIn 0.09033648642548808 req (-2.92, 6.84, -9.73) obs (-2.35, 6.25, -10.13) paid 123.15651808625348 plan 123.13873197295928 tension 8499.952464773176 motorN 7999.999999999996 support false task ragdoll speedAfter 12.25019645690918
+[22:13:53.379] [highline.rhai] HL45 LT 0.6898655891418457 digitalFallback false
+[22:13:53.416] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:53.416] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:53.439] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:53.439] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:53.478] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:53.478] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:53.520] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:53.520] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:53.690] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:53.690] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:53.708] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:53.708] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:53.759] [highline.rhai] HL45 target 42.0 radialIn 39.911510204632606 req (-19.82, 30.84, 17.79) obs (-19.82, 30.84, 17.93) paid 114.47259249476015 plan 113.26900684398831 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 40.74808120727539
+[22:13:53.868] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:53.868] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:53.956] [highline.rhai] HL45 grip ragdoll reach 0.7957956800009569 targetReach 0.21740616254001832 alignment -0.3129463838699143
+[22:13:53.974] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:53.974] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:54.036] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:54.036] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:54.053] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:54.054] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:54.084] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:13:54.085] [highline.rhai] HL45 steer true world (-0.66, 0.75, 0.00) motor true
+[22:13:54.101] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:13:54.101] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:13:54.136] [highline.rhai] HL45 pull / A-/RT- start 123.15651808625348 final 103.55351054606277 min 103.55351054606277 retracted 19.603007540190717 peakTarget 42.0 peakIn 41.42714651469287 takeoffBefore  after  airborneTransitions 0 horizontal 22.951469111796314 rise 10.851348876953125 outgoing (-18.06, 31.13, 17.36) shortfalls 6 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[22:13:54.136] [highline.rhai] HL45 RT- (-320.36, -561.62, 48.42)
+[22:13:54.136] [highline.rhai] Detach / handoff true / velocity (-18.06, 31.13, 17.36)
+[22:13:58.138] [highline.rhai] HL45 RT pressed
+[22:13:59.300] [highline.rhai] Attach / anchor (-396.87, -425.44, 9.96) / length 5.435676371674871 / incoming (-11.19, 20.12, -30.46) / v (-13.28, 27.32, -17.97)
+[22:13:59.301] [highline.rhai] HL45 steer true world (0.58, 0.81, 0.00) motor false
+[22:13:59.302] [highline.rhai] HL45 pose ragdoll hand 3
+[22:13:59.302] [highline.rhai] HL45 grip ragdoll reach 0.663843307530344 targetReach 1.0907123708466213 alignment 0.14755079094027607
+[22:13:59.323] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:00.065] [highline.rhai] HL45 grip ragdoll reach 0.5352020975494881 targetReach 0.7381293049398435 alignment -0.17242626110521767
+[22:14:00.262] [highline.rhai] HL45 RT- (-395.26, -426.39, 14.28)
+[22:14:00.262] [highline.rhai] Detach / handoff true / velocity (5.07, -8.96, -2.26)
+[22:14:01.206] [highline.rhai] HL45 RT pressed
+[22:14:01.747] [highline.rhai] Orbit released
+[22:14:02.023] [highline.rhai] HL45 released without anchor
+[22:14:05.662] [highline.rhai] HL45 RT pressed
+[22:14:05.697] [highline.rhai] Attach / anchor (-488.42, -442.59, 101.28) / length 129.85920593939545 / incoming (-1.82, 0.08, -0.02) / v (-1.82, 0.08, -0.02)
+[22:14:06.546] [highline.rhai] HL45 A+ (-394.65, -427.32, 12.98) length 129.85920593939545
+[22:14:06.546] [highline.rhai] Motor true / length 129.85920593939545 / v (-0.06, 0.01, -0.21)
+[22:14:06.546] [highline.rhai] HL45 launch distance 129.70012965308436 axis (-0.25, -0.04, 0.97) speed 24.0
+[22:14:06.547] [highline.rhai] HL45 target 16.0 radialIn 0.04948242143383614 req (-2.99, -0.53, 20.26) obs (-0.06, 0.01, 0.01) paid 129.70012965308436 plan 129.39771684514295 tension 220.3145505507494 motorN 0.0 support true task onFoot speedAfter 20.481199264526367
+[22:14:06.667] [highline.rhai] Orbit start 4 fov 49.55027770996094
+[22:14:06.669] [highline.rhai] HL45 pose flight hand 3
+[22:14:06.669] [highline.rhai] HL45 grip flight reach 0.9521427556626423 targetReach 0.9378864738150996 alignment 0.923601468376791
+[22:14:06.730] [highline.rhai] HL45 steer true world (-0.95, 0.31, 0.00) motor true
+[22:14:06.821] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:06.879] [highline.rhai] HL45 steer true world (-0.95, 0.31, 0.00) motor true
+[22:14:06.900] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:06.959] [highline.rhai] HL45 steer true world (-0.95, 0.31, 0.00) motor true
+[22:14:06.960] [highline.rhai] HL45 target 20.0 radialIn -2.330325859478844 req (-16.75, -2.47, 11.14) obs (-0.44, 0.15, -3.90) paid 128.40187091971268 plan 127.99872089768282 tension 153.94864022233423 motorN 0.0 support false task air speedAfter 20.26299285888672
+[22:14:06.981] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:07.022] [highline.rhai] HL45 steer true world (-0.95, 0.31, 0.00) motor true
+[22:14:07.089] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:07.150] [highline.rhai] HL45 steer true world (-0.95, 0.31, 0.00) motor true
+[22:14:07.191] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:07.192] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:07.376] [highline.rhai] HL45 target 20.0 radialIn 19.363734325875754 req (-11.50, 0.84, 16.40) obs (-11.50, 0.84, 16.46) paid 125.3830576961298 plan 124.85485969981144 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 20.048112869262695
+[22:14:07.425] [highline.rhai] HL45 grip ragdoll reach 0.9394099857364874 targetReach 0.9642588474038736 alignment 0.9888228092971765
+[22:14:07.593] [highline.rhai] HL45 pull / A- start 129.85920593939545 final 121.00161631594095 min 121.00161631594095 retracted 8.857589623454501 peakTarget 20.0 peakIn 19.93285003289839 takeoffBefore 17.971519999206066 after 18.404436022043228 airborneTransitions 2 horizontal 5.183864541965076 rise 7.3385162353515625 outgoing (1.47, 1.99, 1.99) shortfalls 30 stalls 2 groundTicks 3 resets 1 reason A-
+[22:14:07.593] [highline.rhai] Motor false / length 121.00161631594095 / v (1.47, 1.99, 1.99)
+[22:14:07.811] [highline.rhai] HL45 steer true world (-0.93, 0.38, 0.00) motor false
+[22:14:07.831] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.046] [highline.rhai] HL45 steer true world (-0.92, 0.38, 0.00) motor false
+[22:14:08.156] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.185] [highline.rhai] HL45 grip ragdoll reach 0.8104986293582104 targetReach 1.011626658617948 alignment 0.8021470243085319
+[22:14:08.278] [highline.rhai] HL45 steer true world (-0.93, 0.36, 0.00) motor false
+[22:14:08.304] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.471] [highline.rhai] HL45 steer true world (-0.92, 0.40, 0.00) motor false
+[22:14:08.497] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.680] [highline.rhai] HL45 steer true world (-0.77, 0.64, 0.00) motor false
+[22:14:08.751] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.800] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor false
+[22:14:08.826] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:08.962] [highline.rhai] HL45 grip ragdoll reach 0.5273839687010098 targetReach 0.926876141451748 alignment 0.9808901756985839
+[22:14:09.067] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor false
+[22:14:09.096] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:09.143] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor false
+[22:14:09.165] [highline.rhai] HL45 A+ (-403.65, -425.86, 16.79) length 121.00161631594095
+[22:14:09.165] [highline.rhai] Motor true / length 121.00161631594095 / v (-2.58, -1.52, -0.43)
+[22:14:09.165] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.166] [highline.rhai] HL45 target 2.1536199375987053 radialIn 2.16008398851016 req (-2.58, -1.52, -0.54) obs (-2.77, -1.76, -0.03) paid 121.00161631594095 plan 120.97842592176282 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 3.048386335372925
+[22:14:09.297] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.319] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.400] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.425] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.477] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.507] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.585] [highline.rhai] HL45 target 20.0 radialIn 19.788297967394946 req (-16.85, -3.46, 10.66) obs (-16.85, -3.46, 10.80) paid 116.32693097184811 plan 115.75101297538194 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 20.235088348388672
+[22:14:09.648] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.673] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.729] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.730] [highline.rhai] HL45 grip ragdoll reach 0.6052769731322828 targetReach 0.14426803886285217 alignment -0.8220708548761757
+[22:14:09.751] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:09.930] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:09.955] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:10.003] [highline.rhai] HL45 target 20.0 radialIn 16.8669552946168 req (-17.19, -3.25, 5.99) obs (-17.37, -3.10, 6.53) paid 109.55180689881936 plan 109.05792489837303 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 18.489940643310547
+[22:14:10.055] [highline.rhai] HL45 LT 0.5225561857223511 digitalFallback false
+[22:14:10.055] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:10.075] [highline.rhai] HL45 LT 0.5225561857223511 digitalFallback true
+[22:14:10.075] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:10.151] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:10.151] [highline.rhai] HL45 steer true world (-0.76, 0.65, 0.00) motor true
+[22:14:10.175] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:10.175] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:10.438] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:10.438] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:10.439] [highline.rhai] HL45 target 42.0 radialIn 40.682606226993045 req (-36.56, -8.11, 21.31) obs (-36.48, -8.26, 21.50) paid 97.06394946402038 plan 95.84441225802627 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 43.089988708496094
+[22:14:10.467] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:10.468] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:10.521] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:14:10.521] [highline.rhai] HL45 pull / A- start 121.00161631594095 final 92.39911226853333 min 92.39911226853333 retracted 28.60250404740762 peakTarget 42.0 peakIn 42.10809890960671 takeoffBefore  after  airborneTransitions 0 horizontal 27.047539293235285 rise 13.684041976928711 outgoing (-11.22, -3.51, -9.79) shortfalls 4 stalls 1 groundTicks 0 resets 1 reason A-
+[22:14:10.521] [highline.rhai] Motor false / length 92.39911226853333 / v (-11.22, -3.51, -9.79)
+[22:14:10.521] [highline.rhai] HL45 steer true world (-0.70, 0.71, 0.00) motor false
+[22:14:10.523] [highline.rhai] HL45 grip ragdoll reach 0.7606536254924455 targetReach 0.9173091613344234 alignment 0.8334772849823511
+[22:14:10.610] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:10.655] [highline.rhai] HL45 steer true world (-0.68, 0.74, 0.00) motor false
+[22:14:10.683] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:10.729] [highline.rhai] HL45 RT- (-432.74, -432.36, 28.21)
+[22:14:10.730] [highline.rhai] Detach / handoff true / velocity (-14.03, -3.73, -11.33)
+[22:14:11.441] [highline.rhai] HL45 RT pressed
+[22:14:11.821] [highline.rhai] Attach / anchor (-518.97, -428.54, 43.29) / length 78.58624461752933 / incoming (-4.94, 2.58, -0.92) / v (-4.94, 2.58, -0.92)
+[22:14:11.821] [highline.rhai] HL45 steer true world (-0.49, 0.87, 0.00) motor false
+[22:14:11.822] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:11.822] [highline.rhai] HL45 grip ragdoll reach 0.5810469625896418 targetReach 0.5985366896321165 alignment 0.6184339435478633
+[22:14:11.846] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:11.912] [highline.rhai] HL45 steer true world (-0.50, 0.87, 0.00) motor false
+[22:14:12.001] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:12.099] [highline.rhai] HL45 steer true world (-0.42, 0.91, 0.00) motor false
+[22:14:12.169] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:12.226] [highline.rhai] HL45 steer true world (-0.34, 0.94, 0.00) motor false
+[22:14:12.246] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:12.575] [highline.rhai] HL45 grip ragdoll reach 0.918034606688668 targetReach 0.26218072558190225 alignment -0.12699845640490626
+[22:14:12.626] [highline.rhai] HL45 steer true world (-0.33, 0.94, 0.00) motor false
+[22:14:12.653] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:12.789] [highline.rhai] HL45 steer true world (-0.34, 0.94, 0.00) motor false
+[22:14:12.863] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:13.059] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor false
+[22:14:13.146] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:13.246] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.246] [highline.rhai] HL45 A+ (-452.61, -431.09, 7.03) length 78.58624461752933
+[22:14:13.246] [highline.rhai] Motor true / length 78.58624461752933 / v (-4.09, 3.98, -5.65)
+[22:14:13.246] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.247] [highline.rhai] HL45 target 4.717098064720631 radialIn 1.015643264760933 req (-4.10, 4.11, -5.80) obs (-4.09, 3.98, -5.65) paid 78.58624461752933 plan 78.52443624488437 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 8.202583312988281
+[22:14:13.276] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.276] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.339] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.339] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.340] [highline.rhai] HL45 grip ragdoll reach 0.8798221922404615 targetReach 0.8147256798479331 alignment -0.028691360814980443
+[22:14:13.364] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.365] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.470] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.470] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.494] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.494] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.545] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.546] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.577] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.577] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.693] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.694] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.694] [highline.rhai] HL45 target 42.0 radialIn 35.59855676677858 req (-35.06, 3.94, 10.63) obs (-35.05, 3.77, 10.80) paid 69.8837818893961 plan 68.63867085980098 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 36.845436096191406
+[22:14:13.725] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.725] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.787] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.788] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.824] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.824] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:13.938] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:13.938] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:13.979] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:13.979] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.080] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.080] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.109] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.109] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.110] [highline.rhai] HL45 target 42.0 radialIn 32.48948704248946 req (-33.58, 4.24, 8.85) obs (-33.58, 4.24, 8.98) paid 56.81041644694133 plan 55.65425722481532 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.9852180480957
+[22:14:14.110] [highline.rhai] HL45 grip ragdoll reach 0.8728072509620628 targetReach 0.767664763774275 alignment 0.28281010597479717
+[22:14:14.207] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.207] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.297] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.298] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.354] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.355] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.381] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.381] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.465] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.465] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.494] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.494] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.525] [highline.rhai] HL45 target 42.0 radialIn 28.231505312934022 req (-32.50, 4.94, 6.92) obs (-32.50, 4.94, 7.07) paid 44.543371325301294 plan 43.23701590852654 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 33.59220504760742
+[22:14:14.612] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.612] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.641] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.641] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.834] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.834] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.867] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:14.868] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:14.869] [highline.rhai] HL45 grip ragdoll reach 0.7336489007521876 targetReach 0.6154628991761468 alignment 0.26431783653757374
+[22:14:14.985] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:14.985] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:14.986] [highline.rhai] HL45 target 42.0 radialIn 40.37614451409108 req (-43.28, 1.39, 21.66) obs (-43.24, 1.21, 21.79) paid 30.05029969883993 plan 28.849003089944862 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 48.420806884765625
+[22:14:15.014] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:15.014] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:15.088] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:15.088] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:15.186] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:15.186] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:15.401] [highline.rhai] HL45 target 42.0 radialIn 32.34152924190475 req (-36.50, -8.91, 51.48) obs (-38.70, -4.91, 40.40) paid 15.949162572107312 plan 14.590869999907015 tension 14463.849837768645 motorN 0.0 support false task ragdoll speedAfter 63.73109436035156
+[22:14:15.569] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:15.569] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:15.598] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:15.598] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:15.655] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:15.656] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:15.657] [highline.rhai] HL45 grip ragdoll reach 0.8115559061848413 targetReach 1.0213743699925513 alignment 0.645588385020803
+[22:14:15.684] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:15.684] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:15.736] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:15.736] [highline.rhai] HL45 steer true world (-0.35, 0.94, 0.00) motor true
+[22:14:15.765] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:15.765] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:15.812] [highline.rhai] HL45 pull / A-/RT- start 78.58624461752933 final 3.753266538031527 min 3.753266538031527 retracted 74.8329780794978 peakTarget 42.0 peakIn 40.37614451409108 takeoffBefore  after  airborneTransitions 0 horizontal 68.99811480724087 rise 36.1078782081604 outgoing (35.32, -9.62, -3.47) shortfalls 9 stalls 2 groundTicks 0 resets 1 reason A-/RT-
+[22:14:15.812] [highline.rhai] HL45 RT- (-521.57, -428.73, 42.64)
+[22:14:15.812] [highline.rhai] Detach / handoff true / velocity (35.32, -9.62, -3.47)
+[22:14:16.877] [highline.rhai] HL45 RT pressed
+[22:14:17.593] [highline.rhai] Attach / anchor (-531.17, -428.47, 35.47) / length 25.37270667815173 / incoming (-1.25, -1.14, -8.32) / v (-1.25, -1.14, -8.32)
+[22:14:17.594] [highline.rhai] HL45 steer true world (-0.33, 0.94, 0.00) motor false
+[22:14:17.595] [highline.rhai] HL45 pose ragdoll hand 4
+[22:14:17.595] [highline.rhai] HL45 grip ragdoll reach 0.9410943563543033 targetReach 0.6605191352690302 alignment -0.23046880914980278
+[22:14:17.620] [highline.rhai] HL45 RT- (-506.59, -434.61, 34.50)
+[22:14:17.620] [highline.rhai] Detach / handoff true / velocity (-1.21, -1.00, -8.51)
+[22:14:18.162] [highline.rhai] HL45 RT pressed
+[22:14:18.217] [highline.rhai] Attach / anchor (-595.07, -312.67, 23.33) / length 150.83269142739425 / incoming (-0.91, -1.04, -14.05) / v (-0.91, -1.04, -14.05)
+[22:14:18.217] [highline.rhai] HL45 steer true world (0.07, 1.00, 0.00) motor false
+[22:14:18.218] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:18.218] [highline.rhai] HL45 grip ragdoll reach 0.8505054598948194 targetReach 0.8916862146597907 alignment 0.20438346851522146
+[22:14:18.246] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:18.300] [highline.rhai] HL45 steer true world (0.03, 1.00, 0.00) motor false
+[22:14:18.384] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:18.459] [highline.rhai] HL45 steer true world (0.03, 1.00, 0.00) motor false
+[22:14:18.489] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:18.579] [highline.rhai] HL45 A+ (-507.53, -435.39, 22.81) length 150.83269142739425
+[22:14:18.579] [highline.rhai] Motor true / length 150.83269142739425 / v (-0.45, -0.37, -13.79)
+[22:14:18.579] [highline.rhai] HL45 steer true world (0.03, 1.00, 0.00) motor true
+[22:14:18.579] [highline.rhai] HL45 target 2.347080036997795 radialIn -0.08737308930210255 req (-0.35, -0.30, -13.91) obs (-0.45, -0.37, -13.79) paid 150.83269142739425 plan 150.8051475038939 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 13.91282844543457
+[22:14:18.602] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:18.603] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:18.817] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:18.817] [highline.rhai] HL45 steer true world (0.02, 1.00, 0.00) motor true
+[22:14:18.843] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:18.844] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:18.968] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:18.968] [highline.rhai] HL45 steer true world (0.02, 1.00, 0.00) motor true
+[22:14:18.969] [highline.rhai] HL45 grip ragdoll reach 0.6632317617524627 targetReach 0.9258206252851389 alignment 0.7095900407702479
+[22:14:19.035] [highline.rhai] HL45 target 42.0 radialIn 32.93003639001571 req (-20.92, 26.64, -16.49) obs (-21.22, 26.43, -16.29) paid 141.62891393373383 plan 140.18583168307916 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 37.67654037475586
+[22:14:19.068] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:19.068] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:19.216] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:19.217] [highline.rhai] HL45 steer true world (-0.00, 1.00, 0.00) motor true
+[22:14:19.251] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:19.251] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:19.402] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:19.402] [highline.rhai] HL45 steer true world (-0.08, 1.00, 0.00) motor true
+[22:14:19.459] [highline.rhai] HL45 target 42.0 radialIn 33.419427245768595 req (-20.96, 29.05, -18.57) obs (-21.21, 28.87, -18.38) paid 127.58603317509096 plan 126.3580329291026 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 40.35004806518555
+[22:14:19.492] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:19.492] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:19.636] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:19.636] [highline.rhai] HL45 steer true world (-0.28, 0.96, 0.00) motor true
+[22:14:19.672] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:19.672] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:19.785] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:19.785] [highline.rhai] HL45 steer true world (-0.44, 0.90, 0.00) motor true
+[22:14:19.786] [highline.rhai] HL45 grip ragdoll reach 0.657574131823384 targetReach 0.8734765882170225 alignment 0.8311125502395391
+[22:14:19.823] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:19.824] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:19.892] [highline.rhai] HL45 target 42.0 radialIn 23.468652293912807 req (-11.92, 20.15, 5.36) obs (-11.68, 19.81, 5.47) paid 114.3838495932025 plan 112.95847870628064 tension 116.96008131500078 motorN 0.0 support false task ragdoll speedAfter 24.012908935546875
+[22:14:19.994] [highline.rhai] HL45 pull / A-/RT- start 150.83269142739425 final 112.95847870628064 min 112.95847870628064 retracted 37.87421272111361 peakTarget 42.0 peakIn 34.17280780304799 takeoffBefore  after  airborneTransitions 0 horizontal 39.77197764821424 rise 0.0 outgoing (-9.13, 12.75, 3.30) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[22:14:19.994] [highline.rhai] HL45 RT- (-531.12, -403.37, 7.34)
+[22:14:19.994] [highline.rhai] Detach / handoff true / velocity (-9.13, 12.75, 3.30)
+[22:14:21.826] [highline.rhai] Orbit released
+[22:14:32.384] [highline.rhai] HL45 RT pressed
+[22:14:32.427] [highline.rhai] Attach / anchor (-646.99, -425.82, 47.33) / length 78.92698684956862 / incoming (-7.06, -0.97, -0.08) / v (-7.06, -0.97, -0.08)
+[22:14:32.946] [highline.rhai] HL45 A+ (-587.01, -411.22, 2.95) length 78.92698684956862
+[22:14:32.946] [highline.rhai] Motor true / length 78.92698684956862 / v (-6.61, 0.03, 0.06)
+[22:14:32.946] [highline.rhai] HL45 launch distance 76.02964104498984 axis (-0.24, -0.06, 0.97) speed 22.32503316266045
+[22:14:32.947] [highline.rhai] HL45 target 16.0 radialIn 0.0 req (-4.87, 0.45, 21.04) obs (0.00, 0.00, 0.00) paid 76.02964104498984 plan 75.65454984988332 tension 330.2623016994426 motorN 0.0 support true task sprint speedAfter 21.602001190185547
+[22:14:33.019] [highline.rhai] Orbit start 5 fov 49.55027770996094
+[22:14:33.019] [highline.rhai] HL45 pose flight hand 3
+[22:14:33.019] [highline.rhai] HL45 grip flight reach 1.003279775815393 targetReach 0.9128343446002214 alignment 0.9386071030853219
+[22:14:33.286] [highline.rhai] HL45 steer true world (-1.00, 0.08, 0.00) motor true
+[22:14:33.288] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:33.316] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:33.371] [highline.rhai] HL45 target 20.0 radialIn 20.14960763851196 req (-13.66, -3.89, 14.76) obs (-13.66, -3.89, 14.81) paid 72.75895968529478 plan 72.18765166106715 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 20.486955642700195
+[22:14:33.430] [highline.rhai] HL45 steer true world (-1.00, 0.08, 0.00) motor true
+[22:14:33.514] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:33.578] [highline.rhai] HL45 steer true world (-0.99, 0.11, 0.00) motor true
+[22:14:33.600] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:33.708] [highline.rhai] HL45 steer true world (-0.97, 0.26, 0.00) motor true
+[22:14:33.790] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:14:33.791] [highline.rhai] HL45 target 20.0 radialIn 18.188465286685293 req (-14.53, -3.96, 10.23) obs (-14.47, -4.01, 10.27) paid 67.24980965706588 plan 66.71791963729143 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 18.206615447998047
+[22:14:33.792] [highline.rhai] HL45 grip ragdoll reach 0.8890309023825513 targetReach 0.9849121858638841 alignment 0.8109275947137301
+[22:14:33.899] [highline.rhai] HL45 pull / A- start 78.92698684956862 final 62.36162427922854 min 62.36162427922854 retracted 16.565362570340078 peakTarget 20.0 peakIn 20.59806235168784 takeoffBefore 16.964858010411263 after 17.45651001483202 airborneTransitions 2 horizontal 10.61927945119247 rise 8.65351390838623 outgoing (-0.55, -0.65, -0.98) shortfalls 11 stalls 1 groundTicks 2 resets 1 reason A-
+[22:14:33.899] [highline.rhai] Motor false / length 62.36162427922854 / v (-0.55, -0.65, -0.98)
+[22:14:33.899] [highline.rhai] HL45 steer true world (-0.96, 0.28, 0.00) motor false
+[22:14:33.921] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:33.991] [highline.rhai] HL45 steer true world (-0.96, 0.28, 0.00) motor false
+[22:14:34.020] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:34.120] [highline.rhai] HL45 steer true world (-0.96, 0.28, 0.00) motor false
+[22:14:34.147] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:14:34.309] [highline.rhai] HL45 steer true world (-0.91, 0.42, 0.00) motor false
+[22:14:34.404] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:34.535] [highline.rhai] HL45 steer true world (-0.82, 0.57, 0.00) motor false
+[22:14:34.568] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:34.569] [highline.rhai] HL45 grip ragdoll reach 0.7250840448436005 targetReach 0.9423326642510208 alignment 0.1965772959460032
+[22:14:34.638] [highline.rhai] HL45 steer true world (-0.82, 0.57, 0.00) motor false
+[22:14:34.723] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:34.912] [highline.rhai] HL45 steer true world (-0.77, 0.64, 0.00) motor false
+[22:14:35.094] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:35.180] [highline.rhai] HL45 steer true world (-0.52, 0.85, 0.00) motor false
+[22:14:35.206] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:35.308] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:35.308] [highline.rhai] HL45 A+ (-605.60, -415.48, 3.20) length 62.36162427922854
+[22:14:35.308] [highline.rhai] Motor true / length 62.36162427922854 / v (-0.63, -0.23, -0.26)
+[22:14:35.309] [highline.rhai] HL45 target 4.557924047112465 radialIn 0.3166420866143994 req (-0.63, -0.23, -0.39) obs (-0.44, -0.33, -0.05) paid 62.36162427922854 plan 62.30391685806397 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 0.7717446088790894
+[22:14:35.363] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:35.363] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:35.365] [highline.rhai] HL45 grip ragdoll reach 0.8446347014937586 targetReach 0.513794809439511 alignment -0.897892580952945
+[22:14:35.391] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:35.391] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:35.440] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:35.441] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:35.520] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:35.521] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:35.729] [highline.rhai] HL45 target 42.0 radialIn 41.22039906156219 req (-31.22, -6.97, 27.12) obs (-30.85, -6.87, 26.86) paid 53.38912867556845 plan 52.12578127335344 tension 610.8641859902596 motorN 0.0 support false task ragdoll speedAfter 41.93629837036133
+[22:14:35.789] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:35.789] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:35.827] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:35.827] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:35.932] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:35.932] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:35.962] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:35.962] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:36.070] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:36.071] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:36.097] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:36.097] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:36.127] [highline.rhai] HL45 grip ragdoll reach 0.26575840886862573 targetReach 0.3974071988913903 alignment -0.26845314836846795
+[22:14:36.215] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:36.215] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:36.216] [highline.rhai] HL45 target 42.0 radialIn 36.047156699913316 req (-31.91, -6.24, 20.52) obs (-31.86, -6.37, 20.65) paid 39.752077126759566 plan 38.668447675067455 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 38.443939208984375
+[22:14:36.241] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:36.242] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:36.356] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:36.357] [highline.rhai] HL45 steer true world (-0.43, 0.90, 0.00) motor true
+[22:14:36.418] [highline.rhai] HL45 LT 0.7429148554801941 digitalFallback false
+[22:14:36.448] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:14:36.448] [highline.rhai] HL45 pull / A- start 62.36162427922854 final 26.73843407341858 min 26.73843407341858 retracted 35.62319020580996 peakTarget 36.80070805105058 peakIn 41.67693519323092 takeoffBefore  after  airborneTransitions 0 horizontal 29.10206021179314 rise 21.12036681175232 outgoing (-15.84, -0.85, -9.04) shortfalls 4 stalls 2 groundTicks 0 resets 1 reason A-
+[22:14:36.449] [highline.rhai] Motor false / length 26.73843407341858 / v (-15.84, -0.85, -9.04)
+[22:14:36.449] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:36.542] [highline.rhai] HL45 RT- (-635.69, -421.52, 23.46)
+[22:14:36.542] [highline.rhai] Detach / handoff true / velocity (-16.95, -0.94, -9.05)
+[22:14:37.647] [highline.rhai] HL45 RT pressed
+[22:14:37.713] [highline.rhai] Attach / anchor (-723.53, -404.08, 36.80) / length 77.8883278421016 / incoming (-15.45, -0.62, -20.14) / v (-15.45, -0.62, -20.14)
+[22:14:37.713] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor false
+[22:14:37.714] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:37.714] [highline.rhai] HL45 grip ragdoll reach 0.8645396185833111 targetReach 0.3889816334124713 alignment -0.38016407617947984
+[22:14:37.742] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:37.892] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor false
+[22:14:37.923] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:14:37.983] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor false
+[22:14:38.073] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:38.073] [highline.rhai] HL45 A+ (-658.89, -422.27, 2.11) length 77.8883278421016
+[22:14:38.073] [highline.rhai] Motor true / length 77.8883278421016 / v (-8.67, 0.33, 3.25)
+[22:14:38.074] [highline.rhai] HL45 target 4.979718178510666 radialIn 8.987123141386512 req (-8.69, 0.51, 2.98) obs (-8.67, 0.33, 3.25) paid 77.8883278421016 plan 77.8194456389422 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 9.202521324157715
+[22:14:38.156] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:38.156] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:38.300] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:38.300] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:38.326] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:38.326] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:38.467] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:38.467] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:38.468] [highline.rhai] HL45 grip ragdoll reach 0.8615466939580342 targetReach 0.7144058660871719 alignment 0.06808845011900547
+[22:14:38.553] [highline.rhai] HL45 target 42.0 radialIn 42.367646065074624 req (-36.15, 9.45, 19.88) obs (-36.13, 9.30, 20.13) paid 69.76499976292827 plan 68.68547376692871 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 42.3238410949707
+[22:14:38.652] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:38.652] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:38.839] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:38.839] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:38.927] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:38.927] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:39.006] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:39.006] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:39.007] [highline.rhai] HL45 target 42.0 radialIn 42.00274084359384 req (-37.75, 12.00, 15.17) obs (-37.72, 11.77, 15.55) paid 57.23010826558454 plan 55.38278028071505 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 42.419525146484375
+[22:14:39.134] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:39.134] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:14:39.217] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:39.217] [highline.rhai] HL45 steer true world (-0.74, 0.68, 0.00) motor true
+[22:14:39.218] [highline.rhai] HL45 grip ragdoll reach 0.6344023813736507 targetReach 0.28961548144639965 alignment -0.9460653778162514
+[22:14:39.306] [highline.rhai] HL45 pull / RT- start 77.8883278421016 final 50.409883585578 min 50.409883585578 retracted 27.478444256523602 peakTarget 42.0 peakIn 43.70373576255652 takeoffBefore  after  airborneTransitions 0 horizontal 37.80432459532301 rise 15.499338626861572 outgoing (-35.05, 11.79, 13.48) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason RT-
+[22:14:39.306] [highline.rhai] HL45 RT- (-695.27, -411.99, 17.61)
+[22:14:39.306] [highline.rhai] Detach / handoff true / velocity (-35.05, 11.79, 13.48)
+[22:14:42.517] [highline.rhai] HL45 RT pressed
+[22:14:42.694] [highline.rhai] Attach / anchor (-670.61, -422.64, 55.83) / length 71.33108818319666 / incoming (1.52, 1.23, 2.06) / v (1.52, 1.23, 2.06)
+[22:14:42.694] [highline.rhai] HL45 steer true world (0.91, 0.42, 0.00) motor false
+[22:14:42.694] [highline.rhai] HL45 pose ragdoll hand 4
+[22:14:42.694] [highline.rhai] HL45 grip ragdoll reach 0.9182530393477182 targetReach 0.8628839008263733 alignment 0.3229821746686605
+[22:14:42.708] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor false
+[22:14:42.875] [highline.rhai] HL45 steer true world (0.96, 0.28, 0.00) motor false
+[22:14:42.895] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor false
+[22:14:42.940] [highline.rhai] HL45 steer true world (0.98, 0.18, 0.00) motor false
+[22:14:43.004] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor false
+[22:14:43.145] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:43.145] [highline.rhai] HL45 A+ (-721.77, -405.49, 9.53) length 71.33108818319666
+[22:14:43.145] [highline.rhai] Motor true / length 71.33108818319666 / v (1.07, 0.55, -1.10)
+[22:14:43.145] [highline.rhai] HL45 target 3.3530760928988457 radialIn -0.07702822161735012 req (1.07, 0.55, -1.19) obs (1.07, 0.55, -1.10) paid 71.33108818319666 plan 71.29985729629452 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 1.688162088394165
+[22:14:43.216] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:43.216] [highline.rhai] HL45 steer true world (1.00, -0.02, 0.00) motor true
+[22:14:43.231] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:43.231] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:43.463] [highline.rhai] HL45 grip ragdoll reach 0.4699718883744457 targetReach 0.9408108894673908 alignment 0.7810543880585079
+[22:14:43.568] [highline.rhai] HL45 target 42.0 radialIn 40.87514743115783 req (31.01, -8.96, 25.12) obs (31.01, -8.96, 25.24) paid 59.6991894421079 plan 58.655523016015515 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 40.900001525878906
+[22:14:43.692] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:43.692] [highline.rhai] HL45 steer true world (1.00, 0.09, 0.00) motor true
+[22:14:43.766] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:43.767] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:43.823] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:43.823] [highline.rhai] HL45 steer true world (0.99, 0.15, 0.00) motor true
+[22:14:43.890] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:43.891] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:43.939] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:43.939] [highline.rhai] HL45 steer true world (0.98, 0.18, 0.00) motor true
+[22:14:43.959] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:43.959] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:43.980] [highline.rhai] HL45 target 42.0 radialIn 37.842483217388406 req (29.56, -8.30, 22.54) obs (29.56, -8.30, 22.65) paid 46.45273198829074 plan 45.58633918211837 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 38.0943489074707
+[22:14:44.045] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.045] [highline.rhai] HL45 steer true world (0.98, 0.21, 0.00) motor true
+[22:14:44.109] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.109] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.158] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.158] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.179] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.179] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.214] [highline.rhai] HL45 grip ragdoll reach 0.8882635561875967 targetReach 0.9403970609613832 alignment 0.7969070136059909
+[22:14:44.266] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.266] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.285] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.285] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.346] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.346] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.360] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.360] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.412] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.413] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.413] [highline.rhai] HL45 target 42.0 radialIn 33.116043863532354 req (28.35, -6.57, 18.64) obs (28.28, -6.61, 18.78) paid 33.55965566159268 plan 32.681116460720496 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.554073333740234
+[22:14:44.428] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.428] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.514] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.514] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.530] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.530] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.635] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.635] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.654] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.654] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.827] [highline.rhai] HL45 target 42.0 radialIn 26.41186267574796 req (27.45, -5.25, 17.10) obs (27.45, -5.25, 17.18) paid 16.783150087008597 plan 16.08315005050075 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 32.76127624511719
+[22:14:44.882] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.882] [highline.rhai] HL45 steer true world (0.97, 0.24, 0.00) motor true
+[22:14:44.933] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:44.933] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:44.993] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:44.993] [highline.rhai] HL45 steer true world (0.97, 0.23, 0.00) motor true
+[22:14:44.993] [highline.rhai] HL45 grip ragdoll reach 0.41186279296222067 targetReach 0.8508445618797876 alignment 0.713574854591678
+[22:14:45.011] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:45.011] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:45.041] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:45.041] [highline.rhai] HL45 steer true world (0.97, 0.23, 0.00) motor true
+[22:14:45.057] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:45.057] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:45.092] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:45.092] [highline.rhai] HL45 steer true world (0.97, 0.23, 0.00) motor true
+[22:14:45.144] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:45.144] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:45.262] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:45.262] [highline.rhai] HL45 steer true world (0.97, 0.23, 0.00) motor true
+[22:14:45.263] [highline.rhai] HL45 target 42.0 radialIn -1.6899343923615717 req (-62.11, -24.87, 30.77) obs (-14.81, -19.49, 57.33) paid 3.9662621807189984 plan 2.5671245273085637 tension 235426.40963619744 motorN 0.0 support false task ragdoll speedAfter 73.6360092163086
+[22:14:45.280] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:14:45.281] [highline.rhai] HL45 pull / A- start 71.33108818319666 final 3.0883611252450973 min 3.0883611252450973 retracted 68.24272705795156 peakTarget 42.0 peakIn 41.868472820666334 takeoffBefore  after  airborneTransitions 0 horizontal 56.23873546810817 rise 47.78864669799805 outgoing (-17.98, 10.91, 26.49) shortfalls 7 stalls 0 groundTicks 0 resets 1 reason A-
+[22:14:45.281] [highline.rhai] Motor false / length 3.0883611252450973 / v (-17.98, 10.91, 26.49)
+[22:14:45.281] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor false
+[22:14:45.315] [highline.rhai] HL45 RT- (-668.74, -421.61, 58.21)
+[22:14:45.315] [highline.rhai] Detach / handoff true / velocity (-20.73, 9.33, 24.60)
+[22:14:47.875] [highline.rhai] HL45 RT pressed
+[22:14:47.909] [highline.rhai] Attach / anchor (-693.84, -444.92, 125.44) / length 64.6353958003628 / incoming (-17.13, 7.12, -3.45) / v (-11.83, -2.14, 5.05)
+[22:14:47.909] [highline.rhai] HL45 pose ragdoll hand 4
+[22:14:47.909] [highline.rhai] HL45 grip ragdoll reach 0.6256274093535449 targetReach 0.75829536299114 alignment 0.4238542547216835
+[22:14:48.666] [highline.rhai] HL45 grip ragdoll reach 1.0987845528240032 targetReach 0.687684539589799 alignment -0.22111319536002783
+[22:14:49.433] [highline.rhai] HL45 grip ragdoll reach 0.7508373491106719 targetReach 0.7643303059489955 alignment -0.14480056551133624
+[22:14:50.190] [highline.rhai] HL45 grip ragdoll reach 0.7151557467949998 targetReach 0.7929948910348978 alignment 0.5478286244409803
+[22:14:50.943] [highline.rhai] HL45 grip ragdoll reach 0.5420661279250079 targetReach 0.7297155885703916 alignment -0.13419668533991302
+[22:14:51.171] [highline.rhai] HL45 A+ (-737.40, -429.12, 80.37) length 64.6353958003628
+[22:14:51.171] [highline.rhai] Motor true / length 64.6353958003628 / v (1.55, -12.28, -5.86)
+[22:14:51.172] [highline.rhai] HL45 target 1.9569400697946548 radialIn -0.03560915650905727 req (2.27, -12.54, -5.20) obs (1.55, -12.28, -5.86) paid 64.6353958003628 plan 64.61624772817895 tension 8783.562132967261 motorN 7999.999999999998 support false task ragdoll speedAfter 13.765571594238281
+[22:14:51.586] [highline.rhai] HL45 target 20.0 radialIn 19.95689539631264 req (17.39, -17.40, 8.01) obs (17.30, -17.37, 7.98) paid 58.50006944837472 plan 58.148949438356375 tension 955.7137059113948 motorN 0.0 support false task ragdoll speedAfter 25.86917495727539
+[22:14:51.626] [highline.rhai] HL45 LT 0.13488808274269104 digitalFallback false
+[22:14:51.652] [highline.rhai] HL45 LT 0.13488808274269104 digitalFallback true
+[22:14:51.708] [highline.rhai] HL45 grip ragdoll reach 0.8746650280601264 targetReach 0.8226023544623959 alignment 0.7292443836860587
+[22:14:52.002] [highline.rhai] HL45 target 22.967537820339203 radialIn 21.930913950333434 req (22.09, -17.47, 9.79) obs (22.09, -17.47, 9.91) paid 49.46153392584318 plan 48.90301622183848 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 29.815937042236328
+[22:14:52.115] [highline.rhai] HL45 pull / A-/RT- start 64.6353958003628 final 46.98745117359836 min 46.98745117359836 retracted 17.647944626764442 peakTarget 22.967537820339203 peakIn 22.865966240644617 takeoffBefore  after  airborneTransitions 0 horizontal 22.643911893891953 rise 7.0196380615234375 outgoing (23.50, -16.72, 10.89) shortfalls 15 stalls 3 groundTicks 0 resets 1 reason A-/RT-
+[22:14:52.115] [highline.rhai] HL45 RT- (-721.26, -445.01, 87.39)
+[22:14:52.115] [highline.rhai] Detach / handoff true / velocity (23.50, -16.72, 10.89)
+[22:14:55.017] [highline.rhai] HL45 RT pressed
+[22:14:55.058] [highline.rhai] Attach / anchor (-640.46, -551.85, 100.16) / length 78.07394108074965 / incoming (6.14, -12.98, -16.69) / v (6.14, -12.98, -16.69)
+[22:14:55.058] [highline.rhai] HL45 steer true world (0.72, -0.69, 0.00) motor false
+[22:14:55.059] [highline.rhai] HL45 pose ragdoll hand 3
+[22:14:55.059] [highline.rhai] HL45 grip ragdoll reach 0.8223014284899463 targetReach 0.8006820183186919 alignment 0.705117123369196
+[22:14:55.073] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor false
+[22:14:55.823] [highline.rhai] HL45 grip ragdoll reach 0.7390265531790929 targetReach 0.7308627132071064 alignment 0.2436653878195882
+[22:14:56.445] [highline.rhai] HL45 A+ (-672.05, -506.44, 50.19) length 78.07394108074965
+[22:14:56.445] [highline.rhai] Motor true / length 78.07394108074965 / v (7.14, -11.57, -23.22)
+[22:14:56.446] [highline.rhai] HL45 target 1.9443999975919724 radialIn -5.425236025632218 req (7.14, -11.57, -23.32) obs (7.12, -11.57, -23.11) paid 78.07394108074965 plan 78.05503762399645 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 26.996139526367188
+[22:14:56.579] [highline.rhai] HL45 grip ragdoll reach 0.7427048186858654 targetReach 0.47472967475567485 alignment -0.09188041674273839
+[22:14:56.740] [highline.rhai] HL45 LT 0.03287017345428467 digitalFallback false
+[22:14:56.761] [highline.rhai] HL45 LT 0.03287017345428467 digitalFallback true
+[22:14:56.855] [highline.rhai] HL45 target 20.68718725426089 radialIn 19.366508241705663 req (19.98, -28.96, -1.99) obs (19.42, -28.16, -3.06) paid 71.93381681676041 plan 71.46873868208462 tension 1532.000931140942 motorN 0.0 support false task ragdoll speedAfter 35.23621368408203
+[22:14:56.935] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:56.935] [highline.rhai] HL45 steer true world (0.92, 0.39, 0.00) motor true
+[22:14:56.952] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:56.952] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:57.184] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:57.184] [highline.rhai] HL45 steer true world (0.92, 0.39, 0.00) motor true
+[22:14:57.209] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:57.209] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:57.288] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:57.288] [highline.rhai] HL45 steer true world (0.92, 0.39, 0.00) motor true
+[22:14:57.289] [highline.rhai] HL45 target 42.0 radialIn 36.07735813113062 req (27.93, -39.00, 15.58) obs (27.81, -39.06, 15.70) paid 59.81441981843703 plan 58.862720773881605 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 50.43318557739258
+[22:14:57.338] [highline.rhai] HL45 grip ragdoll reach 0.7361817163083071 targetReach 0.28802224043908103 alignment -0.11285004618932892
+[22:14:57.354] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:57.355] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:57.448] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:57.448] [highline.rhai] HL45 steer true world (0.92, 0.39, 0.00) motor true
+[22:14:57.505] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:57.505] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:57.743] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:57.743] [highline.rhai] HL45 steer true world (0.92, 0.40, 0.00) motor true
+[22:14:57.744] [highline.rhai] HL45 target 42.0 radialIn 37.28804327756704 req (28.94, -40.73, 31.67) obs (28.84, -40.79, 31.78) paid 45.25328010818951 plan 44.383199722832366 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 59.16081237792969
+[22:14:57.807] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:57.807] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:57.919] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:14:57.920] [highline.rhai] HL45 steer true world (0.92, 0.40, 0.00) motor true
+[22:14:57.936] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:14:57.936] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:14:58.103] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:14:58.105] [highline.rhai] HL45 grip ragdoll reach 0.7114611920322779 targetReach 0.8127072451555167 alignment 0.8917421493010667
+[22:14:58.122] [highline.rhai] HL45 pull / A-/RT- start 78.07394108074965 final 31.267575290591257 min 31.267575290591257 retracted 46.806365790158395 peakTarget 39.8328600525856 peakIn 41.560946344076655 takeoffBefore  after  airborneTransitions 0 horizontal 61.70214900373045 rise 19.72162628173828 outgoing (23.69, -8.39, 47.83) shortfalls 6 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[22:14:58.122] [highline.rhai] HL45 RT- (-632.91, -554.14, 69.91)
+[22:14:58.122] [highline.rhai] Detach / handoff true / velocity (23.69, -8.39, 47.83)
+[22:15:02.389] [highline.rhai] HL45 RT pressed
+[22:15:02.425] [highline.rhai] Attach / anchor (-648.74, -605.41, 142.25) / length 69.03386398786604 / incoming (-0.07, 2.01, -11.45) / v (-2.32, -0.32, -10.91)
+[22:15:02.426] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:02.426] [highline.rhai] HL45 grip ragdoll reach 0.8195025181768093 targetReach 0.3153744717112783 alignment -0.42929746273597424
+[22:15:03.181] [highline.rhai] HL45 grip ragdoll reach 0.6108944675590487 targetReach 0.2446127121170862 alignment -0.12880652253000313
+[22:15:03.937] [highline.rhai] HL45 grip ragdoll reach 0.8099381815858151 targetReach 0.12642706552116345 alignment -0.6634602915288396
+[22:15:04.063] [highline.rhai] HL45 A+ (-609.77, -559.24, 108.85) length 69.03386398786604
+[22:15:04.064] [highline.rhai] Motor true / length 69.03386398786604 / v (-7.98, -3.69, -14.57)
+[22:15:04.064] [highline.rhai] HL45 target 2.113169990479946 radialIn -0.07928044198140949 req (-8.68, -4.52, -14.07) obs (-7.98, -3.69, -14.57) paid 69.03386398786604 plan 69.01153655082271 tension 8726.191790532632 motorN 7999.999999999998 support false task ragdoll speedAfter 17.140729904174805
+[22:15:04.281] [highline.rhai] HL45 LT 0.1756952404975891 digitalFallback false
+[22:15:04.302] [highline.rhai] HL45 LT 0.1756952404975891 digitalFallback true
+[22:15:04.468] [highline.rhai] HL45 target 23.86529529094696 radialIn 23.833064560624013 req (-24.13, -20.66, -2.63) obs (-24.04, -20.55, -2.62) paid 62.62619647186748 plan 62.11380380245827 tension 1041.1434083569457 motorN 0.0 support false task ragdoll speedAfter 31.870176315307617
+[22:15:04.700] [highline.rhai] HL45 grip ragdoll reach 0.35609554487218464 targetReach 0.3252643851157754 alignment -0.3892815504860174
+[22:15:04.882] [highline.rhai] HL45 target 23.86529529094696 radialIn 23.598863753237175 req (-26.91, -23.09, -1.32) obs (-26.91, -23.09, -1.20) paid 52.94481305393232 plan 52.391360161938145 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 35.483463287353516
+[22:15:05.291] [highline.rhai] HL45 target 23.86529529094696 radialIn 23.689720883627427 req (-28.50, -26.80, 4.94) obs (-28.50, -26.80, 5.05) paid 43.379274128390186 plan 42.856161186725 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 39.43691635131836
+[22:15:05.452] [highline.rhai] HL45 grip ragdoll reach 0.711600237259754 targetReach 0.20250450786142413 alignment -0.8488378994528591
+[22:15:05.699] [highline.rhai] HL45 target 23.86529529094696 radialIn 21.986623005936085 req (-4.26, -32.35, 15.91) obs (-3.81, -31.82, 13.96) paid 33.98140357495179 plan 33.56619277268518 tension 2553.1328719329704 motorN 0.0 support false task ragdoll speedAfter 36.3052864074707
+[22:15:05.973] [highline.rhai] HL45 pull / A-/RT- start 69.03386398786604 final 27.633011750976436 min 27.633011750976436 retracted 41.400852236889605 peakTarget 23.86529529094696 peakIn 23.833153292398716 takeoffBefore  after  airborneTransitions 0 horizontal 57.16627438754593 rise 6.4478607177734375 outgoing (-5.40, -32.92, 23.15) shortfalls 31 stalls 2 groundTicks 0 resets 1 reason A-/RT-
+[22:15:05.973] [highline.rhai] HL45 RT- (-642.85, -605.87, 115.30)
+[22:15:05.973] [highline.rhai] Detach / handoff true / velocity (-5.40, -32.92, 23.15)
+[22:15:09.319] [highline.rhai] HL45 RT pressed
+[22:15:09.414] [highline.rhai] Attach / anchor (-660.69, -790.05, 131.87) / length 86.76367171276743 / incoming (-4.22, -24.67, -12.56) / v (-4.22, -24.67, -12.56)
+[22:15:09.415] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:09.415] [highline.rhai] HL45 grip ragdoll reach 0.9327727462693786 targetReach 0.4644851083299176 alignment -0.8392761540831988
+[22:15:10.183] [highline.rhai] HL45 grip ragdoll reach 0.8243324517531816 targetReach 0.3898099386748553 alignment -0.3742275986415686
+[22:15:10.547] [highline.rhai] HL45 A+ (-663.83, -730.01, 112.20) length 86.76367171276743
+[22:15:10.547] [highline.rhai] Motor true / length 86.76367171276743 / v (-4.14, -21.75, -17.87)
+[22:15:10.547] [highline.rhai] HL45 target 1.7538201063871384 radialIn 14.87993193995665 req (-4.14, -21.75, -17.96) obs (-4.14, -21.75, -17.87) paid 86.76367171276743 plan 86.74829228793958 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 28.509233474731445
+[22:15:10.738] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:10.940] [highline.rhai] HL45 grip ragdoll reach 0.6300179329185553 targetReach 0.3564741148740205 alignment -0.7611758499954488
+[22:15:10.960] [highline.rhai] HL45 target 42.0 radialIn 9.205924476878762 req (-3.87, -21.44, -19.62) obs (-3.87, -21.44, -19.52) paid 77.11189328203895 plan 76.26898685912589 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 29.322633743286133
+[22:15:11.372] [highline.rhai] HL45 target 42.0 radialIn 0.6739277063890334 req (-4.10, -20.47, -22.22) obs (-4.10, -20.47, -22.13) paid 59.67656335677029 plan 58.94782974268318 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 30.48453140258789
+[22:15:11.720] [highline.rhai] HL45 grip ragdoll reach 0.878457181435934 targetReach 0.28558953793337777 alignment -0.8571074372243874
+[22:15:11.788] [highline.rhai] HL45 target 42.0 radialIn 40.781261406508655 req (2.23, -54.96, 12.44) obs (2.23, -54.96, 12.56) paid 42.88193578619123 plan 41.84908019352317 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 56.39443588256836
+[22:15:12.203] [highline.rhai] HL45 target 42.0 radialIn 40.10010763712345 req (7.68, -60.83, 40.79) obs (7.68, -60.83, 40.89) paid 26.27838856760387 plan 25.377303790636102 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 73.64566040039063
+[22:15:12.424] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:12.425] [highline.rhai] HL45 pull / A- start 86.76367171276743 final 17.35968850956819 min 17.35968850956819 retracted 69.40398320319925 peakTarget 42.0 peakIn 41.72347477689879 takeoffBefore  after  airborneTransitions 0 horizontal 71.43635710107489 rise 6.8717803955078125 outgoing (7.84, -52.96, 45.48) shortfalls 18 stalls 1 groundTicks 0 resets 1 reason A-
+[22:15:12.425] [highline.rhai] Motor false / length 17.35968850956819 / v (7.84, -52.96, 45.48)
+[22:15:12.460] [highline.rhai] HL45 RT- (-663.09, -803.39, 121.03)
+[22:15:12.461] [highline.rhai] Detach / handoff true / velocity (9.23, -46.18, 50.78)
+[22:15:14.202] [highline.rhai] HL45 RT pressed
+[22:15:14.732] [highline.rhai] Attach / anchor (-632.42, -905.29, 144.50) / length 88.83535514369716 / incoming (5.43, -7.52, -19.41) / v (5.62, -8.40, -18.97)
+[22:15:14.733] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:14.733] [highline.rhai] HL45 grip ragdoll reach 0.5580871505288403 targetReach 0.8276857226979113 alignment 0.7687918903519897
+[22:15:15.485] [highline.rhai] HL45 grip ragdoll reach 0.7936422208204029 targetReach 0.6965716848556444 alignment 0.6696225039113333
+[22:15:15.727] [highline.rhai] HL45 A+ (-642.45, -840.09, 85.00) length 88.83535514369716
+[22:15:15.728] [highline.rhai] Motor true / length 88.83535514369716 / v (6.38, -16.42, -19.18)
+[22:15:15.728] [highline.rhai] HL45 target 2.2540200501680374 radialIn -0.07702342600709322 req (6.53, -17.45, -18.35) obs (6.38, -16.42, -19.18) paid 88.83535514369716 plan 88.80995211176435 tension 9148.359800277267 motorN 7999.999999999999 support false task ragdoll speedAfter 26.150768280029297
+[22:15:16.030] [highline.rhai] HL45 LT 0.1634531021118164 digitalFallback false
+[22:15:16.047] [highline.rhai] HL45 LT 0.1634531021118164 digitalFallback true
+[22:15:16.130] [highline.rhai] HL45 target 23.35146175234805 radialIn 23.016227351026483 req (9.02, -35.40, -0.99) obs (9.02, -35.40, -0.88) paid 82.79672795336286 plan 82.2821164992818 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 36.54183578491211
+[22:15:16.251] [highline.rhai] HL45 grip ragdoll reach 0.43027297901747313 targetReach 0.5306013862008591 alignment 0.7611442060600215
+[22:15:16.559] [highline.rhai] HL45 target 23.595968246459957 radialIn 22.69050760855487 req (9.86, -38.31, 2.85) obs (9.86, -38.31, 3.00) paid 73.06943450150722 plan 72.37346669552736 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 39.663787841796875
+[22:15:16.964] [highline.rhai] HL45 target 23.595968246459957 radialIn 21.913850514664524 req (9.73, -42.12, 10.51) obs (9.77, -41.46, 8.75) paid 63.565980534175026 plan 63.14966506560012 tension 2557.932905241758 motorN 0.0 support false task ragdoll speedAfter 44.48531723022461
+[22:15:17.008] [highline.rhai] HL45 grip ragdoll reach 0.8210794180430014 targetReach 0.4764809657764234 alignment -0.36134056892967564
+[22:15:17.298] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:17.298] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:17.320] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:17.321] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:17.382] [highline.rhai] HL45 target 42.0 radialIn 33.92610558631987 req (6.18, -45.13, 38.43) obs (6.81, -44.69, 31.80) paid 53.83304242975556 plan 53.019225609769144 tension 16806.232222213115 motorN 13063.833349312252 support false task ragdoll speedAfter 59.591949462890625
+[22:15:17.480] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:17.480] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:17.500] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:17.501] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:17.676] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:17.676] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:17.736] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:17.736] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:17.775] [highline.rhai] HL45 grip ragdoll reach 0.8584597620809307 targetReach 0.22826306606287733 alignment -0.8866538824515846
+[22:15:17.811] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:17.811] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:17.812] [highline.rhai] HL45 target 42.0 radialIn 36.96598084134546 req (19.11, -0.09, 45.49) obs (19.05, -0.11, 45.56) paid 39.283571984834275 plan 38.51196898169001 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 49.34581756591797
+[22:15:17.830] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:17.831] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:17.890] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:17.890] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:17.949] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:17.949] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:18.028] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:18.028] [highline.rhai] HL45 steer true world (0.98, 0.20, 0.00) motor true
+[22:15:18.050] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:18.051] [highline.rhai] HL45 steer false world (0.00, -0.00, 0.00) motor true
+[22:15:18.235] [highline.rhai] HL45 target 42.0 radialIn 38.55678138241102 req (1.51, 4.17, 62.01) obs (1.51, 4.17, 62.12) paid 24.199449494696424 plan 23.22589369884805 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 62.168888092041016
+[22:15:18.294] [highline.rhai] HL45 pull / RT- start 88.83535514369716 final 22.518061713073262 min 22.518061713073262 retracted 66.31729343062389 peakTarget 42.0 peakIn 41.617050377900476 takeoffBefore  after  airborneTransitions 0 horizontal 72.5708629407047 rise 48.126556396484375 outgoing (-3.89, 4.60, 65.24) shortfalls 31 stalls 2 groundTicks 0 resets 1 reason RT-
+[22:15:18.294] [highline.rhai] HL45 RT- (-614.04, -906.87, 133.12)
+[22:15:18.294] [highline.rhai] Detach / handoff true / velocity (-3.89, 4.60, 65.24)
+[22:15:26.895] [highline.rhai] HL45 RT pressed
+[22:15:26.942] [highline.rhai] Attach / anchor (-521.92, -794.70, 158.41) / length 160.71698900766413 / incoming (-1.87, 1.39, -31.07) / v (-1.87, 1.39, -31.07)
+[22:15:26.942] [highline.rhai] HL45 pose ragdoll hand 4
+[22:15:26.942] [highline.rhai] HL45 grip ragdoll reach 0.9105311903590713 targetReach 0.3225671606484218 alignment -0.8046374519022275
+[22:15:27.701] [highline.rhai] HL45 grip ragdoll reach 0.7709651702854423 targetReach 0.5940714559607839 alignment -0.7712433178473138
+[22:15:28.462] [highline.rhai] HL45 grip ragdoll reach 0.9632639771683703 targetReach 0.805184877491532 alignment -0.37785348910527744
+[22:15:28.722] [highline.rhai] HL45 A+ (-637.72, -886.87, 162.48) length 160.71698900766413
+[22:15:28.722] [highline.rhai] Motor true / length 160.71698900766413 / v (1.65, 1.32, -34.14)
+[22:15:28.723] [highline.rhai] HL45 target 2.149049937725067 radialIn 3.0505401365090723 req (1.65, 1.32, -34.25) obs (1.65, 1.32, -34.14) paid 160.71698900766413 plan 160.69389692948994 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.31423568725586
+[22:15:29.127] [highline.rhai] HL45 target 20.0 radialIn 0.7350364940696341 req (1.73, 2.62, -34.14) obs (1.73, 2.62, -34.03) paid 154.69097752298103 plan 154.22345552767504 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.28486251831055
+[22:15:29.216] [highline.rhai] HL45 grip ragdoll reach 0.9103680091105583 targetReach 0.9387281605187929 alignment 0.42724195886598887
+[22:15:29.483] [highline.rhai] HL45 LT 0.17161452770233154 digitalFallback false
+[22:15:29.504] [highline.rhai] HL45 LT 0.17161452770233154 digitalFallback true
+[22:15:29.528] [highline.rhai] HL45 target 23.114946201890902 radialIn 22.68827346251702 req (21.93, 17.52, -31.63) obs (21.93, 17.52, -31.52) paid 146.60940951722705 plan 146.0828834873735 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 42.28815460205078
+[22:15:29.943] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.252677293612027 req (24.93, 20.69, -30.30) obs (24.93, 20.69, -30.19) paid 137.08986250136033 plan 136.54992994632025 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 44.35795211791992
+[22:15:29.987] [highline.rhai] HL45 grip ragdoll reach 0.8152157740274167 targetReach 1.0215743320430044 alignment 0.3355953877962395
+[22:15:30.366] [highline.rhai] HL45 target 23.775519609451294 radialIn 22.875666944863582 req (28.10, 23.51, -28.73) obs (28.10, 23.51, -28.61) paid 127.16379457319478 plan 126.59683878376065 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 46.56075668334961
+[22:15:30.748] [highline.rhai] HL45 grip ragdoll reach 0.7172494559122484 targetReach 1.036626965849304 alignment 0.5233550738590533
+[22:15:30.770] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.5145261626747 req (32.67, 28.05, -26.26) obs (32.55, 27.96, -26.24) paid 117.73687433581975 plan 117.20835168139611 tension 1778.468365456911 motorN 0.0 support false task ragdoll speedAfter 50.434810638427734
+[22:15:31.175] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.447446392241638 req (37.33, 31.49, -21.68) obs (37.33, 31.49, -21.58) paid 108.3371152006195 plan 107.82535428783228 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 53.438228607177734
+[22:15:31.502] [highline.rhai] HL45 grip ragdoll reach 0.6900954808469792 targetReach 0.9784877386629468 alignment 0.5889486520208309
+[22:15:31.586] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.070568748100435 req (40.67, 36.75, -14.22) obs (40.67, 36.75, -14.08) paid 99.05417854619824 plan 98.36012117143035 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 56.627994537353516
+[22:15:32.004] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.242432253524782 req (45.65, 39.78, -2.46) obs (45.65, 39.78, -2.34) paid 89.36021859762307 plan 88.75412828170583 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 60.600830078125
+[22:15:32.270] [highline.rhai] HL45 grip ragdoll reach 0.582340690262128 targetReach 0.8639430531626703 alignment 0.8859117776256539
+[22:15:32.416] [highline.rhai] HL45 target 23.775519609451294 radialIn 22.256353142149834 req (47.13, 41.47, 14.83) obs (46.81, 41.39, 13.00) paid 79.82319757980791 plan 79.28860978013083 tension 4437.4463178876 motorN 0.0 support false task ragdoll speedAfter 64.50203704833984
+[22:15:32.830] [highline.rhai] HL45 target 23.775519609451294 radialIn 23.357537345339225 req (13.94, 40.61, 32.60) obs (13.91, 40.79, 31.83) paid 70.29852956928956 plan 69.77113384432694 tension 3467.873248404085 motorN 0.0 support false task ragdoll speedAfter 53.90608596801758
+[22:15:33.022] [highline.rhai] HL45 pose flight hand 4
+[22:15:33.022] [highline.rhai] HL45 grip flight reach 0.6203892186248234 targetReach 0.8307843123151831 alignment 0.3649412695766411
+[22:15:33.069] [highline.rhai] HL45 pose ragdoll hand 4
+[22:15:33.166] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:33.167] [highline.rhai] HL45 pull / A- start 160.71698900766413 final 61.76679973024565 min 61.76679973024565 retracted 98.95018927741847 peakTarget 23.775519609451294 peakIn 37.69470290674618 takeoffBefore  after  airborneTransitions 0 horizontal 166.55970861403395 rise 0.0 outgoing (5.82, 37.86, 17.69) shortfalls 52 stalls 8 groundTicks 0 resets 1 reason A-
+[22:15:33.167] [highline.rhai] Motor false / length 61.76679973024565 / v (5.82, 37.86, 17.69)
+[22:15:33.211] [highline.rhai] HL45 RT- (-520.00, -767.08, 103.20)
+[22:15:33.212] [highline.rhai] Detach / handoff true / velocity (6.04, 37.30, 18.48)
+[22:15:35.503] [highline.rhai] HL45 RT pressed
+[22:15:36.098] [highline.rhai] Attach / anchor (-430.28, -500.08, 134.46) / length 190.09276192732864 / incoming (4.97, 27.95, -11.12) / v (4.97, 27.95, -11.12)
+[22:15:36.099] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:36.099] [highline.rhai] HL45 grip ragdoll reach 0.9497522874115538 targetReach 0.7077500866022665 alignment 0.7340117758432453
+[22:15:36.153] [highline.rhai] HL45 RT- (-505.36, -671.55, 111.19)
+[22:15:36.153] [highline.rhai] Detach / handoff true / velocity (4.11, 28.48, -10.95)
+[22:15:36.246] [highline.rhai] HL45 RT pressed
+[22:15:36.283] [highline.rhai] Attach / anchor (-425.77, -523.00, 129.63) / length 166.17629551996316 / incoming (4.11, 28.48, -12.25) / v (4.11, 28.48, -12.25)
+[22:15:36.284] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:36.284] [highline.rhai] HL45 grip ragdoll reach 0.32725495589974146 targetReach 0.7523103568173024 alignment 0.329402890156985
+[22:15:36.320] [highline.rhai] HL45 RT- (-504.67, -666.75, 109.21)
+[22:15:36.320] [highline.rhai] Detach / handoff true / velocity (4.19, 28.21, -12.10)
+[22:15:37.236] [highline.rhai] HL45 RT pressed
+[22:15:37.283] [highline.rhai] Attach / anchor (-432.73, -513.94, 149.48) / length 154.57789881083275 / incoming (3.43, 25.63, -20.03) / v (3.43, 25.63, -20.03)
+[22:15:37.284] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:37.284] [highline.rhai] HL45 grip ragdoll reach 0.6057878403783122 targetReach 0.8182666799750528 alignment 0.11505604997416446
+[22:15:38.051] [highline.rhai] HL45 grip ragdoll reach 0.4091881068895274 targetReach 0.8598266297926348 alignment 0.25103320134277607
+[22:15:38.820] [highline.rhai] HL45 grip ragdoll reach 0.8388532666208267 targetReach 0.7171996132090429 alignment -0.06446540781185317
+[22:15:38.875] [highline.rhai] HL45 A+ (-494.34, -603.14, 56.28) length 154.57789881083275
+[22:15:38.875] [highline.rhai] Motor true / length 154.57789881083275 / v (4.44, 21.12, -26.41)
+[22:15:38.875] [highline.rhai] HL45 target 2.832210063934326 radialIn -1.8411480179247395 req (4.44, 21.12, -26.55) obs (4.60, 21.14, -26.09) paid 154.57789881083275 plan 154.5377917416015 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.21699142456055
+[22:15:39.095] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:39.302] [highline.rhai] HL45 target 42.0 radialIn 0.10015762813619489 req (25.74, 47.04, 7.43) obs (8.47, 23.63, -22.86) paid 144.84104592361894 plan 143.81333113097992 tension 1226.5945185261683 motorN 0.0 support false task ragdoll speedAfter 54.1308708190918
+[22:15:39.575] [highline.rhai] HL45 grip ragdoll reach 0.3328948785776907 targetReach 0.8706371618865464 alignment -0.3211867737535465
+[22:15:39.730] [highline.rhai] HL45 target 42.0 radialIn 41.68540465417402 req (27.48, 47.87, 11.37) obs (27.25, 47.59, 11.04) paid 127.35737739121593 plan 126.12664296841302 tension 1535.365417671526 motorN 0.0 support false task ragdoll speedAfter 56.3492431640625
+[22:15:39.810] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:39.839] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:39.956] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:39.982] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.088] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.116] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.142] [highline.rhai] HL45 target 42.0 radialIn 34.42259185175344 req (27.49, 46.30, 9.37) obs (27.49, 46.30, 9.50) paid 117.0189471355646 plan 115.88608529036932 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 54.65724563598633
+[22:15:40.193] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.219] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.348] [highline.rhai] HL45 grip ragdoll reach 0.7399387322916762 targetReach 0.8627793176471331 alignment 0.11048966301577834
+[22:15:40.429] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.456] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.531] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.557] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.558] [highline.rhai] HL45 target 42.0 radialIn 22.74768863214805 req (26.36, 44.09, 6.24) obs (26.36, 44.09, 6.37) paid 102.83204824840735 plan 101.75444165235471 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 51.74574661254883
+[22:15:40.625] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.709] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.906] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:40.976] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:40.976] [highline.rhai] HL45 target 42.0 radialIn 30.737585257605044 req (29.69, 45.07, 24.22) obs (29.69, 45.07, 24.35) paid 92.228194747028 plan 91.14677454149451 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 59.15440368652344
+[22:15:41.056] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.084] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.109] [highline.rhai] HL45 grip ragdoll reach 0.9458223041900252 targetReach 0.8521555109190945 alignment -0.6098612269577315
+[22:15:41.192] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.215] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.353] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.403] [highline.rhai] HL45 target 42.0 radialIn 19.194100496793464 req (29.22, 41.28, 26.27) obs (29.22, 41.28, 26.40) paid 80.1037984750245 plan 79.03907747930032 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 56.99514389038086
+[22:15:41.436] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.492] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.514] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.727] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.758] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.813] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.815] [highline.rhai] HL45 target 42.0 radialIn 39.53553633407955 req (-8.71, 29.08, 57.09) obs (-8.71, 29.08, 57.23) paid 66.74791713032782 plan 65.57616754595102 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 64.66255950927734
+[22:15:41.842] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:41.893] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:15:41.894] [highline.rhai] HL45 grip ragdoll reach 0.8140442520351171 targetReach 0.9487299917327673 alignment 0.01725200348505518
+[22:15:41.946] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:41.974] [highline.rhai] HL45 pull / A-/RT- start 154.57789881083275 final 62.292245074430134 min 62.292245074430134 retracted 92.28565373640262 peakTarget 39.22271990031004 peakIn 42.44276973507664 takeoffBefore  after  airborneTransitions 0 horizontal 136.67140480768853 rise 44.362876892089844 outgoing (-6.39, 28.80, 57.04) shortfalls 7 stalls 2 groundTicks 0 resets 1 reason A-/RT-
+[22:15:41.974] [highline.rhai] HL45 RT- (-431.61, -481.71, 100.64)
+[22:15:41.974] [highline.rhai] Detach / handoff true / velocity (-6.39, 28.80, 57.04)
+[22:15:47.525] [highline.rhai] HL45 RT pressed
+[22:15:47.559] [highline.rhai] Attach / anchor (-501.19, -436.21, 236.71) / length 88.53091016925143 / incoming (-3.93, 16.60, -10.69) / v (-11.01, 3.88, -5.38)
+[22:15:47.560] [highline.rhai] HL45 pose ragdoll hand 4
+[22:15:47.560] [highline.rhai] HL45 grip ragdoll reach 0.9157841280362088 targetReach 0.3804335305279999 alignment -0.9509039994100081
+[22:15:48.312] [highline.rhai] HL45 grip ragdoll reach 0.8921341203873391 targetReach 0.5822786750860042 alignment -0.9930448686972485
+[22:15:49.071] [highline.rhai] HL45 grip ragdoll reach 0.9666888942527483 targetReach 0.7292551894164607 alignment -0.19560192603932086
+[22:15:49.449] [highline.rhai] HL45 A+ (-485.41, -359.19, 196.11) length 88.53091016925143
+[22:15:49.449] [highline.rhai] Motor true / length 88.53091016925143 / v (-13.44, -0.93, -4.38)
+[22:15:49.450] [highline.rhai] HL45 target 2.085679955780506 radialIn 1.1965607147456376 req (-13.44, -0.93, -4.48) obs (-13.44, -0.93, -4.38) paid 88.53091016925143 plan 88.50915986486169 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 14.194438934326172
+[22:15:49.828] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:49.830] [highline.rhai] HL45 grip ragdoll reach 0.7274247207653537 targetReach 1.002776013479885 alignment 0.9182137129349595
+[22:15:49.850] [highline.rhai] HL45 target 27.615277878940105 radialIn 19.55487546386822 req (-17.41, -23.92, 6.37) obs (-16.67, -18.43, 3.39) paid 82.62609014243041 plan 82.11066607023888 tension 15026.77506270431 motorN 14400.0 support false task ragdoll speedAfter 30.262859344482422
+[22:15:50.252] [highline.rhai] HL45 target 42.0 radialIn 41.41191390735653 req (-18.57, -39.71, 14.39) obs (-18.55, -39.11, 14.13) paid 66.99989914929606 plan 66.12802116980889 tension 858.0018624490597 motorN 0.0 support false task ragdoll speedAfter 46.141422271728516
+[22:15:50.588] [highline.rhai] HL45 grip ragdoll reach 0.5069575917136389 targetReach 0.8962944152764863 alignment 0.9199929871764392
+[22:15:50.655] [highline.rhai] HL45 target 42.0 radialIn 40.84447549573486 req (-16.21, -41.23, 15.18) obs (-16.21, -41.23, 15.29) paid 50.32057674163618 plan 49.34848253735938 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 46.831382751464844
+[22:15:51.058] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:51.058] [highline.rhai] HL45 pull / A- start 88.53091016925143 final 33.66651567711106 min 33.66651567711106 retracted 54.86439449214037 peakTarget 42.0 peakIn 42.1053548252837 takeoffBefore  after  airborneTransitions 0 horizontal 59.408645803475125 rise 18.9061279296875 outgoing (-24.67, -17.06, -6.91) shortfalls 20 stalls 1 groundTicks 0 resets 1 reason A-
+[22:15:51.058] [highline.rhai] Motor false / length 33.66651567711106 / v (-24.67, -17.06, -6.91)
+[22:15:51.127] [highline.rhai] HL45 RT- (-513.11, -413.81, 214.58)
+[22:15:51.127] [highline.rhai] Detach / handoff true / velocity (-23.82, -18.18, -6.04)
+[22:15:53.653] [highline.rhai] HL45 RT pressed
+[22:15:53.694] [highline.rhai] Attach / anchor (-590.84, -555.05, 177.93) / length 102.59823568227426 / incoming (-18.30, -14.31, -26.81) / v (-18.30, -14.31, -26.81)
+[22:15:53.695] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:53.695] [highline.rhai] HL45 grip ragdoll reach 0.6093131769131833 targetReach 0.9341521106339787 alignment 0.4989464812277057
+[22:15:54.477] [highline.rhai] HL45 grip ragdoll reach 0.8093191323470441 targetReach 0.9461578783984474 alignment -0.799631221244827
+[22:15:55.232] [highline.rhai] HL45 grip ragdoll reach 0.9007988070981652 targetReach 0.9560560915823247 alignment -0.189489508069622
+[22:15:55.548] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:55.548] [highline.rhai] HL45 A+ (-593.68, -480.13, 118.84) length 102.59823568227426
+[22:15:55.549] [highline.rhai] Motor true / length 102.59823568227426 / v (-11.30, -13.04, -29.66)
+[22:15:55.549] [highline.rhai] HL45 target 4.470786117017269 radialIn -8.46029225416536 req (-11.30, -13.04, -29.78) obs (-11.30, -13.04, -29.66) paid 102.59823568227426 plan 102.54271365865173 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 34.41572570800781
+[22:15:55.960] [highline.rhai] HL45 target 42.0 radialIn 40.168492158629526 req (-7.00, -52.87, 7.96) obs (-7.14, -51.61, 6.78) paid 90.35948526892903 plan 89.3298258859301 tension 1627.2217870024872 motorN 0.0 support false task ragdoll speedAfter 53.922874450683594
+[22:15:55.994] [highline.rhai] HL45 grip ragdoll reach 0.8673268189953279 targetReach 1.0086844585465384 alignment -0.17596148022297164
+[22:15:56.373] [highline.rhai] HL45 target 42.0 radialIn 40.60331747759096 req (-4.80, -56.83, 14.18) obs (-5.02, -55.88, 12.85) paid 73.34209485598093 plan 72.42003522686846 tension 2549.325276025547 motorN 0.0 support false task ragdoll speedAfter 58.771240234375
+[22:15:56.607] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:56.632] [highline.rhai] HL45 pull / A- start 102.59823568227426 final 62.82601235724802 min 62.82601235724802 retracted 39.772223325026246 peakTarget 39.967199981212616 peakIn 41.8767866416882 takeoffBefore  after  airborneTransitions 0 horizontal 50.15222320941221 rise 2.56298828125 outgoing (-10.56, -43.20, -17.43) shortfalls 10 stalls 0 groundTicks 0 resets 1 reason A-
+[22:15:56.632] [highline.rhai] Motor false / length 62.82601235724802 / v (-10.56, -43.20, -17.43)
+[22:15:56.652] [highline.rhai] HL45 RT- (-601.53, -530.62, 121.05)
+[22:15:56.653] [highline.rhai] Detach / handoff true / velocity (-10.53, -43.79, -17.13)
+[22:15:57.590] [highline.rhai] HL45 RT pressed
+[22:15:57.633] [highline.rhai] Attach / anchor (-641.89, -596.36, 108.84) / length 40.884856720160904 / incoming (-9.01, -38.82, -23.89) / v (-9.01, -38.82, -23.89)
+[22:15:57.634] [highline.rhai] HL45 pose ragdoll hand 3
+[22:15:57.634] [highline.rhai] HL45 grip ragdoll reach 0.3067631784109675 targetReach 0.8441671374910225 alignment -0.21071021866380962
+[22:15:58.384] [highline.rhai] HL45 grip ragdoll reach 0.7761436458468804 targetReach 0.6941520535507694 alignment -0.8766185759319798
+[22:15:58.658] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:15:58.658] [highline.rhai] HL45 A+ (-619.23, -607.55, 76.71) length 40.884856720160904
+[22:15:58.658] [highline.rhai] Motor true / length 40.884856720160904 / v (-20.99, -28.14, -5.55)
+[22:15:58.660] [highline.rhai] HL45 target 4.120290130376816 radialIn -0.4285230969529126 req (-22.59, -27.33, -3.38) obs (-20.99, -28.14, -5.55) paid 40.884856720160904 plan 40.83769896805401 tension 17503.442232575213 motorN 14400.0 support false task ragdoll speedAfter 35.62053298950195
+[22:15:59.070] [highline.rhai] HL45 target 42.0 radialIn 37.43817300558561 req (-47.61, -2.40, 41.29) obs (-46.62, -5.00, 37.98) paid 29.192817117698333 plan 28.279854669846433 tension 7330.817944835163 motorN 0.0 support false task ragdoll speedAfter 63.06669616699219
+[22:15:59.156] [highline.rhai] HL45 grip ragdoll reach 0.8907670945034959 targetReach 0.47752278573969903 alignment -0.7239256760492192
+[22:15:59.285] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:15:59.305] [highline.rhai] HL45 pull / RT- start 40.884856720160904 final 19.592385978319943 min 19.592385978319943 retracted 21.292470741840962 peakTarget 40.08613993227482 peakIn 41.44825571436659 takeoffBefore  after  airborneTransitions 0 horizontal 27.698791852780783 rise 21.229530334472656 outgoing (-45.84, 20.13, 58.93) shortfalls 12 stalls 2 groundTicks 0 resets 1 reason RT-
+[22:15:59.306] [highline.rhai] HL45 RT- (-646.59, -611.90, 97.93)
+[22:15:59.306] [highline.rhai] Detach / handoff true / velocity (-45.84, 20.13, 58.93)
+[22:16:01.958] [highline.rhai] HL45 RT pressed
+[22:16:01.998] [highline.rhai] Attach / anchor (-723.39, -724.20, 131.82) / length 120.72976781935964 / incoming (-2.30, -3.74, -6.53) / v (-2.30, -3.74, -6.53)
+[22:16:01.999] [highline.rhai] HL45 pose ragdoll hand 4
+[22:16:01.999] [highline.rhai] HL45 grip ragdoll reach 0.901690710237822 targetReach 0.8279395270828952 alignment -0.23350636736222255
+[22:16:02.763] [highline.rhai] HL45 grip ragdoll reach 0.4688234520648339 targetReach 0.919784123534136 alignment 0.9604271150952577
+[22:16:03.516] [highline.rhai] HL45 grip ragdoll reach 0.8194214045400298 targetReach 0.96186526831596 alignment 0.14217772062587905
+[22:16:04.278] [highline.rhai] HL45 grip ragdoll reach 0.5198488985316349 targetReach 0.9401152902010033 alignment 0.3854237348688657
+[22:16:04.302] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:04.302] [highline.rhai] HL45 A+ (-659.82, -632.14, 94.53) length 120.72976781935964
+[22:16:04.302] [highline.rhai] Motor true / length 120.72976781935964 / v (-0.43, -1.79, -14.82)
+[22:16:04.303] [highline.rhai] HL45 target 4.294638074934483 radialIn -3.0658934293321387 req (-0.43, -1.79, -14.94) obs (-0.42, -1.71, -14.64) paid 120.72976781935964 plan 120.67853471881888 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 15.047786712646484
+[22:16:04.705] [highline.rhai] HL45 target 42.0 radialIn 40.92281455338476 req (-24.33, -37.25, -1.33) obs (-24.33, -37.25, -1.17) paid 109.2070154757049 plan 107.83818079389597 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 44.512149810791016
+[22:16:05.052] [highline.rhai] HL45 grip ragdoll reach 0.9496075122353346 targetReach 0.9920016251084731 alignment 0.45474782165153127
+[22:16:05.106] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:05.107] [highline.rhai] HL45 pull / A- start 120.72976781935964 final 92.37187213216792 min 92.37187213216792 retracted 28.357895687191714 peakTarget 42.0 peakIn 42.14360060154164 takeoffBefore  after  airborneTransitions 0 horizontal 29.02351685438693 rise 0.0 outgoing (-3.72, -9.47, -20.07) shortfalls 5 stalls 1 groundTicks 0 resets 1 reason A-
+[22:16:05.107] [highline.rhai] Motor false / length 92.37187213216792 / v (-3.72, -9.47, -20.07)
+[22:16:05.204] [highline.rhai] HL45 RT- (-675.76, -657.56, 89.12)
+[22:16:05.204] [highline.rhai] Detach / handoff true / velocity (-3.71, -9.63, -19.78)
+[22:16:06.453] [highline.rhai] HL45 RT pressed
+[22:16:06.606] [highline.rhai] Attach / anchor (-788.74, -681.00, 80.18) / length 111.83349483354857 / incoming (-3.36, -8.63, -31.71) / v (-6.67, -8.98, -30.90)
+[22:16:06.607] [highline.rhai] HL45 pose ragdoll hand 4
+[22:16:06.607] [highline.rhai] HL45 grip ragdoll reach 0.4908244483499696 targetReach 0.9817024515939567 alignment 0.5488215655070907
+[22:16:07.133] [highline.rhai] HL45 steer true world (-0.20, -0.05, 0.00) motor false
+[22:16:07.254] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:07.255] [highline.rhai] HL45 A+ (-686.62, -675.51, 34.83) length 111.83349483354857
+[22:16:07.255] [highline.rhai] Motor true / length 111.83349483354857 / v (-11.45, -9.13, -27.79)
+[22:16:07.255] [highline.rhai] HL45 target 3.6770400032401085 radialIn -0.3646625094779985 req (-13.82, -9.37, -26.94) obs (-11.45, -9.13, -27.79) paid 111.83349483354857 plan 111.79593754692239 tension 15448.761492245172 motorN 14400.0 support false task ragdoll speedAfter 31.692829132080078
+[22:16:07.284] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:07.285] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:07.359] [highline.rhai] HL45 grip ragdoll reach 0.5777806163672876 targetReach 1.009028650145615 alignment 0.4385416667491748
+[22:16:07.497] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:07.497] [highline.rhai] HL45 steer true world (-0.84, -0.54, 0.00) motor true
+[22:16:07.524] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:07.524] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:07.704] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:07.704] [highline.rhai] HL45 steer true world (-0.80, -0.61, 0.00) motor true
+[22:16:07.705] [highline.rhai] HL45 target 42.0 radialIn 40.2418971543783 req (-51.59, -11.66, -7.74) obs (-51.56, -11.53, -7.57) paid 102.14783044903103 plan 101.08713725952929 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 53.450191497802734
+[22:16:07.738] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:07.738] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:07.836] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:07.836] [highline.rhai] HL45 steer true world (-0.76, -0.65, 0.00) motor true
+[22:16:07.919] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:07.919] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.180] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.180] [highline.rhai] HL45 steer true world (-0.70, -0.71, 0.00) motor true
+[22:16:08.182] [highline.rhai] HL45 target 42.0 radialIn 102.09646443912465 req (-160.68, -35.37, -27.94) obs (-160.56, -34.99, -27.59) paid 91.62248169629414 plan 89.501704268144 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 79.99998474121094
+[22:16:08.183] [highline.rhai] HL45 grip ragdoll reach 0.8114448049429777 targetReach 0.8713872095887528 alignment -0.06903302403293249
+[22:16:08.225] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:08.225] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.455] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.456] [highline.rhai] HL45 steer true world (-0.70, -0.72, 0.00) motor true
+[22:16:08.482] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:08.483] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.540] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.540] [highline.rhai] HL45 steer true world (-0.70, -0.72, 0.00) motor true
+[22:16:08.573] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:08.573] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.624] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.624] [highline.rhai] HL45 steer true world (-0.70, -0.72, 0.00) motor true
+[22:16:08.625] [highline.rhai] HL45 target 42.0 radialIn 20.3129279947213 req (-73.42, -16.01, -14.66) obs (-73.35, -15.88, -14.52) paid 80.08265954627251 plan 78.98312469570494 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 76.56291198730469
+[22:16:08.692] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:08.692] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.840] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.840] [highline.rhai] HL45 steer true world (-0.70, -0.72, 0.00) motor true
+[22:16:08.872] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:08.872] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:08.989] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:08.989] [highline.rhai] HL45 steer true world (-0.70, -0.72, 0.00) motor true
+[22:16:08.990] [highline.rhai] HL45 grip ragdoll reach 0.6222459787742416 targetReach 0.7632507016343038 alignment -0.7777322134009808
+[22:16:09.026] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.026] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.028] [highline.rhai] HL45 target 42.0 radialIn -10.396043127074616 req (-71.36, -11.85, 0.36) obs (-70.08, -15.65, -14.76) paid 71.1894211210178 plan 69.6317040286826 tension 6837.098285704019 motorN 0.0 support false task ragdoll speedAfter 72.33492279052734
+[22:16:09.254] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:09.255] [highline.rhai] HL45 steer true world (-0.72, -0.69, 0.00) motor true
+[22:16:09.280] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.281] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.346] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:09.346] [highline.rhai] HL45 steer true world (-0.75, -0.66, 0.00) motor true
+[22:16:09.370] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.370] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.488] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:09.488] [highline.rhai] HL45 steer true world (-0.75, -0.66, 0.00) motor true
+[22:16:09.489] [highline.rhai] HL45 target 42.0 radialIn 19.50646470509379 req (-60.86, 2.68, 50.40) obs (-60.78, 2.79, 50.46) paid 58.897125243525174 plan 57.74977343467917 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 79.06678771972656
+[22:16:09.512] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.512] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.663] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:09.663] [highline.rhai] HL45 steer true world (-0.75, -0.66, 0.00) motor true
+[22:16:09.686] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.686] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.760] [highline.rhai] HL45 grip ragdoll reach 0.4414442526713133 targetReach 0.347743701920817 alignment -0.6131694615798085
+[22:16:09.804] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:09.804] [highline.rhai] HL45 steer true world (-0.73, -0.68, 0.00) motor true
+[22:16:09.824] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:09.824] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor true
+[22:16:09.895] [highline.rhai] HL45 target 42.0 radialIn 31.74476190138237 req (3.51, -3.22, 76.18) obs (-3.60, -6.49, 71.70) paid 45.263232955962486 plan 44.23056636962301 tension 8241.32746871098 motorN 0.0 support false task ragdoll speedAfter 76.32916259765625
+[22:16:09.958] [highline.rhai] HL45 pull / A-/RT- start 111.83349483354857 final 43.501785109092424 min 43.501785109092424 retracted 68.33170972445615 peakTarget 42.0 peakIn 172.35187150084425 takeoffBefore  after  airborneTransitions 0 horizontal 138.70782098952475 rise 26.936969757080078 outgoing (6.75, -1.21, 77.53) shortfalls 7 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[22:16:09.958] [highline.rhai] HL45 RT- (-823.61, -697.30, 61.77)
+[22:16:09.958] [highline.rhai] Detach / handoff true / velocity (6.75, -1.21, 77.53)
+[22:16:15.806] [highline.rhai] HL45 RT pressed
+[22:16:16.582] [highline.rhai] HL45 released without anchor
+[22:16:19.150] [highline.rhai] HL45 RT pressed
+[22:16:19.381] [highline.rhai] Attach / anchor (-718.56, -722.67, 133.09) / length 80.24738850342094 / incoming (2.23, -0.33, -32.25) / v (2.23, -0.33, -32.25)
+[22:16:19.382] [highline.rhai] HL45 pose ragdoll hand 4
+[22:16:19.382] [highline.rhai] HL45 grip ragdoll reach 1.1153766806220726 targetReach 0.24667418040150557 alignment -0.31899383607401977
+[22:16:20.133] [highline.rhai] HL45 grip ragdoll reach 0.8600997085290395 targetReach 0.5101131064842965 alignment -0.9355837380250109
+[22:16:20.887] [highline.rhai] HL45 grip ragdoll reach 0.8900641889744818 targetReach 0.604542207346001 alignment -0.48381941558949143
+[22:16:21.641] [highline.rhai] HL45 grip ragdoll reach 0.6128214947265553 targetReach 0.9023617789566761 alignment 0.24947324150419126
+[22:16:21.661] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:21.661] [highline.rhai] HL45 A+ (-779.39, -698.54, 94.94) length 80.24738850342094
+[22:16:21.661] [highline.rhai] Motor true / length 80.24738850342094 / v (1.14, 2.98, -37.68)
+[22:16:21.662] [highline.rhai] HL45 target 4.136382043361664 radialIn -19.010512193777288 req (1.14, 2.98, -37.80) obs (1.14, 2.98, -37.68) paid 80.24738850342094 plan 80.19986168006359 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 37.93046569824219
+[22:16:22.092] [highline.rhai] HL45 target 42.0 radialIn 39.17165919240494 req (50.79, -15.96, -1.27) obs (50.79, -15.96, -1.10) paid 67.80322500292867 plan 66.40159255985829 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 53.25315856933594
+[22:16:22.400] [highline.rhai] HL45 grip ragdoll reach 0.6224356051582435 targetReach 1.0597819489875968 alignment 0.589370712729566
+[22:16:22.509] [highline.rhai] HL45 target 42.0 radialIn 39.53558395761573 req (58.53, -19.67, 11.71) obs (57.12, -18.91, 9.27) paid 50.49205014181077 plan 49.61364534196198 tension 4265.640266016075 motorN 0.0 support false task ragdoll speedAfter 62.846717834472656
+[22:16:22.923] [highline.rhai] HL45 target 42.0 radialIn 40.77219696482518 req (58.92, -24.59, 41.30) obs (58.96, -24.31, 38.88) paid 33.551726620868486 plan 32.700731024370235 tension 10866.373015034887 motorN 0.0 support false task ragdoll speedAfter 76.03855895996094
+[22:16:23.156] [highline.rhai] HL45 grip ragdoll reach 0.7259179821348486 targetReach 0.9689758020257027 alignment 0.1805539029730432
+[22:16:23.178] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:23.179] [highline.rhai] HL45 pull / A- start 80.24738850342094 final 23.187962944796393 min 23.187962944796393 retracted 57.05942555862454 peakTarget 42.0 peakIn 41.771762366149055 takeoffBefore  after  airborneTransitions 0 horizontal 78.23916385867399 rise 18.979843139648438 outgoing (53.78, -21.89, 38.54) shortfalls 26 stalls 4 groundTicks 0 resets 1 reason A-
+[22:16:23.179] [highline.rhai] Motor false / length 23.187962944796393 / v (53.78, -21.89, 38.54)
+[22:16:23.309] [highline.rhai] HL45 RT- (-699.91, -727.33, 120.12)
+[22:16:23.310] [highline.rhai] Detach / handoff true / velocity (35.40, -17.74, 53.72)
+[22:16:30.526] [highline.rhai] HL45 RT pressed
+[22:16:30.699] [highline.rhai] Attach / anchor (-442.61, -808.40, 182.25) / length 81.624168471475 / incoming (17.10, -9.12, -27.86) / v (17.10, -9.12, -27.86)
+[22:16:30.699] [highline.rhai] HL45 pose ragdoll hand 3
+[22:16:30.699] [highline.rhai] HL45 grip ragdoll reach 0.8542323247319115 targetReach 0.7920750426124961 alignment 0.42403434779865656
+[22:16:31.459] [highline.rhai] HL45 grip ragdoll reach 0.8512251163996931 targetReach 0.6819116120483667 alignment 0.27471984898506796
+[22:16:31.986] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:31.986] [highline.rhai] HL45 A+ (-502.12, -827.69, 133.59) length 81.624168471475
+[22:16:31.986] [highline.rhai] Motor true / length 81.624168471475 / v (15.24, -9.37, -32.38)
+[22:16:31.987] [highline.rhai] HL45 target 3.8828160613775253 radialIn -10.717587135514517 req (15.24, -9.37, -32.49) obs (15.24, -9.37, -32.38) paid 81.624168471475 plan 81.58228996990142 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 37.09074020385742
+[22:16:32.229] [highline.rhai] HL45 grip ragdoll reach 1.0166099326524791 targetReach 0.6645307592377088 alignment -0.3511166634027286
+[22:16:32.401] [highline.rhai] HL45 target 42.0 radialIn 39.08936261129494 req (58.41, 6.45, 6.95) obs (56.43, 5.55, 4.61) paid 69.45930782817132 plan 68.49933905266055 tension 2657.33856083922 motorN 0.0 support false task ragdoll speedAfter 59.17345428466797
+[22:16:32.805] [highline.rhai] HL45 target 42.0 radialIn 41.22772161246476 req (64.23, 12.61, 19.10) obs (63.95, 12.36, 18.42) paid 52.99140920280406 plan 52.065661994506804 tension 5307.684508246137 motorN 0.0 support false task ragdoll speedAfter 68.18244171142578
+[22:16:32.991] [highline.rhai] HL45 grip ragdoll reach 0.3966169725748656 targetReach 0.5275368385989502 alignment -0.6033553179850806
+[22:16:33.109] [highline.rhai] HL45 pose flight hand 3
+[22:16:33.153] [highline.rhai] HL45 pose ragdoll hand 3
+[22:16:33.220] [highline.rhai] HL45 target 42.0 radialIn 34.24513997197728 req (49.48, 13.01, 52.90) obs (51.33, 10.61, 44.59) paid 35.90411266028194 plan 35.003956017040295 tension 9288.20807021092 motorN 0.0 support false task ragdoll speedAfter 73.59548950195313
+[22:16:33.497] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:33.498] [highline.rhai] HL45 pull / A- start 81.624168471475 final 24.859563644374397 min 24.859563644374397 retracted 56.764604827100605 peakTarget 42.0 peakIn 60.73047406815766 takeoffBefore  after  airborneTransitions 0 horizontal 78.936507689596 rise 32.44831848144531 outgoing (47.71, 12.05, 49.60) shortfalls 21 stalls 3 groundTicks 0 resets 1 reason A-
+[22:16:33.498] [highline.rhai] Motor false / length 24.859563644374397 / v (47.71, 12.05, 49.60)
+[22:16:33.541] [highline.rhai] HL45 RT- (-422.46, -812.91, 168.40)
+[22:16:33.542] [highline.rhai] Detach / handoff true / velocity (42.30, 13.26, 52.94)
+[22:16:37.728] [highline.rhai] HL45 RT pressed
+[22:16:38.341] [highline.rhai] HL45 released without anchor
+[22:16:42.016] [highline.rhai] HL45 RT pressed
+[22:16:42.062] [highline.rhai] Attach / anchor (-98.08, -876.05, 143.88) / length 168.53814252213667 / incoming (17.95, 5.53, -35.51) / v (17.95, 5.53, -35.51)
+[22:16:42.063] [highline.rhai] HL45 pose ragdoll hand 3
+[22:16:42.063] [highline.rhai] HL45 grip ragdoll reach 0.4397883641213701 targetReach 0.5285546198227788 alignment 0.44852752398391643
+[22:16:42.821] [highline.rhai] HL45 grip ragdoll reach 0.3319294619211895 targetReach 0.7345378098015762 alignment 0.006364953117408482
+[22:16:43.577] [highline.rhai] HL45 grip ragdoll reach 0.39561308678293666 targetReach 0.6927902412542143 alignment -0.35582255295198
+[22:16:44.122] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:44.122] [highline.rhai] HL45 A+ (-156.46, -729.61, 106.26) length 168.53814252213667
+[22:16:44.122] [highline.rhai] Motor true / length 168.53814252213667 / v (15.34, 5.40, -34.07)
+[22:16:44.123] [highline.rhai] HL45 target 3.845646008849144 radialIn -7.2604893836622555 req (15.34, 5.40, -34.18) obs (15.34, 5.40, -34.07) paid 168.53814252213667 plan 168.4970619853995 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 37.850685119628906
+[22:16:44.348] [highline.rhai] HL45 grip ragdoll reach 0.5655927103943067 targetReach 0.7059575434691706 alignment -0.7992451024926271
+[22:16:44.538] [highline.rhai] HL45 target 42.0 radialIn 40.09438130174965 req (31.18, -40.86, -19.52) obs (31.10, -40.63, -19.48) paid 156.32844246754138 plan 155.26799288967342 tension 983.8841603699507 motorN 0.0 support false task ragdoll speedAfter 54.98142623901367
+[22:16:44.958] [highline.rhai] HL45 target 42.0 radialIn 40.79443732934854 req (31.64, -46.20, -15.97) obs (31.29, -45.00, -16.42) paid 138.98025965126232 plan 138.0507114286907 tension 1277.137195186556 motorN 0.0 support false task ragdoll speedAfter 58.233543395996094
+[22:16:45.116] [highline.rhai] HL45 grip ragdoll reach 0.8404637906507099 targetReach 0.7163022300781339 alignment -0.6817105244866047
+[22:16:45.366] [highline.rhai] HL45 target 42.0 radialIn 41.178361172011776 req (32.50, -50.75, -12.60) obs (32.30, -49.87, -13.03) paid 122.06654292850394 plan 121.17135075240036 tension 1759.1523411967094 motorN 0.0 support false task ragdoll speedAfter 61.56821823120117
+[22:16:45.782] [highline.rhai] HL45 target 42.0 radialIn 41.58942823060601 req (30.41, -55.44, -6.28) obs (30.41, -55.44, -6.16) paid 105.06815437361806 plan 104.08867233753413 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 63.54243850708008
+[22:16:45.877] [highline.rhai] HL45 grip ragdoll reach 0.7489925749079727 targetReach 0.6391805728676375 alignment -0.5031801961502089
+[22:16:46.189] [highline.rhai] HL45 target 42.0 radialIn 41.30258858075013 req (28.84, -60.30, 3.92) obs (28.84, -60.25, 3.97) paid 88.46408948936568 plan 87.46658950188267 tension 3206.540736459722 motorN 0.0 support false task ragdoll speedAfter 66.9568099975586
+[22:16:46.602] [highline.rhai] HL45 target 42.0 radialIn 38.6949161695308 req (24.52, -66.98, 20.46) obs (25.26, -65.26, 17.08) paid 71.71027368466477 plan 70.81715627546531 tension 4979.5930943400945 motorN 0.0 support false task ragdoll speedAfter 74.20215606689453
+[22:16:46.627] [highline.rhai] HL45 grip ragdoll reach 0.8395475927538958 targetReach 0.8187022306282709 alignment -0.383693216891082
+[22:16:47.015] [highline.rhai] HL45 target 42.0 radialIn 38.453152452601984 req (12.00, -65.43, 47.85) obs (13.93, -65.14, 43.53) paid 55.07596024253749 plan 53.9586132665851 tension 8203.787698630862 motorN 0.0 support false task ragdoll speedAfter 80.0
+[22:16:47.389] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:47.390] [highline.rhai] HL45 pull / A- start 168.53814252213667 final 39.86076810136064 min 39.86076810136064 retracted 128.67737442077603 peakTarget 42.0 peakIn 41.94672717001796 takeoffBefore  after  airborneTransitions 0 horizontal 181.69683437902142 rise 8.801254272460938 outgoing (10.42, -56.10, 40.05) shortfalls 45 stalls 7 groundTicks 0 resets 1 reason A-
+[22:16:47.390] [highline.rhai] Motor false / length 39.86076810136064 / v (10.42, -56.10, 40.05)
+[22:16:47.391] [highline.rhai] HL45 grip ragdoll reach 0.8822090526192939 targetReach 0.9988471257275594 alignment -0.033455538862842
+[22:16:47.514] [highline.rhai] HL45 RT- (-75.21, -898.94, 120.54)
+[22:16:47.514] [highline.rhai] Detach / handoff true / velocity (3.55, -48.29, 46.77)
+[22:16:50.661] [highline.rhai] HL45 RT pressed
+[22:16:51.432] [highline.rhai] HL45 released without anchor
+[22:16:53.345] [highline.rhai] HL45 RT pressed
+[22:16:53.394] [highline.rhai] Attach / anchor (3.61, -970.55, 187.20) / length 146.9648959771193 / incoming (2.38, -26.29, -19.97) / v (12.89, -4.53, -17.91)
+[22:16:53.395] [highline.rhai] HL45 pose ragdoll hand 4
+[22:16:53.395] [highline.rhai] HL45 grip ragdoll reach 0.5565596691169042 targetReach 0.7405134723949175 alignment -0.8198753917709353
+[22:16:54.145] [highline.rhai] HL45 grip ragdoll reach 0.591071619142918 targetReach 0.8055409376636326 alignment -0.4003076414547359
+[22:16:54.918] [highline.rhai] HL45 grip ragdoll reach 0.8310779545933165 targetReach 0.8695942646531398 alignment 0.13645493416072563
+[22:16:55.160] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:55.160] [highline.rhai] HL45 A+ (-37.12, -1104.68, 143.01) length 146.9648959771193
+[22:16:55.160] [highline.rhai] Motor true / length 146.9648959771193 / v (13.72, 1.88, -18.39)
+[22:16:55.161] [highline.rhai] HL45 target 4.302414134144783 radialIn -0.010130261218908032 req (14.38, 4.04, -17.80) obs (13.72, 1.88, -18.39) paid 146.9648959771193 plan 146.91347717883684 tension 14931.906251534621 motorN 14400.0 support false task ragdoll speedAfter 23.23198890686035
+[22:16:55.185] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:55.287] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:55.388] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:55.488] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:55.511] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:55.567] [highline.rhai] HL45 target 42.0 radialIn 35.43518345951796 req (23.88, 37.92, -5.77) obs (23.28, 35.62, -6.53) paid 139.46184517299542 plan 138.24064892014277 tension 638.7069980257245 motorN 0.0 support false task ragdoll speedAfter 45.17967224121094
+[22:16:55.721] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:55.722] [highline.rhai] HL45 grip ragdoll reach 0.997558584809668 targetReach 0.9027500473509548 alignment 0.406077278090211
+[22:16:55.877] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:55.952] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:55.976] [highline.rhai] HL45 target 36.971609860658646 radialIn 37.98997209968955 req (24.18, 39.79, -4.81) obs (24.18, 39.79, -4.70) paid 126.94818233253272 plan 126.10350636442848 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 46.80619430541992
+[22:16:56.034] [highline.rhai] HL45 pull / A- start 146.9648959771193 final 120.83252079317944 min 120.83252079317944 retracted 26.13237518393987 peakTarget 36.971609860658646 peakIn 41.70980925966942 takeoffBefore  after  airborneTransitions 0 horizontal 33.050459525315794 rise 0.0 outgoing (17.50, 6.40, -20.70) shortfalls 2 stalls 0 groundTicks 0 resets 1 reason A-
+[22:16:56.034] [highline.rhai] Motor false / length 120.83252079317944 / v (17.50, 6.40, -20.70)
+[22:16:56.493] [highline.rhai] HL45 grip ragdoll reach 1.0101819216029133 targetReach 0.886160039065785 alignment 0.12949271568866072
+[22:16:57.041] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:57.041] [highline.rhai] HL45 A+ (0.32, -1068.32, 116.32) length 120.83252079317944
+[22:16:57.041] [highline.rhai] Motor true / length 120.83252079317944 / v (18.05, 12.24, -17.86)
+[22:16:57.043] [highline.rhai] HL45 target 4.2385319620370865 radialIn 0.10658067176742314 req (18.08, 13.28, -17.22) obs (18.00, 12.31, -17.63) paid 120.83252079317944 plan 120.78261758986498 tension 15395.27476235712 motorN 14400.0 support false task ragdoll speedAfter 28.28333854675293
+[22:16:57.194] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:57.270] [highline.rhai] HL45 grip ragdoll reach 1.0262647432134269 targetReach 0.9280105399997035 alignment 0.21002500804114044
+[22:16:57.297] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:57.470] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:57.471] [highline.rhai] HL45 target 42.0 radialIn 41.19308712235155 req (17.97, 46.98, 9.48) obs (17.97, 46.98, 9.61) paid 112.97422616834993 plan 111.8732129847562 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 51.18037414550781
+[22:16:57.495] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:57.601] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:57.671] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:57.813] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:57.838] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:57.886] [highline.rhai] HL45 target 42.0 radialIn 34.78103956015307 req (17.00, 45.08, 8.21) obs (17.00, 45.08, 8.33) paid 98.99204382206574 plan 97.96953702996747 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 48.874332427978516
+[22:16:58.076] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:58.077] [highline.rhai] HL45 grip ragdoll reach 0.7323569516002547 targetReach 0.9109738406292535 alignment 0.03266673458822272
+[22:16:58.149] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:58.272] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:58.297] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:58.298] [highline.rhai] HL45 target 42.0 radialIn 25.96246624053257 req (17.32, 43.47, 6.23) obs (17.32, 43.47, 6.35) paid 85.78664314280543 plan 84.76628254260217 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 47.21066665649414
+[22:16:58.475] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:58.597] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:58.697] [highline.rhai] HL45 target 42.0 radialIn 34.84176133042206 req (11.00, 51.15, 21.19) obs (11.00, 51.15, 21.32) paid 72.2732820482426 plan 71.22471843375497 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 56.45362854003906
+[22:16:58.840] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:58.841] [highline.rhai] HL45 grip ragdoll reach 0.7353651699739987 targetReach 0.9184685470705061 alignment 0.24603316144572684
+[22:16:58.909] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:59.024] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:59.047] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:59.121] [highline.rhai] HL45 target 42.0 radialIn 41.340917888696985 req (-1.38, 52.25, 41.16) obs (-0.73, 52.09, 40.14) paid 57.46896727014848 plan 56.45373902101585 tension 4513.935538183117 motorN 0.0 support false task ragdoll speedAfter 66.52901458740234
+[22:16:59.310] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:59.335] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:59.438] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:59.530] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:59.531] [highline.rhai] HL45 target 42.0 radialIn 20.455585949062296 req (-5.41, 49.67, 45.59) obs (-5.41, 49.67, 45.70) paid 44.65498294300544 plan 43.7112555689286 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 67.63827514648438
+[22:16:59.580] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:59.630] [highline.rhai] HL45 grip ragdoll reach 0.5540161327215439 targetReach 0.8938766753475423 alignment 0.9536341993296911
+[22:16:59.754] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:16:59.801] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:16:59.855] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:16:59.855] [highline.rhai] HL45 pull / A- start 120.83252079317944 final 35.77285217401646 min 35.77285217401646 retracted 85.05966861916298 peakTarget 42.0 peakIn 41.82852068317415 takeoffBefore  after  airborneTransitions 0 horizontal 126.06185643033687 rise 57.63298797607422 outgoing (-16.60, 42.40, 57.19) shortfalls 9 stalls 2 groundTicks 0 resets 1 reason A-
+[22:16:59.855] [highline.rhai] Motor false / length 35.77285217401646 / v (-16.60, 42.40, 57.19)
+[22:16:59.881] [highline.rhai] HL45 RT- (23.87, -943.51, 175.45)
+[22:16:59.881] [highline.rhai] Detach / handoff true / velocity (-17.68, 40.75, 57.47)
+[22:17:09.734] [highline.rhai] HL45 RT pressed
+[22:17:10.457] [highline.rhai] HL45 released without anchor
+[22:17:10.525] [highline.rhai] HL45 RT pressed
+[22:17:10.681] [highline.rhai] Attach / anchor (-250.62, -786.34, 105.83) / length 190.3880647107917 / incoming (-5.88, 12.94, -45.84) / v (-5.88, 12.94, -45.84)
+[22:17:10.682] [highline.rhai] HL45 pose ragdoll hand 3
+[22:17:10.682] [highline.rhai] HL45 grip ragdoll reach 0.44765751600918663 targetReach 0.9728853718527899 alignment -0.8643853612009091
+[22:17:11.011] [highline.rhai] HL45 RT- (-90.25, -683.84, 100.83)
+[22:17:11.012] [highline.rhai] Detach / handoff true / velocity (-8.02, 10.40, -44.56)
+[22:17:11.074] [highline.rhai] HL45 RT pressed
+[22:17:11.116] [highline.rhai] Attach / anchor (-230.70, -792.35, 114.76) / length 178.4295366233375 / incoming (-8.11, 9.78, -45.08) / v (-11.50, 7.12, -44.63)
+[22:17:11.116] [highline.rhai] HL45 steer true world (-0.22, -0.19, 0.00) motor false
+[22:17:11.117] [highline.rhai] HL45 pose ragdoll hand 3
+[22:17:11.117] [highline.rhai] HL45 grip ragdoll reach 0.8497942270204678 targetReach 1.0923337927334489 alignment -0.5526335801994713
+[22:17:11.138] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:17:11.882] [highline.rhai] HL45 grip ragdoll reach 0.6242723702081573 targetReach 1.0317214714114518 alignment -0.22504541219960628
+[22:17:12.160] [highline.rhai] HL45 steer true world (-0.79, 0.61, 0.00) motor false
+[22:17:12.186] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:17:12.223] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:12.223] [highline.rhai] HL45 A+ (-108.70, -679.76, 49.34) length 178.4295366233375
+[22:17:12.224] [highline.rhai] Motor true / length 178.4295366233375 / v (-18.87, -2.07, -39.38)
+[22:17:12.224] [highline.rhai] HL45 target 3.8327760994434357 radialIn -0.23110187813150596 req (-20.49, -3.56, -38.61) obs (-18.87, -2.07, -39.38) paid 178.4295366233375 plan 178.38873058825843 tension 15556.284396104631 motorN 14400.0 support false task ragdoll speedAfter 43.85799789428711
+[22:17:12.635] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:12.635] [highline.rhai] HL45 steer true world (-0.79, 0.61, 0.00) motor true
+[22:17:12.636] [highline.rhai] HL45 target 42.0 radialIn 39.82513351227174 req (-47.79, -30.76, -21.08) obs (-47.67, -30.88, -20.96) paid 167.68873335595788 plan 166.61218092392747 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 60.61619186401367
+[22:17:12.637] [highline.rhai] HL45 grip ragdoll reach 0.957286540330179 targetReach 0.9215622666578808 alignment -0.3848482065593648
+[22:17:12.657] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:12.657] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:12.793] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:12.793] [highline.rhai] HL45 steer true world (-0.79, 0.61, 0.00) motor true
+[22:17:12.817] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:12.817] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:12.887] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:12.887] [highline.rhai] HL45 steer true world (-0.79, 0.61, 0.00) motor true
+[22:17:12.908] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:12.908] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.044] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.044] [highline.rhai] HL45 steer true world (-0.79, 0.61, 0.00) motor true
+[22:17:13.045] [highline.rhai] HL45 target 42.0 radialIn 33.451969179309785 req (-48.20, -28.94, -20.44) obs (-48.12, -29.02, -20.35) paid 153.32481729041407 plan 152.48113810073207 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 59.82089614868164
+[22:17:13.067] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.067] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.254] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.254] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:13.400] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.400] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.401] [highline.rhai] HL45 grip ragdoll reach 0.4309105848896295 targetReach 0.9686179740530362 alignment -0.8560469293748109
+[22:17:13.476] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.476] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:13.477] [highline.rhai] HL45 target 42.0 radialIn 27.946628978741774 req (-47.95, -29.86, -17.73) obs (-47.79, -30.01, -17.60) paid 141.65163537289575 plan 140.40522656764466 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 59.20524978637695
+[22:17:13.499] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.500] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.570] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.571] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:13.594] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.595] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.718] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.719] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:13.810] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.810] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:13.887] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:13.887] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:13.888] [highline.rhai] HL45 target 42.0 radialIn 17.484521310053445 req (-46.21, -28.50, -18.05) obs (-46.09, -28.61, -17.94) paid 131.3689683208951 plan 130.33743146981683 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 57.2125358581543
+[22:17:13.960] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:13.960] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.061] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:14.062] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:14.087] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:14.087] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.190] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:14.190] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:14.191] [highline.rhai] HL45 grip ragdoll reach 0.34230754650521955 targetReach 0.8374389810262668 alignment -0.7388094316107112
+[22:17:14.226] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:14.227] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.304] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:14.305] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:14.305] [highline.rhai] HL45 target 42.0 radialIn 29.334047406964025 req (-50.62, -37.22, 1.76) obs (-50.47, -37.35, 1.87) paid 118.32055938046082 plan 117.13206020544872 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 62.857051849365234
+[22:17:14.405] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:14.405] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.490] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:14.490] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:14.515] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:14.515] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.713] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:14.713] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:14.714] [highline.rhai] HL45 target 42.0 radialIn 38.3301863716883 req (-50.41, -42.35, 22.34) obs (-50.25, -42.48, 22.44) paid 107.13742254904855 plan 105.92252632460942 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 69.52012634277344
+[22:17:14.883] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:14.883] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:14.945] [highline.rhai] HL45 grip ragdoll reach 0.3093761365962117 targetReach 0.6008646138306296 alignment 0.8344023773891222
+[22:17:15.156] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.157] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.157] [highline.rhai] HL45 target 42.0 radialIn 18.723585333280592 req (-47.76, -38.82, 19.86) obs (-47.64, -38.93, 19.94) paid 93.02870672426589 plan 91.9494830914534 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 64.6744613647461
+[22:17:15.182] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.183] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.237] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.237] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.308] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.309] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.531] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.531] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.576] [highline.rhai] HL45 target 42.0 radialIn 39.44644677529864 req (-7.97, 5.17, 46.38) obs (-7.85, 5.05, 46.43) paid 79.7032974687729 plan 78.70515489106515 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 47.33946990966797
+[22:17:15.598] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.598] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.645] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.645] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.665] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.665] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.715] [highline.rhai] HL45 grip ragdoll reach 0.7912632148615856 targetReach 0.8825778911285107 alignment -0.8312870455556546
+[22:17:15.760] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.760] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.783] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.784] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.827] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.827] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.851] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:15.851] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:15.942] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:15.942] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:15.987] [highline.rhai] HL45 target 42.0 radialIn 30.498399218306833 req (-7.74, 5.23, 41.32) obs (-7.63, 5.10, 41.35) paid 67.03336728637572 plan 66.00847483699677 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 42.35911560058594
+[22:17:16.119] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:16.120] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:16.283] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:16.283] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:16.307] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:16.307] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:16.419] [highline.rhai] HL45 LT 1.0 digitalFallback false
+[22:17:16.419] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor true
+[22:17:16.420] [highline.rhai] HL45 target 42.0 radialIn 18.920015301213738 req (-7.66, 8.10, 37.25) obs (-7.62, 8.04, 37.29) paid 53.57067438860892 plan 52.62126861040949 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 38.878055572509766
+[22:17:16.465] [highline.rhai] HL45 grip ragdoll reach 0.5124723097052387 targetReach 0.8940907422581515 alignment -0.36223152727953717
+[22:17:16.487] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:16.487] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor true
+[22:17:16.534] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:17:16.535] [highline.rhai] HL45 pull / A- start 178.4295366233375 final 49.85549939464072 min 49.85549939464072 retracted 128.5740372286968 peakTarget 42.0 peakIn 41.68802228783204 takeoffBefore  after  airborneTransitions 0 horizontal 184.22076969709477 rise 33.192386627197266 outgoing (-19.14, 13.34, 27.06) shortfalls 14 stalls 2 groundTicks 0 resets 1 reason A-
+[22:17:16.535] [highline.rhai] Motor false / length 49.85549939464072 / v (-19.14, 13.34, 27.06)
+[22:17:16.535] [highline.rhai] HL45 steer true world (-0.79, 0.62, 0.00) motor false
+[22:17:16.556] [highline.rhai] HL45 steer false world (0.00, 0.00, 0.00) motor false
+[22:17:16.577] [highline.rhai] HL45 RT- (-266.19, -776.12, 83.73)
+[22:17:16.577] [highline.rhai] Detach / handoff true / velocity (-18.64, 12.90, 27.54)
+[22:17:19.695] [highline.rhai] HL45 RT pressed
+[22:17:20.356] [highline.rhai] HL45 released without anchor
+[22:17:20.507] [highline.rhai] HL45 RT pressed
+[22:17:20.541] [highline.rhai] Attach / anchor (-401.30, -788.91, 182.53) / length 118.00047846763864 / incoming (-13.75, 10.48, -13.64) / v (-17.00, 7.78, -10.31)
+[22:17:20.542] [highline.rhai] HL45 pose ragdoll hand 3
+[22:17:20.542] [highline.rhai] HL45 grip ragdoll reach 0.741810718063707 targetReach 0.925638777474265 alignment -0.8096430245260181
+[22:17:21.309] [highline.rhai] HL45 grip ragdoll reach 0.7355283827604542 targetReach 1.0661518067205125 alignment -0.6419937719457918
+[22:17:22.076] [highline.rhai] HL45 grip ragdoll reach 0.32199630212254715 targetReach 1.0641774120556444 alignment -0.9688405321035115
+[22:17:22.833] [highline.rhai] HL45 grip ragdoll reach 0.6827076850999936 targetReach 0.9921486037405143 alignment -0.15749428010241498
+[22:17:23.001] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:23.001] [highline.rhai] HL45 A+ (-380.80, -730.04, 82.41) length 118.00047846763864
+[22:17:23.001] [highline.rhai] Motor true / length 118.00047846763864 / v (-21.39, -9.76, -8.73)
+[22:17:23.001] [highline.rhai] HL45 target 3.6407520622015 radialIn 1.176752016649381 req (-21.39, -9.76, -8.83) obs (-21.39, -9.76, -8.73) paid 118.00047846763864 plan 117.96365881325414 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 25.114654541015625
+[22:17:23.409] [highline.rhai] HL45 target 42.0 radialIn 41.82810992948268 req (-25.98, -32.19, 27.69) obs (-25.98, -32.19, 27.80) paid 106.23386272836723 plan 105.28822432507077 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 49.77239227294922
+[22:17:23.596] [highline.rhai] HL45 grip ragdoll reach 1.0007382617462695 targetReach 0.9690455590648142 alignment -0.23132819329913787
+[22:17:23.703] [highline.rhai] HL45 pull / A-/RT- start 118.00047846763864 final 94.0075073828335 min 94.0075073828335 retracted 23.99297108480515 peakTarget 42.0 peakIn 41.87891582327296 takeoffBefore  after  airborneTransitions 0 horizontal 26.60145072152058 rise 14.755996704101563 outgoing (-25.25, -33.24, 29.14) shortfalls 10 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[22:17:23.703] [highline.rhai] HL45 RT- (-398.72, -749.70, 97.16)
+[22:17:23.703] [highline.rhai] Detach / handoff true / velocity (-25.25, -33.24, 29.14)
+[22:17:24.195] [highline.rhai] HL45 RT pressed
+[22:17:24.404] [highline.rhai] Attach / anchor (-519.33, -774.32, 157.87) / length 112.09317023924646 / incoming (-23.90, -31.19, 19.20) / v (-23.90, -31.19, 19.20)
+[22:17:24.404] [highline.rhai] HL45 steer true world (-0.47, 0.88, 0.00) motor false
+[22:17:24.404] [highline.rhai] HL45 pose ragdoll hand 3
+[22:17:24.405] [highline.rhai] HL45 grip ragdoll reach 0.8348782282292336 targetReach 0.8366392772452035 alignment -0.37938761398439147
+[22:17:24.422] [highline.rhai] HL45 steer false world (-0.00, 0.00, 0.00) motor false
+[22:17:25.167] [highline.rhai] HL45 grip ragdoll reach 0.8826359948811732 targetReach 0.372652703817388 alignment 0.5018923186955229
+[22:17:25.927] [highline.rhai] HL45 grip ragdoll reach 0.9067206029241963 targetReach 0.9274219150017821 alignment -0.6620485275736623
+[22:17:26.680] [highline.rhai] HL45 grip ragdoll reach 0.7552742345772191 targetReach 0.5663099345518632 alignment 0.7874187992628524
+[22:17:26.984] [highline.rhai] HL45 A+ (-471.38, -782.90, 148.78) length 112.09317023924646
+[22:17:26.984] [highline.rhai] Motor true / length 112.09317023924646 / v (-11.56, 6.05, 2.12)
+[22:17:26.984] [highline.rhai] HL45 target 2.593030035495758 radialIn 12.618338669807295 req (-11.56, 6.05, 1.99) obs (-11.56, 6.05, 2.12) paid 112.09317023924646 plan 112.05955121542154 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 13.194445610046387
+[22:17:27.091] [highline.rhai] HL45 LT 0.02062802202999592 digitalFallback false
+[22:17:27.113] [highline.rhai] HL45 LT 0.02062802202999592 digitalFallback true
+[22:17:27.393] [highline.rhai] HL45 target 20.45381648465991 radialIn 8.362904043977979 req (-8.50, 6.75, -3.78) obs (-8.50, 6.75, -3.68) paid 105.71012149137951 plan 105.30222328153214 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 11.497086524963379
+[22:17:27.437] [highline.rhai] HL45 grip ragdoll reach 0.8451181286991063 targetReach 0.9613075797518135 alignment -0.8111186970217085
+[22:17:27.801] [highline.rhai] HL45 target 20.45381648465991 radialIn 5.366928228573284 req (-6.47, 7.52, -5.42) obs (-6.45, 7.50, -5.17) paid 97.42106903888774 plan 96.97570559051096 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 11.309667587280273
+[22:17:28.203] [highline.rhai] HL45 target 20.45381648465991 radialIn 3.1783536708097677 req (-6.20, 7.77, -7.89) obs (-6.20, 7.77, -7.77) paid 89.20982294433536 plan 88.7196267890169 tension 0.0 motorN 0.0 support false task ragdoll speedAfter 12.688177108764648
+[22:17:28.204] [highline.rhai] HL45 grip ragdoll reach 0.6617154172052835 targetReach 0.9399483596635364 alignment -0.8759488443783389
+[22:17:28.341] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:17:28.409] [highline.rhai] HL45 pull / A- start 112.09317023924646 final 40.553684859561734 min 40.553684859561734 retracted 71.53948537968472 peakTarget 20.0 peakIn 12.618338669807295 takeoffBefore  after  airborneTransitions 0 horizontal 14.551829609355547 rise 0.0630035400390625 outgoing (-4.04, 6.96, -8.98) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason A-
+[22:17:28.409] [highline.rhai] Motor false / length 40.553684859561734 / v (-4.04, 6.96, -8.98)
+[22:17:28.802] [highline.rhai] HL45 LT 1.0 digitalFallback true
+[22:17:28.802] [highline.rhai] HL45 A+ (-483.98, -770.33, 138.41) length 40.553684859561734
+[22:17:28.802] [highline.rhai] Motor true / length 40.553684859561734 / v (-6.21, 6.25, -10.22)
+[22:17:28.803] [highline.rhai] HL45 target 3.877200186252594 radialIn -0.11058640918544871 req (-8.09, 6.03, -9.29) obs (-6.21, 6.25, -10.22) paid 40.553684859561734 plan 40.511927411549856 tension 15149.694432999167 motorN 14400.0 support false task ragdoll speedAfter 13.714098930358887
+[22:17:28.968] [highline.rhai] HL45 grip ragdoll reach 0.9000005281683991 targetReach 0.9079809524975133 alignment -0.516856111371104
+[22:17:29.211] [highline.rhai] HL45 target 42.0 radialIn 39.650541484570084 req (-45.97, 1.14, 11.53) obs (-43.96, 1.61, 10.03) paid 28.736075605298527 plan 27.74850862010861 tension 1945.3167781303987 motorN 0.0 support false task ragdoll speedAfter 47.404510498046875
+[22:17:29.624] [highline.rhai] HL45 target 42.0 radialIn 38.683418060505986 req (-55.81, -7.71, 33.21) obs (-55.65, -6.68, 31.12) paid 12.02674346572499 plan 11.00074647149782 tension 23075.348603187227 motorN 0.0 support false task ragdoll speedAfter 65.39445495605469
+[22:17:29.720] [highline.rhai] HL45 grip ragdoll reach 0.39055599079913106 targetReach 1.0464247588959115 alignment -0.4671300208291592
+[22:17:30.008] [highline.rhai] HL45 LT 0.0 digitalFallback false
+[22:17:30.008] [highline.rhai] HL45 pull / A- start 40.553684859561734 final 2.0084161116073607 min 2.0084161116073607 retracted 38.545268747954374 peakTarget 42.0 peakIn 41.82801736242024 takeoffBefore  after  airborneTransitions 0 horizontal 37.50034671773416 rise 21.451675415039063 outgoing (-2.01, -2.47, -16.13) shortfalls 27 stalls 6 groundTicks 0 resets 1 reason A-
+[22:17:30.008] [highline.rhai] Motor false / length 2.0084161116073607 / v (-2.01, -2.47, -16.13)
+[22:17:30.030] [highline.rhai] HL45 RT- (-521.29, -775.07, 158.08)
+[22:17:30.030] [highline.rhai] Detach / handoff true / velocity (-4.80, -1.84, -5.53)
+[22:17:30.421] [highline.rhai] Orbit released
+[22:17:30.888] [highline.rhai] Orbit start 6 fov 49.55027770996094
+[22:17:31.565] [highline.rhai] Orbit released
