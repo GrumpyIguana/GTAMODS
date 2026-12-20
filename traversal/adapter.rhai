@@ -108,8 +108,8 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.1 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.1 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.3 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.3 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -681,7 +681,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.1 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.3 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -869,6 +869,7 @@ fn travelTick(now) {
     this.actualAir=this.riding || native_bool("0xB68DFF497791C813",[ped]);
     this.actualFall=this.canFall && native_bool("0x0E3B205C046D5EFD",[ped]);
     this.actualRag=native_bool("0xA7E3A4AAB81B1688",[ped]);
+    this.impactTick(ped,pos,now);
     this.buttonRT=held;this.buttonA=want;this.buttonLT=key_down("PAD_LT");
     if this.bodyValid && !this.riding {this.beforeMovement(now);}
     else {this.priorCmd=();this.priorPoint=();this.priorDrive="none";this.missTime=0.0;}

@@ -8,7 +8,11 @@ fn releaseGuard(){
     this.guard_who=();this.guard_extra=false;
 }
 fn startGuard(){
-    this.guard_who=();this.guard_extra=false;this.guard_on=true;this.guard_next=0.0;
+    this.guard_who=();this.guard_extra=false;this.guard_on=false;
+    this.hitPed=();this.hitAt= -1.0;this.hitV=zero();this.hitPos=zero();
+    this.hitUntil= -1.0;this.hitNext=0.0;this.hitFlash= -1.0;this.hitHP=0;this.hitContact=false;
+    this.hitReady=native_exists("0x158C3F087DC97878") && native_exists("0x29C0E72B968EA831") && native_exists("0x38B06F0020E78AE1");
+    this.guard_next=0.0;
     this.guard_down=key_down("F9");
     for name in ["0xD1F0E9882BD42914","0x0D0FFA028A20618C","0x46F179E0F2F92ADD","0x3BD903475A3C78C9","0x18AFB44582A4E077"] {
         if !native_exists(name) {this.guard_on=false;log("Missing "+name);return;}
@@ -46,3 +50,57 @@ fn tickGuard(){
     }
 }
 
+
+// Scope protection to the synchronous Highline explosion call only.
+fn ownBlast(ped,p,power,shake) {
+    let restoreDamage=native_bool("0x0D0FFA028A20618C",[ped]);
+    if restoreDamage {native("0x46F179E0F2F92ADD",[ped,false]);}
+    try {native("0x6256DACF8290A709",[p,0,power,true,false,shake]);}
+    catch (err) {
+        if restoreDamage {native("0x46F179E0F2F92ADD",[ped,true]);}
+        throw err;
+    }
+    if restoreDamage {native("0x46F179E0F2F92ADD",[ped,true]);}
+}
+
+// Incoming measured speed, not a winch command. A brush must shed at least
+// 35 percent of the incoming component before it counts as a hard stop.
+fn hardHit(v,w,fresh) {
+    let speed=mag(v);
+    fresh && speed>=89.408 && speed<200.0 && mag(w)<200.0 && dot(v,w)<=0.65*speed*speed
+}
+fn impactTick(ped,pos,now) {
+    let dt=this.bodyDt;
+    if this.guard_on || !this.hitReady || !this.bodyValid || this.riding || dt<0.003 || dt>0.08 {
+        this.hitPed=();this.hitUntil= -1.0;return;
+    }
+    if this.hitPed!=ped || now<=this.hitAt || now-this.hitAt>0.10 {
+        this.hitPed=ped;this.hitPos=pos;this.hitV=zero();this.hitUntil= -1.0;this.hitContact=false;
+    }
+    this.hitAt=now;
+    if this.live.linked && (this.actualAir || this.actualFall) {this.hitUntil=now+0.75;}
+    if now<=this.hitUntil {
+        let w=scale(diff(pos,this.hitPos),1.0/dt);
+        let contact=native_bool("0x38B06F0020E78AE1",[ped]);
+        if now>=this.hitNext && hardHit(this.hitV,w,contact && !this.hitContact)
+            && native_bool("0x0D0FFA028A20618C",[ped]) {
+            let hp=native_int("0x158C3F087DC97878",[ped]);
+            this.hitNext=now+1.5;
+            if hp>2 {
+                // Never undo police damage or stack a hit on a native health drop.
+                if hp>=this.hitHP {native("0x29C0E72B968EA831",[ped,2,0,0,false,0]);}
+                this.hitFlash=now+0.16;
+                log("Highline impact mph "+mag(this.hitV)*2.236936+" hp "+hp+" after "+native_int("0x158C3F087DC97878",[ped]));
+            }
+        }
+        if mag(w)>=89.408 {this.hitHP=native_int("0x158C3F087DC97878",[ped]);}
+        this.hitContact=contact;this.hitV=w;
+        if !this.actualAir && !this.actualFall {this.hitUntil= -1.0;this.hitV=zero();}
+    } else {this.hitV=zero();this.hitContact=false;}
+    this.hitPos=pos;
+    // First-person fallback if the scripted camera hides the native hit cue.
+    if this.firstPerson && now<this.hitFlash {
+        let fade=this.hitFlash-now;
+        draw_rect(0.0,0.0,1.0,1.0,if fade>0.10 {"#B6101035"} else if fade>0.05 {"#B610101D"} else {"#B610100C"});
+    }
+}

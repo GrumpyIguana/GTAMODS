@@ -190,7 +190,7 @@ fn flyRounds(ped,dt) {
         if hit[0]==2 {
             let point=plus(hit[1],scale(hit[2],0.06));
             let power=if round.cannon {3.0} else {1.0};
-            native("0x6256DACF8290A709",[point,0,power,true,false,0.25]);
+            this.ownBlast(ped,point,power,0.25);
             if round.cannon {this.npcImpact(ped,hit[3]);}
             log("RB impact cannon "+round.cannon+" at "+point);continue;
         }

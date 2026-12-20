@@ -110,7 +110,7 @@ fn solarCast(ped,pos,dt) {
 fn sunHit(ped,hit,q) {
     let p=plus(hit[1],scale(hit[2],0.06));
     let power=this.cfg.solarPower+(this.cfg.solarMaxPower-this.cfg.solarPower)*q;
-    native("0x6256DACF8290A709",[p,0,power,true,false,0.10+0.14*q]);
+    this.ownBlast(ped,p,power,0.10+0.14*q);
     this.npcImpact(ped,hit[3]);
     if this.bursts.len()>=4 {this.bursts.remove(0);}
     this.bursts.push(#{p:p,q:q,age:0.0});
