@@ -127,3 +127,234 @@
 [16:10:05.596] [highline.rhai] HL45 pull / A- start 43.52196686348712 final 14.648129642201967 min 14.648129642201967 retracted 28.873837221285157 peakTarget 20.0 peakIn 21.60535464144122 takeoffBefore 17.770714707672596 after 18.15313870459795 airborneTransitions 2 horizontal 23.059384031827292 rise 25.150022268295288 outgoing (-18.46, -14.70, 6.50) shortfalls 27 stalls 2 groundTicks 1 resets 1 reason A-
 [16:10:05.695] [highline.rhai] HL45 RT- (-106.60, -1197.75, 29.14)
 [16:10:06.715] [highline.rhai] HL45 RT pressed
+[16:10:08.510] [highline.rhai] HL45 pull / A- start 46.59449188707327 final 17.024948745828127 min 17.024948745828127 retracted 29.56954314124514 peakTarget 0.0 peakIn 41.532288450195395 takeoffBefore  after  airborneTransitions 0 horizontal 42.305137523376324 rise 31.29252052307129 outgoing (6.01, 6.95, 43.89) shortfalls 7 stalls 0 groundTicks 0 resets 1 reason A-
+[16:10:08.530] [highline.rhai] HL45 RT- (-182.05, -1229.26, 62.43)
+[16:10:10.217] [highline.rhai] HL45 RT pressed
+[16:10:12.567] [highline.rhai] HL45 pull / A- start 76.21955187362794 final 28.828165414347822 min 28.828165414347822 retracted 47.39138645928011 peakTarget 10.656757383333279 peakIn 41.36519658210591 takeoffBefore  after  airborneTransitions 0 horizontal 90.66866900051637 rise 47.71650314331055 outgoing (-18.68, 36.04, 61.25) shortfalls 13 stalls 1 groundTicks 0 resets 1 reason A-
+[16:10:12.604] [highline.rhai] HL45 RT- (-258.81, -1279.63, 98.87)
+[16:10:19.637] [highline.rhai] HL45 RT pressed
+[16:10:19.976] [highline.rhai] HL45 released without anchor
+[16:10:54.890] [highline.rhai] HL45 RT pressed
+[16:10:55.106] [highline.rhai] HL45 released without anchor
+[16:10:55.431] [highline.rhai] HL45 RT pressed
+[16:11:00.249] [highline.rhai] HL45 pull / A- start 143.13012453061012 final 104.05065688464742 min 104.05065688464742 retracted 39.079467645962694 peakTarget 0.0 peakIn 74.88830567965117 takeoffBefore  after  airborneTransitions 0 horizontal 234.81725949767028 rise 0.0 outgoing (33.91, 25.02, 66.11) shortfalls 6 stalls 2 groundTicks 0 resets 1 reason A-
+[16:11:00.317] [highline.rhai] HL45 RT- (-273.29, -702.04, 62.37)
+[16:11:02.674] [highline.rhai] HL45 RT pressed
+[16:11:11.564] [highline.rhai] HL45 pull / A- start 136.46154599822106 final 130.97969602834206 min 130.97969602834206 retracted 5.4818499698789935 peakTarget 20.0 peakIn 18.670138222658935 takeoffBefore  after  airborneTransitions 0 horizontal 24.46988874036114 rise 0.0 outgoing (-49.40, -5.30, -37.34) shortfalls 3 stalls 0 groundTicks 0 resets 1 reason A-
+[16:11:11.633] [highline.rhai] HL45 RT- (-195.66, -455.97, 84.51)
+[16:11:12.462] [highline.rhai] HL45 RT pressed
+[16:11:16.042] [highline.rhai] HL45 pull / A-/RT- start 145.03487339768245 final 79.45896152215026 min 79.45896152215026 retracted 65.57591187553219 peakTarget 42.0 peakIn 41.52378703756705 takeoffBefore  after  airborneTransitions 0 horizontal 73.37611951601733 rise 20.57462239265442 outgoing (-46.23, 3.86, 17.24) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[16:11:16.042] [highline.rhai] HL45 RT- (-361.87, -455.63, 22.76)
+[16:11:17.142] [highline.rhai] HL45 RT pressed
+[16:11:19.499] [highline.rhai] HL45 pull / A- start 183.57982662384572 final 128.00841401062672 min 128.00841401062672 retracted 55.571412613218996 peakTarget 19.23134035473231 peakIn 41.50804294332551 takeoffBefore  after  airborneTransitions 0 horizontal 100.76548271957813 rise 46.206275939941406 outgoing (-56.76, 40.35, 26.12) shortfalls 1 stalls 0 groundTicks 0 resets 1 reason A-
+[16:11:19.553] [highline.rhai] HL45 RT- (-523.12, -397.51, 80.57)
+[16:11:20.831] [highline.rhai] HL45 RT pressed
+[16:11:23.976] [highline.rhai] HL45 pull / A- start 111.44434899242329 final 82.53174410182955 min 82.53174410182955 retracted 28.91260489059374 peakTarget 0.0 peakIn 39.456047757972236 takeoffBefore  after  airborneTransitions 0 horizontal 128.03897279169774 rise 27.505409240722656 outgoing (-21.96, -76.72, 12.20) shortfalls 3 stalls 2 groundTicks 0 resets 1 reason A-
+[16:11:24.004] [highline.rhai] HL45 RT- (-739.11, -404.48, 148.39)
+[16:11:25.883] [highline.rhai] HL45 RT pressed
+[16:11:28.152] [highline.rhai] HL45 pull / A-/RT- start 67.24356838877982 final 48.407972539395026 min 48.407972539395026 retracted 18.835595849384795 peakTarget 4.430340081453323 peakIn 40.71913337311828 takeoffBefore  after  airborneTransitions 0 horizontal 90.63200006426246 rise 0.0 outgoing (2.89, 1.09, -5.59) shortfalls 2 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[16:11:28.152] [highline.rhai] HL45 RT- (-863.71, -570.99, 105.93)
+[16:11:30.093] [highline.rhai] HL45 RT pressed
+[16:11:31.246] [highline.rhai] HL45 pull / A- start 116.50068812359196 final 93.33906487531148 min 93.33906487531148 retracted 23.161623248280478 peakTarget 42.0 peakIn 41.855792354337645 takeoffBefore  after  airborneTransitions 0 horizontal 27.391688014645467 rise 0.0 outgoing (10.94, -7.65, -37.61) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason A-
+[16:11:31.322] [highline.rhai] HL45 RT- (-836.93, -589.48, 49.49)
+[16:11:31.696] [highline.rhai] HL45 RT pressed
+[16:11:33.977] [highline.rhai] HL45 pull / RT- start 90.45346031114852 final 53.937647765154 min 53.937647765154 retracted 36.51581254599452 peakTarget 7.722014937793517 peakIn 41.60810213919545 takeoffBefore  after  airborneTransitions 0 horizontal 120.56752975811105 rise 27.767004013061523 outgoing (20.75, -21.34, 68.03) shortfalls 15 stalls 4 groundTicks 0 resets 1 reason RT-
+[16:11:33.977] [highline.rhai] HL45 RT- (-741.58, -681.24, 50.47)
+[16:11:40.092] [highline.rhai] HL45 RT pressed
+[16:11:44.466] [highline.rhai] HL45 pull / A- start 85.16211060731095 final 33.77875632159666 min 33.77875632159666 retracted 51.38335428571429 peakTarget 1.9645543757369914 peakIn 41.63250586011206 takeoffBefore  after  airborneTransitions 0 horizontal 58.17229057676396 rise 0.0 outgoing (57.39, -41.37, 24.66) shortfalls 10 stalls 2 groundTicks 0 resets 1 reason A-
+[16:11:44.490] [highline.rhai] HL45 RT- (-643.93, -803.12, 100.66)
+[16:11:48.792] [highline.rhai] HL45 RT pressed
+[16:11:50.166] [highline.rhai] HL45 RT- (-420.91, -899.34, 92.79)
+[16:11:50.836] [highline.rhai] HL45 RT pressed
+[16:11:52.303] [highline.rhai] HL45 RT- (-444.57, -830.85, 87.48)
+[16:11:54.980] [highline.rhai] HL45 RT pressed
+[16:11:57.474] [highline.rhai] HL45 pull / A- start 105.49182574159295 final 55.61383892858685 min 55.61383892858685 retracted 49.877986813006096 peakTarget 36.98888473212719 peakIn 41.42594494069668 takeoffBefore  after  airborneTransitions 0 horizontal 117.97754237200851 rise 56.53498840332031 outgoing (-20.12, 5.81, 39.99) shortfalls 10 stalls 1 groundTicks 0 resets 1 reason A-
+[16:11:57.491] [highline.rhai] HL45 RT- (-660.60, -812.89, 98.66)
+[16:11:59.927] [highline.rhai] HL45 RT pressed
+[16:12:00.480] [highline.rhai] HL45 RT- (-657.79, -799.65, 109.94)
+[16:12:01.306] [highline.rhai] HL45 RT pressed
+[16:12:03.982] [highline.rhai] HL45 pull / A-/RT- start 68.03982442510802 final 17.876078646796383 min 17.876078646796383 retracted 50.163745778311636 peakTarget 38.87132254257729 peakIn 41.48402427986187 takeoffBefore  after  airborneTransitions 0 horizontal 63.72920926159166 rise 27.83844757080078 outgoing (-16.42, -10.01, 71.92) shortfalls 20 stalls 4 groundTicks 0 resets 1 reason A-/RT-
+[16:12:03.982] [highline.rhai] HL45 RT- (-727.02, -773.60, 85.82)
+[16:12:48.597] [highline.rhai] P29 | Procedural stances
+[16:12:51.876] [highline.rhai] HL45 RT pressed
+[16:12:55.584] [highline.rhai] HL45 pull / A- start 88.35210803970142 final 32.0125120421143 min 32.0125120421143 retracted 56.33959599758712 peakTarget 42.0 peakIn 41.88933238429237 takeoffBefore  after  airborneTransitions 0 horizontal 80.05371517703739 rise 0.0 outgoing (-6.52, -0.42, 0.57) shortfalls 25 stalls 4 groundTicks 0 resets 1 reason A-
+[16:12:55.628] [highline.rhai] HL45 RT- (-718.60, -820.23, 98.32)
+[16:12:57.275] [highline.rhai] HL45 RT pressed
+[16:13:00.163] [highline.rhai] HL45 pull / A- start 84.28252348189785 final 83.87165634030411 min 83.87165634030411 retracted 0.4108671415937408 peakTarget 7.364540174603461 peakIn 5.5435887057393325 takeoffBefore  after  airborneTransitions 0 horizontal 2.511350982254637 rise 0.0 outgoing (7.95, 23.10, -6.00) shortfalls 1 stalls 0 groundTicks 0 resets 1 reason A-
+[16:13:02.141] [highline.rhai] HL45 pull / A- start 83.87165634030411 final 54.75834271127134 min 54.75834271127134 retracted 29.113313629032774 peakTarget 20.0 peakIn 19.683943767203658 takeoffBefore  after  airborneTransitions 0 horizontal 52.48385854051312 rise 43.252418518066406 outgoing (31.82, 6.75, 32.57) shortfalls 12 stalls 2 groundTicks 0 resets 1 reason A-
+[16:13:02.166] [highline.rhai] HL45 RT- (-674.79, -751.17, 94.73)
+[16:13:04.539] [highline.rhai] HL45 RT pressed
+[16:13:10.730] [highline.rhai] HL45 pull / A- start 155.30507496003025 final 83.3160950623587 min 83.3160950623587 retracted 71.98897989767156 peakTarget 8.131967680900223 peakIn 41.81099384942058 takeoffBefore  after  airborneTransitions 0 horizontal 176.5876609513784 rise 28.13420867919922 outgoing (-29.47, 54.83, 41.46) shortfalls 22 stalls 3 groundTicks 0 resets 1 reason A-
+[16:13:10.755] [highline.rhai] HL45 RT- (-527.86, -534.69, 122.80)
+[16:13:12.592] [highline.rhai] HL45 RT pressed
+[16:13:13.558] [highline.rhai] HL45 RT- (-565.36, -408.30, 173.04)
+[16:13:14.092] [highline.rhai] HL45 RT pressed
+[16:13:15.811] [highline.rhai] HL45 RT- (-494.17, -379.52, 132.62)
+[16:13:16.342] [highline.rhai] HL45 RT pressed
+[16:13:20.770] [highline.rhai] HL45 pull / A- start 124.28707422948341 final 94.57774171402676 min 94.57774171402676 retracted 29.70933251545665 peakTarget 8.936544529749975 peakIn 40.446773830690944 takeoffBefore  after  airborneTransitions 0 horizontal 147.9954070836178 rise 61.73821258544922 outgoing (-6.42, -46.19, 58.39) shortfalls 22 stalls 1 groundTicks 0 resets 1 reason A-
+[16:13:20.888] [highline.rhai] HL45 RT- (-326.38, -531.23, 109.83)
+[16:13:25.882] [highline.rhai] HL45 RT pressed
+[16:13:27.295] [highline.rhai] HL45 pull / A- start 87.51457451220533 final 80.16408001806516 min 80.16408001806516 retracted 7.350494494140165 peakTarget 37.84529235213995 peakIn 40.44568241388396 takeoffBefore  after  airborneTransitions 0 horizontal 3.047130617551521 rise 0.0 outgoing (-0.27, -0.08, 0.11) shortfalls 31 stalls 3 groundTicks 0 resets 1 reason A-
+[16:13:27.315] [highline.rhai] HL45 RT- (-363.91, -579.10, 179.89)
+[16:13:33.787] [highline.rhai] HL45 RT pressed
+[16:13:38.278] [highline.rhai] HL45 pull / A- start 80.25485491489151 final 42.22306207421777 min 42.22306207421777 retracted 38.03179284067374 peakTarget 42.0 peakIn 41.638273985091715 takeoffBefore  after  airborneTransitions 0 horizontal 36.92210094752656 rise 43.220489501953125 outgoing (-43.16, 6.36, 29.09) shortfalls 18 stalls 5 groundTicks 0 resets 1 reason A-
+[16:13:38.318] [highline.rhai] HL45 RT- (-450.28, -519.41, 116.80)
+[16:13:40.869] [highline.rhai] HL45 RT pressed
+[16:13:43.468] [highline.rhai] HL45 RT- (-637.20, -503.43, 127.30)
+[16:13:44.547] [highline.rhai] HL45 RT pressed
+[16:13:45.229] [highline.rhai] HL45 RT- (-693.89, -483.56, 85.13)
+[16:13:46.044] [highline.rhai] HL45 RT pressed
+[16:13:46.615] [highline.rhai] HL45 RT- (-704.04, -429.00, 83.41)
+[16:13:49.181] [highline.rhai] HL45 RT pressed
+[16:13:51.356] [highline.rhai] HL45 pull / RT- start 72.1144900188899 final 32.857812987850544 min 32.857812987850544 retracted 39.25667703103935 peakTarget 0.0 peakIn 41.80465381368998 takeoffBefore  after  airborneTransitions 0 horizontal 91.91331731104691 rise 30.01513671875 outgoing (-49.79, -43.88, 32.18) shortfalls 16 stalls 1 groundTicks 0 resets 1 reason RT-
+[16:13:51.356] [highline.rhai] HL45 RT- (-591.48, -460.25, 113.08)
+[16:13:52.803] [highline.rhai] HL45 RT pressed
+[16:13:53.791] [highline.rhai] HL45 RT- (-616.65, -534.29, 127.41)
+[16:13:55.358] [highline.rhai] HL45 RT pressed
+[16:13:56.474] [highline.rhai] HL45 RT- (-605.30, -601.31, 92.26)
+[16:13:58.480] [highline.rhai] HL45 RT pressed
+[16:13:59.008] [highline.rhai] HL45 RT- (-522.87, -592.37, 79.47)
+[16:14:00.099] [highline.rhai] HL45 RT pressed
+[16:14:01.046] [highline.rhai] HL45 pull / A-/RT- start 36.15957292968524 final 21.596150667925958 min 21.596150667925958 retracted 14.563422261759282 peakTarget 36.52187171307344 peakIn 40.71830462888459 takeoffBefore  after  airborneTransitions 0 horizontal 27.074528251751435 rise 4.332653045654297 outgoing (-68.33, 19.75, 24.93) shortfalls 11 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[16:14:01.046] [highline.rhai] HL45 RT- (-520.43, -536.03, 56.68)
+[16:14:02.848] [highline.rhai] HL45 RT pressed
+[16:14:03.421] [highline.rhai] HL45 RT- (-663.65, -504.05, 84.55)
+[16:14:04.151] [highline.rhai] HL45 RT pressed
+[16:14:04.924] [highline.rhai] HL45 RT- (-723.02, -470.80, 91.63)
+[16:14:05.828] [highline.rhai] HL45 RT pressed
+[16:14:06.734] [highline.rhai] HL45 RT- (-717.26, -400.75, 115.41)
+[16:14:07.417] [highline.rhai] HL45 RT pressed
+[16:14:08.968] [highline.rhai] HL45 RT- (-657.36, -360.61, 134.68)
+[16:14:09.769] [highline.rhai] HL45 RT pressed
+[16:14:11.622] [highline.rhai] HL45 pull / A- start 80.68495440400041 final 34.35164343695622 min 34.35164343695622 retracted 46.333310967044184 peakTarget 35.664701491666705 peakIn 41.94706846530981 takeoffBefore  after  airborneTransitions 0 horizontal 66.28181812453411 rise 14.965896606445313 outgoing (8.39, -66.34, 5.29) shortfalls 22 stalls 0 groundTicks 0 resets 1 reason A-
+[16:14:11.639] [highline.rhai] HL45 RT- (-616.17, -431.21, 155.89)
+[16:14:15.125] [highline.rhai] HL45 RT pressed
+[16:14:15.769] [highline.rhai] HL45 released without anchor
+[16:14:15.812] [highline.rhai] HL45 RT pressed
+[16:14:16.556] [highline.rhai] HL45 RT- (-608.44, -614.54, 111.76)
+[16:14:18.221] [highline.rhai] HL45 RT pressed
+[16:14:20.412] [highline.rhai] HL45 pull / A-/RT- start 45.09326521180368 final 21.552843847289314 min 21.552843847289314 retracted 23.54042136451437 peakTarget 9.95486419647932 peakIn 39.519280243090876 takeoffBefore  after  airborneTransitions 0 horizontal 52.07918056184546 rise 14.90579605102539 outgoing (-44.04, -1.31, 56.62) shortfalls 7 stalls 2 groundTicks 0 resets 1 reason A-/RT-
+[16:14:20.412] [highline.rhai] HL45 RT- (-523.58, -598.41, 54.79)
+[16:14:29.693] [highline.rhai] HL45 RT pressed
+[16:14:32.701] [highline.rhai] HL45 pull / A- start 82.84510000869685 final 54.35027695458188 min 54.35027695458188 retracted 28.494823054114967 peakTarget 0.0 peakIn 41.357537307416194 takeoffBefore  after  airborneTransitions 0 horizontal 124.88621036859129 rise 0.0 outgoing (22.75, -36.56, 62.71) shortfalls 7 stalls 3 groundTicks 0 resets 1 reason A-
+[16:14:32.746] [highline.rhai] HL45 RT- (-852.80, -723.78, 62.91)
+[16:14:40.950] [highline.rhai] HL45 RT pressed
+[16:14:45.127] [highline.rhai] HL45 pull / A- start 109.10708398958643 final 93.98668803259818 min 93.98668803259818 retracted 15.120395956988247 peakTarget 41.921083835767256 peakIn 41.272571893197544 takeoffBefore  after  airborneTransitions 0 horizontal 33.14922125846386 rise 13.553253173828125 outgoing (-11.23, -63.67, 9.80) shortfalls 4 stalls 1 groundTicks 0 resets 1 reason A-
+[16:14:45.148] [highline.rhai] HL45 RT- (-722.36, -960.89, 66.34)
+[16:14:47.399] [highline.rhai] HL45 RT pressed
+[16:14:49.021] [highline.rhai] HL45 pull / RT- start 55.17089622071359 final 37.74643482216882 min 37.74643482216882 retracted 17.424461398544764 peakTarget 40.57307176882124 peakIn 41.459577894473455 takeoffBefore  after  airborneTransitions 0 horizontal 20.09653273575583 rise 25.683082580566406 outgoing (-34.53, -3.33, 66.93) shortfalls 13 stalls 2 groundTicks 0 resets 1 reason RT-
+[16:14:49.021] [highline.rhai] HL45 RT- (-767.89, -1148.71, 77.90)
+[16:14:51.418] [highline.rhai] HL45 RT pressed
+[16:14:52.542] [highline.rhai] HL45 RT- (-775.84, -1190.40, 170.72)
+[16:14:55.417] [highline.rhai] HL45 RT pressed
+[16:14:58.830] [highline.rhai] HL45 pull / A- start 101.74750623318752 final 54.51781036964646 min 54.51781036964646 retracted 47.22969586354106 peakTarget 20.941381077649037 peakIn 41.66628910425723 takeoffBefore  after  airborneTransitions 0 horizontal 64.35321376849802 rise 68.08226013183594 outgoing (-15.78, -40.56, 60.31) shortfalls 7 stalls 0 groundTicks 0 resets 1 reason A-
+[16:14:58.943] [highline.rhai] HL45 RT- (-775.24, -1324.45, 206.26)
+[16:15:04.480] [highline.rhai] HL45 RT pressed
+[16:15:13.183] [highline.rhai] HL45 pull / A- start 168.94812778671337 final 159.94686310894573 min 159.94686310894573 retracted 9.001264677767637 peakTarget 0.0 peakIn 29.77637095230062 takeoffBefore  after  airborneTransitions 0 horizontal 306.50378061908316 rise 0.0 outgoing (76.16, -8.53, 17.57) shortfalls 2 stalls 0 groundTicks 0 resets 1 reason A-
+[16:15:13.243] [highline.rhai] HL45 RT- (-825.81, -1161.18, 197.63)
+[16:15:13.941] [highline.rhai] RB hand cannon 7966 from (-777.27, -1168.59, 207.78) target (-794.36, -1140.95, 166.02) linked false
+[16:15:14.224] [highline.rhai] RB impact cannon true at (-794.36, -1140.95, 166.08)
+[16:15:14.500] [highline.rhai] RB hand cannon 7966 from (-740.91, -1173.65, 210.99) target (-794.89, -1119.22, 159.80) linked false
+[16:15:14.997] [highline.rhai] RB impact cannon true at (-794.89, -1119.22, 159.86)
+[16:15:15.055] [highline.rhai] RB hand cannon 7966 from (-708.09, -1178.86, 211.21) target (-946.78, -1162.38, 135.33) linked false
+[16:15:16.202] [highline.rhai] RB hand cannon 7966 from (-645.84, -1187.56, 205.00) target (-850.79, -1063.92, 133.87) linked false
+[16:15:16.465] [highline.rhai] RB launcher miss
+[16:15:17.623] [highline.rhai] RB launcher miss
+[16:15:20.082] [highline.rhai] HL45 RT pressed
+[16:15:24.219] [highline.rhai] HL45 pull / A- start 118.18021129693254 final 46.14039661620744 min 46.14039661620744 retracted 72.0398146807251 peakTarget 42.0 peakIn 41.789492495151535 takeoffBefore 42.0 after 42.0 airborneTransitions 1 horizontal 33.60091163493644 rise 0.7851943969726563 outgoing (-17.32, 11.43, 2.39) shortfalls 0 stalls 0 groundTicks 2 resets 1 reason A-
+[16:15:24.246] [highline.rhai] HL45 RT- (-392.45, -1181.40, 46.58)
+[16:15:25.854] [highline.rhai] HL45 RT pressed
+[16:15:27.723] [highline.rhai] HL45 pull / A-/RT- start 68.64288738521016 final 28.824429100130995 min 28.824429100130995 retracted 39.81845828507916 peakTarget 7.181814034140153 peakIn 41.825358066965016 takeoffBefore  after  airborneTransitions 0 horizontal 72.18844360761406 rise 30.111438751220703 outgoing (56.87, -1.69, 48.90) shortfalls 5 stalls 1 groundTicks 0 resets 1 reason A-/RT-
+[16:15:27.723] [highline.rhai] HL45 RT- (-361.09, -1121.85, 64.91)
+[16:15:33.253] [highline.rhai] HL45 RT pressed
+[16:15:38.783] [highline.rhai] HL45 pull / A-/RT- start 162.14929170219972 final 27.41543872405162 min 27.41543872405162 retracted 134.7338529781481 peakTarget 38.578353351480224 peakIn 41.770594603622655 takeoffBefore 42.0 after 42.0 airborneTransitions 1 horizontal 92.76969587147818 rise 67.35597229003906 outgoing (52.06, 38.85, 37.09) shortfalls 26 stalls 1 groundTicks 1 resets 1 reason A-/RT-
+[16:15:38.783] [highline.rhai] HL45 RT- (43.88, -1117.29, 141.81)
+[16:15:41.120] [highline.rhai] HL45 RT pressed
+[16:15:42.544] [highline.rhai] HL45 pull / A- start 162.03498802770162 final 146.3372918061342 min 146.3372918061342 retracted 15.697696221567412 peakTarget 42.0 peakIn 41.72506588895144 takeoffBefore  after  airborneTransitions 0 horizontal 26.83199060288585 rise 0.0 outgoing (12.60, 46.32, -14.50) shortfalls 8 stalls 2 groundTicks 0 resets 1 reason A-
+[16:15:45.198] [highline.rhai] HL45 pull / A- start 146.3372918061342 final 129.09671957682554 min 129.09671957682554 retracted 17.24057222930867 peakTarget 26.11657055284219 peakIn 41.26633806821701 takeoffBefore  after  airborneTransitions 0 horizontal 39.09050784689279 rise 0.0 outgoing (-47.95, 35.06, -38.68) shortfalls 6 stalls 0 groundTicks 0 resets 1 reason A-
+[16:15:48.572] [highline.rhai] HL45 pull / A- start 129.09671957682554 final 126.44685952580576 min 126.44685952580576 retracted 2.649860051019772 peakTarget 7.12661795156833 peakIn 8.937043748460647 takeoffBefore  after  airborneTransitions 0 horizontal 175.65144460692684 rise 8.83197021484375 outgoing (-26.29, -61.64, 33.79) shortfalls 4 stalls 0 groundTicks 0 resets 1 reason A-
+[16:15:48.595] [highline.rhai] HL45 RT- (-92.09, -941.52, 92.28)
+[16:15:49.634] [highline.rhai] HL45 RT pressed
+[16:15:51.086] [highline.rhai] HL45 pull / A- start 83.35648256331443 final 58.52503443731273 min 58.52503443731273 retracted 24.831448126001696 peakTarget 42.0 peakIn 41.545976447396875 takeoffBefore  after  airborneTransitions 0 horizontal 42.87286998440937 rise 1.499969482421875 outgoing (-55.72, 25.56, 0.61) shortfalls 13 stalls 2 groundTicks 0 resets 1 reason A-
+[16:15:51.147] [highline.rhai] HL45 RT- (-179.31, -977.48, 128.41)
+[16:15:52.652] [highline.rhai] HL45 RT pressed
+[16:15:56.904] [highline.rhai] HL45 pull / A- start 129.1412853469173 final 86.5959738712948 min 86.5959738712948 retracted 42.5453114756225 peakTarget 14.402353133373325 peakIn 41.52003224609625 takeoffBefore  after  airborneTransitions 0 horizontal 199.60305334935163 rise 0.0 outgoing (56.65, 15.09, 45.21) shortfalls 10 stalls 3 groundTicks 0 resets 1 reason A-
+[16:15:56.942] [highline.rhai] HL45 RT- (-260.65, -724.82, 84.86)
+[16:15:57.706] [highline.rhai] HL45 RT pressed
+[16:15:59.185] [highline.rhai] HL45 RT- (-153.53, -678.59, 153.06)
+[16:15:59.917] [highline.rhai] HL45 RT pressed
+[16:16:04.358] [highline.rhai] HL45 RT- (-132.62, -465.22, 116.99)
+[16:16:04.932] [highline.rhai] HL45 RT pressed
+[16:16:06.639] [highline.rhai] HL45 pull / A- start 111.29406786815743 final 100.04417106783752 min 100.04417106783752 retracted 11.249896800319902 peakTarget 37.6764605843087 peakIn 41.358273245366554 takeoffBefore  after  airborneTransitions 0 horizontal 26.27657063414966 rise 0.0 outgoing (-60.87, 5.65, -27.00) shortfalls 7 stalls 1 groundTicks 0 resets 1 reason A-
+[16:16:06.789] [highline.rhai] HL45 RT- (-234.62, -411.97, 44.83)
+[16:16:07.223] [highline.rhai] HL45 RT pressed
+[16:16:11.231] [highline.rhai] HL45 pull / A- start 169.4336123803635 final 139.16183292669234 min 139.16183292669234 retracted 30.271779453671172 peakTarget 42.0 peakIn 36.54421098611064 takeoffBefore  after  airborneTransitions 0 horizontal 182.0775300865059 rise 43.96807098388672 outgoing (0.26, 9.39, 4.06) shortfalls 0 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:11.261] [highline.rhai] HL45 RT- (-478.35, -436.60, 60.96)
+[16:16:12.136] [highline.rhai] HL45 RT pressed
+[16:16:12.947] [highline.rhai] HL45 pull / A- start 67.8600669903943 final 53.74707758151754 min 53.74707758151754 retracted 14.112989408876764 peakTarget 42.0 peakIn 41.89014149501722 takeoffBefore  after  airborneTransitions 0 horizontal 4.62381158734173 rise 13.791267395019531 outgoing (-5.73, 6.43, 0.41) shortfalls 7 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:13.021] [highline.rhai] HL45 RT- (-484.28, -425.98, 73.83)
+[16:16:13.377] [highline.rhai] HL45 RT pressed
+[16:16:15.190] [highline.rhai] HL45 pull / A- start 64.08084420015932 final 18.911577364841293 min 18.911577364841293 retracted 45.16926683531803 peakTarget 42.0 peakIn 42.161045846852495 takeoffBefore  after  airborneTransitions 0 horizontal 16.446976279920946 rise 46.7120361328125 outgoing (-27.51, 6.18, 16.27) shortfalls 26 stalls 1 groundTicks 0 resets 1 reason A-
+[16:16:15.264] [highline.rhai] HL45 RT- (-509.29, -424.10, 120.83)
+[16:16:16.353] [highline.rhai] HL45 RT pressed
+[16:16:17.700] [highline.rhai] HL45 pull / A- start 100.68517421345909 final 61.34775062738112 min 61.34775062738112 retracted 39.337423586077975 peakTarget 42.0 peakIn 42.08859422884342 takeoffBefore  after  airborneTransitions 0 horizontal 28.671822671556665 rise 39.22279357910156 outgoing (-25.95, -15.68, 15.48) shortfalls 26 stalls 2 groundTicks 0 resets 1 reason A-
+[16:16:17.734] [highline.rhai] HL45 RT- (-552.35, -447.11, 175.35)
+[16:16:18.784] [highline.rhai] HL45 RT pressed
+[16:16:19.835] [highline.rhai] HL45 pull / A- start 82.20911721166958 final 54.973276073637514 min 54.973276073637514 retracted 27.235841138032065 peakTarget 42.0 peakIn 42.110944724143586 takeoffBefore  after  airborneTransitions 0 horizontal 29.351361288815706 rise 18.32427978515625 outgoing (-3.14, -33.66, 8.01) shortfalls 11 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:19.867] [highline.rhai] HL45 RT- (-564.97, -494.26, 206.31)
+[16:16:20.767] [highline.rhai] HL45 RT pressed
+[16:16:22.025] [highline.rhai] HL45 pull / A- start 63.50021965191733 final 31.296052819041396 min 31.296052819041396 retracted 32.20416683287593 peakTarget 42.0 peakIn 41.80082294499219 takeoffBefore  after  airborneTransitions 0 horizontal 41.71978553958356 rise 15.094879150390625 outgoing (50.19, -13.88, 6.72) shortfalls 21 stalls 1 groundTicks 0 resets 1 reason A-
+[16:16:22.129] [highline.rhai] HL45 RT- (-516.34, -528.62, 225.56)
+[16:16:22.736] [highline.rhai] HL45 RT pressed
+[16:16:24.218] [highline.rhai] HL45 pull / A- start 57.46530002254456 final 36.22347815770372 min 36.22347815770372 retracted 21.241821864840844 peakTarget 0.0 peakIn 41.27081891435449 takeoffBefore  after  airborneTransitions 0 horizontal 65.83909621064706 rise 1.9417877197265625 outgoing (-6.91, 74.02, 3.74) shortfalls 11 stalls 1 groundTicks 0 resets 1 reason A-
+[16:16:24.301] [highline.rhai] HL45 RT- (-438.25, -466.29, 231.47)
+[16:16:27.174] [highline.rhai] RB hand cannon 7966 from (-479.76, -306.06, 206.91) target (-465.99, -234.34, 145.79) linked false
+[16:16:27.692] [highline.rhai] RB impact cannon true at (-465.99, -234.34, 145.85)
+[16:16:27.748] [highline.rhai] RB hand cannon 7966 from (-486.00, -280.69, 193.72) target (-466.48, -238.62, 145.79) linked false
+[16:16:28.106] [highline.rhai] RB impact cannon true at (-466.48, -238.62, 145.85)
+[16:16:28.423] [highline.rhai] RB hand cannon 7966 from (-493.12, -254.52, 175.10) target (-475.28, -238.22, 145.79) linked false
+[16:16:28.629] [highline.rhai] RB impact cannon true at (-475.28, -238.22, 145.85)
+[16:16:30.159] [highline.rhai] HL45 RT pressed
+[16:16:32.764] [highline.rhai] HL45 pull / A- start 61.089150134538464 final 22.84290096999119 min 22.84290096999119 retracted 38.24624916454727 peakTarget 22.967537820339203 peakIn 23.141702231265615 takeoffBefore  after  airborneTransitions 0 horizontal 53.61312264887136 rise 0.0 outgoing (-8.47, 2.35, 6.70) shortfalls 29 stalls 7 groundTicks 0 resets 1 reason A-
+[16:16:32.785] [highline.rhai] HL45 RT- (-487.04, -136.87, 76.19)
+[16:16:33.751] [highline.rhai] HL45 RT pressed
+[16:16:34.535] [highline.rhai] HL45 pull / RT- start 15.858449507607139 final 15.826991659378812 min 15.826991659378812 retracted 0.03145784822832631 peakTarget 3.3333335071802144 peakIn 2.502705716167588 takeoffBefore  after  airborneTransitions 0 horizontal 0.27099837053047043 rise 0.0 outgoing (2.94, 8.49, -2.65) shortfalls 1 stalls 0 groundTicks 0 resets 1 reason RT-
+[16:16:34.535] [highline.rhai] HL45 RT- (-497.84, -131.41, 75.63)
+[16:16:34.951] [highline.rhai] HL45 RT pressed
+[16:16:35.066] [highline.rhai] HL45 released without anchor
+[16:16:35.522] [highline.rhai] HL45 RT pressed
+[16:16:36.302] [highline.rhai] HL45 pull / A- start 15.865848149747961 final 9.106457257927739 min 9.106457257927739 retracted 6.759390891820223 peakTarget 14.44345464285615 peakIn 50.587651786614224 takeoffBefore  after  airborneTransitions 0 horizontal 4.57473997834469 rise 5.347625732421875 outgoing (-3.41, 1.21, 2.54) shortfalls 5 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:36.318] [highline.rhai] HL45 RT- (-489.19, -119.78, 71.25)
+[16:16:37.700] [highline.rhai] HL45 RT pressed
+[16:16:39.423] [highline.rhai] HL45 pull / A- start 24.176439098068993 final 15.957174308467454 min 15.957174308467454 retracted 8.219264789601539 peakTarget 16.93938368347233 peakIn 16.88489997104283 takeoffBefore  after  airborneTransitions 0 horizontal 10.52985818538199 rise 6.253498077392578 outgoing (20.42, -3.55, 1.29) shortfalls 10 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:39.464] [highline.rhai] HL45 RT- (-474.01, -117.71, 65.09)
+[16:16:40.526] [highline.rhai] HL45 RT pressed
+[16:16:41.776] [highline.rhai] HL45 pull / A- start 42.25247234495141 final 25.823614506267553 min 25.823614506267553 retracted 16.428857838683854 peakTarget 20.0 peakIn 19.85084705911518 takeoffBefore  after  airborneTransitions 0 horizontal 27.934438900854346 rise 7.672885894775391 outgoing (8.83, -34.31, 2.36) shortfalls 19 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:41.852] [highline.rhai] HL45 RT- (-443.51, -154.60, 67.51)
+[16:16:42.510] [highline.rhai] HL45 RT pressed
+[16:16:43.888] [highline.rhai] HL45 pull / A-/RT- start 29.911010759896353 final 11.168300673271506 min 11.168300673271506 retracted 18.742710086624847 peakTarget 34.64538015275244 peakIn 38.02948811194568 takeoffBefore  after  airborneTransitions 0 horizontal 25.191527293724725 rise 13.678474426269531 outgoing (-34.03, 56.61, 31.73) shortfalls 10 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[16:16:43.888] [highline.rhai] HL45 RT- (-468.02, -184.65, 82.78)
+[16:16:46.360] [highline.rhai] HL45 RT pressed
+[16:16:47.178] [highline.rhai] HL45 pull / A- start 11.060927092040679 final 10.342711554839568 min 10.342711554839568 retracted 0.718215537201111 peakTarget 11.418200251886347 peakIn 10.225678861886093 takeoffBefore  after  airborneTransitions 0 horizontal 0.5210256639649721 rise 0.866729736328125 outgoing (-2.30, -5.11, 1.55) shortfalls 2 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:47.213] [highline.rhai] HL45 RT- (-475.10, -178.40, 74.06)
+[16:16:48.467] [highline.rhai] HL45 RT pressed
+[16:16:49.432] [highline.rhai] HL45 pull / A-/RT- start 22.292673219607675 final 15.22177050128034 min 15.22177050128034 retracted 7.070902718327336 peakTarget 16.42581972142955 peakIn 16.437954667110336 takeoffBefore  after  airborneTransitions 0 horizontal 6.924330525874448 rise 6.615058898925781 outgoing (-12.41, 5.99, 16.33) shortfalls 4 stalls 0 groundTicks 0 resets 1 reason A-/RT-
+[16:16:49.432] [highline.rhai] HL45 RT- (-485.64, -181.91, 71.73)
+[16:16:50.972] [highline.rhai] HL45 RT pressed
+[16:16:51.612] [highline.rhai] HL45 pull / A- start 23.262939482331493 final 18.114686016846974 min 18.114686016846974 retracted 5.148253465484519 peakTarget 16.691275764390074 peakIn 16.48091897735524 takeoffBefore  after  airborneTransitions 0 horizontal 7.632441741380705 rise 0.6530685424804688 outgoing (-2.87, 16.34, -5.28) shortfalls 6 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:51.666] [highline.rhai] HL45 RT- (-502.12, -161.94, 81.44)
+[16:16:52.641] [highline.rhai] HL45 RT pressed
+[16:16:53.716] [highline.rhai] HL45 pull / A- start 26.8549457896054 final 14.81392950998053 min 14.81392950998053 retracted 12.041016279624868 peakTarget 17.536953388188223 peakIn 17.23415709228761 takeoffBefore  after  airborneTransitions 0 horizontal 26.901482269141905 rise 2.5379257202148438 outgoing (29.48, 31.61, 15.14) shortfalls 15 stalls 0 groundTicks 0 resets 1 reason A-
+[16:16:53.813] [highline.rhai] HL45 RT- (-486.63, -116.36, 71.82)
+[16:16:55.751] [highline.rhai] RB hand cannon 7966 from (-432.46, -74.53, 97.89) target (-473.67, -131.46, 94.09) linked false
+[16:16:56.159] [highline.rhai] RB impact cannon true at (-473.61, -131.46, 94.09)
+[16:16:56.477] [highline.rhai] RB hand cannon 7966 from (-415.77, -61.63, 96.38) target (-560.72, -263.15, 95.39) linked false
+[16:16:57.037] [highline.rhai] RB impact cannon true at (-473.64, -142.17, 95.98)
+[16:16:57.037] [highline.rhai] RB hand cannon 7966 from (-402.11, -52.51, 91.78) target (-547.49, -253.76, 91.40) linked false
+[16:16:57.625] [highline.rhai] RB impact cannon true at (-465.33, -140.10, 91.61)
+[16:16:57.666] [highline.rhai] RB hand cannon 7966 from (-388.51, -42.91, 82.81) target (-463.86, -146.97, 84.41) linked false
+[16:16:58.275] [highline.rhai] HL45 RT pressed
+[16:16:58.375] [highline.rhai] RB impact cannon true at (-463.87, -146.91, 84.41)
+[16:17:00.080] [highline.rhai] HL45 pull / A- start 163.16278862642602 final 128.00474187407204 min 128.00474187407204 retracted 35.15804675235398 peakTarget 42.0 peakIn 41.70341043807121 takeoffBefore  after  airborneTransitions 0 horizontal 42.155939158202045 rise 0.0 outgoing (-14.97, 17.29, -48.78) shortfalls 8 stalls 2 groundTicks 0 resets 1 reason A-
+[16:17:00.105] [highline.rhai] HL45 RT- (-413.95, -10.34, 13.10)
+[16:17:35.991] [highline.rhai] HL45 RT pressed

@@ -5,3 +5,7 @@
 [16:07:09.447] [highline.rhai] HL29 launch P27 seconds 0.11557240000001912 rise 1.3926706314086914 lifted true rag false
 [16:08:20.655] [highline.rhai] HL29 launch P27 seconds 0.12163840000005166 rise 1.2681808471679688 lifted true rag false
 [16:10:03.606] [highline.rhai] HL29 launch P27 seconds 0.12069609999991826 rise 1.5136845111846924 lifted true rag false
+[16:12:48.597] [highline.rhai] P29 | Procedural stances
+[16:15:22.953] [highline.rhai] HL29 launch P29 seconds 0.3543984999998884 rise -0.7689990997314453 lifted false rag true
+[16:15:36.450] [highline.rhai] HL29 launch P29 seconds 0.06674339999995027 rise 1.0456161499023438 lifted true rag true
+[16:17:36.567] [highline.rhai] HL29 launch P29 seconds 0.220132299999932 rise 1.8318839073181152 lifted true rag false

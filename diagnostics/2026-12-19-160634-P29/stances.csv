@@ -1,2 +1,7 @@
 mode,stance,samples
-P27,inactive,1449
+P27,inactive,2179
+P29,fall,559
+P29,ground,32
+P29,power,494
+P29,rise,499
+P29,swing,576
