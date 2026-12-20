@@ -5,7 +5,7 @@ const CREATE:u64=0xB5D931480F975EE7;
 const MODEL:u64=0x602e40d7731842cb; // prop_am_orn_clown_01b, MM3 x64-128 low
 #[repr(C)]
 #[derive(Default)]
-struct Holder { handle:[u64;4], owner:usize }
+struct Holder { handle:[u64;4], owner:usize, slot:u32, reason:u32 }
 unsafe extern "C" {
     fn flight_token(base:usize,size:usize,h:*mut Holder)->u32;
     fn flight_pin(base:usize,h:*mut Holder,task:u64)->i32;
@@ -13,7 +13,7 @@ unsafe extern "C" {
 }
 #[derive(Default)]
 struct Spawn {
-    holder:Holder, pending:bool, wanted:bool, failed:bool, object:[u64;2],
+    holder:Holder, pending:bool, wanted:bool, failed:bool, object:[u64;2], status:String,
 }
 static SPAWN:Mutex<Option<Box<Spawn>>>=Mutex::new(None);
 fn call(id:u64,args:&[u64])->Option<u64>{
@@ -27,10 +27,21 @@ impl Spawn {
         if self.pending && !self.failed {
             // SAFETY: the boxed holder stays at a fixed address until completion.
             match unsafe {flight_poll(image::base(),image::size(),&mut self.holder,self.object.as_mut_ptr())} {
-                0=>return,
-                1=>self.pending=false,
-                -1=>{self.pending=false;self.wanted=false;crate::log!("P31 creation rejected");},
-                _=>{self.failed=true;crate::log!("P31 carrier task fault; disabled");return;}
+                0=>{self.status.clear();return;},
+                2=>{if self.status.is_empty(){self.status="waiting for original collector".into();}return;},
+                1=>{self.pending=false;self.status.clear();},
+                n=>{
+                    self.failed=n != -1 && n != -4;
+                    self.pending=self.failed;
+                    self.wanted=false;
+                    self.status=match n {
+                        -1=>"engine returned object task error",
+                        -3=>"build changed during task",
+                        -4=>"completed task returned null entity",
+                        _=>"task handle resolution fault; restart required",
+                    }.into();
+                    crate::log!("P32 {}",self.status);return;
+                }
             }
         }
         if !self.wanted && self.object[0]!=0 {
@@ -39,28 +50,45 @@ impl Spawn {
                 Some(0)=>self.object=[0;2],
                 Some(_)=>{
                     let ptr=handle.as_mut_ptr() as u64;
-                    if call(0x42E65B68B32C7387,&[ptr]).is_some() {self.object=[0;2];}
+                    if call(0x42E65B68B32C7387,&[ptr]).is_some() && call(0xD1F0E9882BD42914,&self.object)==Some(0) {self.object=[0;2];}
+                    else if self.status.is_empty(){self.status="cleanup pending".into();crate::log!("P32 cleanup pending");}
                 }
                 _=>{}
             }
         }
     }
-    fn start(&mut self,pos:Vec3)->bool {
-        if self.pending || self.failed || self.object[0]!=0 ||
-            !(pos.x.abs()<32768. && pos.y.abs()<32768. && pos.z.abs()<2700.) {return false;}
+    fn start(&mut self,pos:Vec3)->Result<(),String> {
+        if self.failed {return Err(self.status.clone());}
+        if self.pending {return Err("previous task still draining".into());}
+        if self.object[0]!=0 {return Err("previous object still owned".into());}
+        if !(pos.x.abs()<32768. && pos.y.abs()<32768. && pos.z.abs()<2700.) {
+            return Err("invalid spawn coordinates".into());
+        }
+        self.status.clear();
         self.holder=Holder::default();
         let base=image::base();
         // SAFETY: C validates the build, both helpers and current program.
         let token=unsafe {flight_token(base,image::size(),&mut self.holder)};
-        if token==0 {crate::log!("P31 missing verified object task context");return false;}
+        if token==0 {
+            return Err(match self.holder.reason {
+                1=>"unsupported game build",2=>"pin signature mismatch",3=>"release signature mismatch",
+                4=>"no active game TLS context",5=>"invalid collector or handle stride",
+                6=>"script program unavailable",7=>"invalid program type table",
+                8=>"object task absent in current program",9=>"program metadata read fault",
+                _=>"build verification fault",
+            }.into());
+        }
         let [x,y]=pos.slots();
-        let Some(raw)=call(CREATE,&[MODEL,x,y,0,1,0,0,0,0,0,token as u64]) else {return false};
-        if raw==0{return false;}
+        // SAFETY: checked script tick, packed scalar arguments and program-local token.
+        let raw=unsafe {natives::call(CREATE,&[MODEL,x,y,0,1,0,0,0,0,0,token as u64])}
+            .map_err(|e| format!("CREATE_OBJECT {e:?}"))?[0];
+        if raw==0{return Err("CREATE_OBJECT returned null task".into());}
         // SAFETY: pin before yielding. Only flight_poll releases a completed task.
         if unsafe {flight_pin(base,&mut self.holder,raw)}==0 {
-            self.failed=true;crate::log!("P31 task pin failed");return false;
+            self.failed=true;self.status="task pin failed; restart required".into();return Err(self.status.clone());
         }
-        self.pending=true;self.wanted=true;true
+        crate::log!("P32 object requested via validated TLS slot {}",self.holder.slot);
+        self.pending=true;self.wanted=true;Ok(())
     }
 }
 pub fn service(){
@@ -68,9 +96,13 @@ pub fn service(){
     if let Some(s)=SPAWN.lock().unwrap_or_else(|e|e.into_inner()).as_mut(){s.service();}
 }
 pub fn register(engine:&mut rhai::Engine){
-    engine.register_fn("carrier_start",|p:Vec3|->bool{
-        if !tick::in_tick(){return false;}
+    engine.register_fn("carrier_start",|p:Vec3|->String{
+        if !tick::in_tick(){return "outside script tick".into();}
         SPAWN.lock().unwrap_or_else(|e|e.into_inner()).get_or_insert_with(Box::default).start(p)
+            .err().unwrap_or_default()
+    });
+    engine.register_fn("carrier_status",||->String{
+        SPAWN.lock().unwrap_or_else(|e|e.into_inner()).as_ref().map_or_else(String::new,|s|s.status.clone())
     });
     engine.register_fn("carrier_result",||->Entity{
         let s=SPAWN.lock().unwrap_or_else(|e|e.into_inner());

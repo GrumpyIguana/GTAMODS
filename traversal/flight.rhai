@@ -3,7 +3,7 @@
 fn rideMove(ped,b,h,now) {
     let from=this.ridePos;let d=diff(b.p,from);let travel=mag(d);
     if !finite(b.p) || !finite(b.v) || travel>14.0 || b.p.z< -60.0 {
-        this.retireRide("invalid step");return false;
+        this.failRide("invalid step");return false;
     }
     if travel>0.0001 {
         let axis=unit(d);
@@ -41,25 +41,32 @@ fn rideClips(now) {
     if !this.riding {state="landing";index=this.landingRow;}
     else if this.live.linked {
         if this.live.motor {state="powered";index=1;}
-        else if mag(this.live.v)<(if this.rideState=="hang" {3.5} else {2.3}) {state="hang";index=4;}
+        else if mag(this.live.v)<(if this.rideState=="hang" {3.5} else {2.3}) {state="hang";index=2;}
         else if this.live.v.z>0.9 || (this.rideState=="ascending" && this.live.v.z> -0.9) {state="ascending";index=3;}
         else {state="descending";index=2;}
     } else if now<this.rideRelease {state="release";index=3;}
+    if state!=this.rideState && this.rideState!="" && now<this.rideBlend && state!="landing" && state!="release" {state=this.rideState;}
     if state!=this.rideState {
+        this.rideBlend=now+0.22;this.rideAnimError="";
         if this.previewRows==() {this.previewRows=airIndex();}
         this.clipPed=actor;this.clipLoop=state!="landing";this.clipRate=1.0;
         this.clipAvailable=true;
         for id in ["0xF280EAF2AC80BB34","0xCDE06B4B579D5D52","0xFF64BF35D8009017","0xAC5CC2B9B89CEBAF",
                    "0xB818030E885E113A","0x2BF15FF56800C95E","0x61D7758C9D8ADFC7","0x593B6EB7211B62A3"] {
-            if !native_exists(id) {this.rideAnim=false;this.stopRideClip();notify("P31 animation binding missing");return;}
+            if !native_exists(id) {this.rideAnim=false;this.stopRideClip();this.rideAnimError="missing animation "+id;return;}
         }
         this.rideState=state;this.rideRecover=0;this.rideCheck=now+0.6;
-        this.chooseClip(index,now);
+        if !this.clipRequested || this.pick!=index {this.chooseClip(index,now);}
     }
     this.pollClip(actor,now);
+    if this.dictStatus=="Load timeout" {this.rideAnimError="dictionary timeout "+this.pick;return;}
+    if this.clipStatus=="Phase advancing" {this.rideAnimError="";}
     if this.clipSent && this.clipLoop && now>=this.rideCheck {
         this.rideCheck=now+0.6;
-        if !native_bool("0x593B6EB7211B62A3",[actor,this.dictKey,this.clipKey,3]) && now-this.clipAdvance>0.55 && this.rideRecover<2 {
+        let playing=native_bool("0x593B6EB7211B62A3",[actor,this.dictKey,this.clipKey,3]);
+        if now-this.clipAdvance>0.55 && (!playing || this.clipStatus=="No phase change" || this.clipStatus=="Ended / interrupted") {
+            if this.rideRecover>=2 {this.rideAnimError="playback stalled "+this.pick;return;}
+            this.clipChanges=0;this.clipPrev=();this.clipStatus="Retrying";
             this.rideRecover+=1;this.clipSent=false;this.clipDeadline=now+1.0;
         }
     }

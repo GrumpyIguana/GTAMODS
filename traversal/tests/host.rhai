@@ -140,12 +140,14 @@ fn native_int(name,args) {
     throw name;
 }
 fn play_air_clip(ped,d,c,speed,looping) {if ped!=1 {throw "wrong actor";}}
-fn carrier_start(p) {true}
+fn carrier_start(p) {""}
+fn carrier_status() {""}
+fn save_data(data) {true}
 fn carrier_result() {82}
 fn carrier_heading(v) {0.0}
 fn carrier_remove() {}
 fn native(name,args) {
-    if ["0x9DB903CF05D701C5","0xD742B065B5269106","0x37B27ED0E86B4B03","0xF6BAC47309907DF6","0x294E68AB82610485","0x0121BBE16337CEB2"].contains(name) {return;}
+    if ["0xF7D1A79123E63D77","0x9DB903CF05D701C5","0xD742B065B5269106","0x37B27ED0E86B4B03","0xF6BAC47309907DF6","0x294E68AB82610485","0x0121BBE16337CEB2"].contains(name) {return;}
     if name=="0x54F86920946442C7" {this.carriedMock=true;return;}
     if name=="0x4071352C9B321629" {this.carriedMock=false;return;}
     if name=="0x53E25C7ADC65CCAE" && args[0]==82 {if args[3] {throw "clear area";}this.mockRide=args[1];return;}

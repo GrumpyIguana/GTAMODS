@@ -98,8 +98,8 @@ fn start() {
     this.ready=true;
     log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
     this.readSwitch();
-    notify("P31 | F2 Carrier | Insert clips | F11 Preview | RB Solar Shot | F3 Stances  F4 Original  F5 Controlled | F4 selected");
-    log("Highline 4.4-L5-P31 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P32 | F2 animated carrier | F4 original | RT web + A reel");
+    log("Highline 4.4-L5-P32 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -618,6 +618,9 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
 }
 fn readSwitch() {
     let data=load_data();
+    if !this.rideRead {
+        this.rideRead=true;this.rideAuto=data.contains("carrierP32") && data.carrierP32==true;
+    }
     if data.contains("profileId") && data.profileId!=this.profileId {
         this.profileId=data.profileId;
         for name in ["bodyStabilization","airbornePosing","winchTuning","bodyTelemetry","customCamera","cameraSmoothing","controlledSwingPose","inputSmoothing","performanceLogging","diagnosticMode"] {
@@ -635,7 +638,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P31 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P32 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -704,6 +707,7 @@ fn travelTick(now) {
         notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
+    if key_pressed("F2") && !this.enabled {this.enabled=true;this.outside=true;this.rt=false;}
     if !this.enabled {this.clearSolar();this.rounds=[];this.webInput=false;return;}
     let poseKey=key_down("F8") || (rb && !left && key_down("PAD_RIGHT"));
     if poseKey && !this.poseHeld && now>=this.poseNext {
@@ -726,9 +730,10 @@ fn travelTick(now) {
         this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
         this.wipeQueries();this.rt=false;
     }
+    if this.previewOpen && (key_pressed("F4") || key_down("F4")) {this.closePreview();}
     this.selectControl();
-    if this.rideMode || key_pressed("F2") {
-        try {this.rideTick(ped,now);} catch (err) {log("P31 "+err);this.retireRide("native error");}
+    if this.rideMode || this.rideAuto || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
+        try {this.rideTick(ped,now);} catch (err) {this.failRide("native error "+err);}
     }
     let trigger=key_down("PAD_RT");
     let held=trigger || key_down("SPACE");
@@ -896,7 +901,7 @@ fn travelTick(now) {
                     if this.project {
                         let xy=screen(hit.p);if xy!=() {bracket(xy[0],xy[1]);}
                     }
-                    if held && sampled && !this.rideBlocked {this.latch(ped,pos,hit,now);}
+                    if held && sampled && (!this.rideMode || this.rideVerified) && !this.rideBlocked {this.latch(ped,pos,hit,now);}
                 }
             }
         }

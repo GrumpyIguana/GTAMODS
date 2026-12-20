@@ -26,9 +26,10 @@ fn tick() {
     if this.rideMode {
         if !this.enabled || this.actor==() {this.retireRide("inactive");}
         else if this.rideAnim {
-            try {this.rideClips(startTime);} catch (err) {this.stopRideClip();this.rideAnim=false;log("P31 clip error "+err);}
+            try {this.rideClips(startTime);} catch (err) {this.stopRideClip();this.rideAnim=false;this.rideAnimError="clip error "+err;log("P32 "+this.rideAnimError);}
         }
     }
+    if this.rideHud {this.rideDisplay(startTime);}
     if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
     // Sample the free hand after this frame's web grip has been selected.
     if this.previewOpen || key_pressed("F11") {this.previewTick(startTime);}

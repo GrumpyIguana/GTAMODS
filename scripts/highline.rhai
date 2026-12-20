@@ -1,4 +1,4 @@
-// Highline 4.4-L5-P31 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P32 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
 // Highline 4.4-L5-P31 locking winch. SI units, +Z up.
@@ -1179,18 +1179,21 @@ fn tickGuard(){
 }
 
 // ---- carrier.rhai ----
-// P31. Only the owned async result may be hidden, frozen or positioned.
+// P32. Only the owned async result may be hidden, frozen or positioned.
 fn initRide() {
+    this.rideReason="";this.rideNote="";this.rideSpeed=0.0;this.rideSample=();this.rideSampleAt=0.0;
+    this.rideAuto=false;this.rideRead=false;this.rideHud=false;this.rideVerified=false;
+    this.rideReport="";this.rideReportAt=0.0;this.rideAnimError="";
     this.rideBlocked=false;this.platform=();this.ridePed=();this.rideMode=false;this.riding=false;
     this.rideModel=6930548170662888139;this.rideStage="off";this.rideAnim=false;
-    this.rideState="";this.rideUntil=0.0;this.rideRecover=0;this.rideFail=0;
+    this.rideState="";this.rideBlend=0.0;this.rideUntil=0.0;this.rideRecover=0;this.rideFail=0;
     this.landingRow=22;this.rideLanding=0.0;this.rideProbe=0.0;this.rideTravel=0.0;
 }
 fn dropRide(reason) {
     if this.rideMode || this.platform!=() {
-        try {carrier_remove();} catch {log("P31 remove failed");}
+        try {carrier_remove();} catch {log("P32 remove failed");}
         try {native("0xD742B065B5269106",[this.rideModel]);} catch {}
-        log("P31 "+reason);
+        log("P32 "+reason);
     }
     this.platform=();this.rideMode=false;this.rideStage="off";
 }
@@ -1217,7 +1220,7 @@ fn dismount(reason) {
         }
     }
     this.endOrbit();this.incoming=v;this.lastPos=();
-    log("P31 handoff "+reason+" travel "+this.rideTravel+" v "+v);
+    log("P32 handoff "+reason+" travel "+this.rideTravel+" v "+v);
 }
 fn retireRide(reason) {
     if this.riding {
@@ -1226,64 +1229,93 @@ fn retireRide(reason) {
     }
     this.stopRideClip();this.dropRide(reason);
 }
+fn rememberRide(value) {
+    let data=load_data();
+    if data.contains("carrierP32") && data.carrierP32==value {return;}
+    data.carrierP32=value;
+    if !save_data(data) {notify("P32 preference save failed");}
+}
+fn failRide(why) {
+    this.retireRide(why);this.rideReason=why;this.rideStage="failed";this.rideHud=true;
+    notify("P32 FAILED | "+why+" | F2 retry / F4 original");
+    log("P32 FAILED "+why);
+}
 fn startRideMode(ped,now) {
-    if this.live.linked || this.experimental || this.stances || this.previewOpen {
-        notify("P31 | Leave preview and select F4 while detached");return;
-    }
-    if !localSession(ped) || !this.canBrace {notify("P31 | Offline on foot only");return;}
-    for id in ["0xB5D931480F975EE7","0x42E65B68B32C7387","0xF848F103C6D37271","0x9DB903CF05D701C5",
+    this.rideAuto=false;this.rideHud=true;
+    this.rideReason="";this.rideNote="";this.rideAnimError="";this.rideSample=();this.rideVerified=false;
+    if !localSession(ped) {this.failRide("offline on foot only");return;}
+    if !this.canBrace {this.failRide("ragdoll control missing");return;}
+    if this.previewOpen {this.closePreview();}
+    if this.live.linked {this.restore(true);this.rideBlocked=true;}
+    this.resetControl();this.resetStance();this.stances=false;this.experimental=false;this.modeEdge=false;
+    for id in ["0xF7D1A79123E63D77","0xB5D931480F975EE7","0x42E65B68B32C7387","0xF848F103C6D37271","0x9DB903CF05D701C5",
         "0x622A2E49ED7C4747","0xD742B065B5269106","0x294E68AB82610485","0x53E25C7ADC65CCAE",
         "0x0121BBE16337CEB2","0x54F86920946442C7","0x4071352C9B321629","0xF6BAC47309907DF6",
         "0x37B27ED0E86B4B03","0xF0BA562555D0522C","0x805BFB3500369134","0x40A63F48119529C5",
         "0x6B68FAC1EAB5C3AD","0x5C8A0210F5D85AB9","0x5CE1AA79C886F927"] {
-        if !native_exists(id) {notify("P31 missing "+id);return;}
+        if !native_exists(id) {this.failRide("missing "+id);return;}
     }
-    if !native_bool("0xF848F103C6D37271",[this.rideModel]) {notify("P31 | Model unavailable");return;}
-    this.rideAnim=false;this.rideMode=true;this.rideStage="loading";this.rideUntil=now+15.0;
-    native("0x9DB903CF05D701C5",[this.rideModel,false]);
+    if !native_bool("0xF848F103C6D37271",[this.rideModel]) {this.failRide("model unavailable");return;}
+    this.rideAnim=true;this.rideMode=true;this.rideStage="loading";this.rideUntil=now+20.0;
+    this.rideRequest=now;this.rideRetry=0;
+    notify("P32 | Loading carrier and animation");
 }
 fn rideTick(ped,now) {
     if this.modeKeys!=0 || key_pressed("F11") {
         if this.rideMode {this.retireRide("mode changed");}
+        this.rideAuto=false;this.rideStage="off";this.rideReason="";this.rideAnimError="";
+        if this.rideHud {this.rememberRide(false);this.rideHud=false;}
         return;
     }
-    if key_pressed("F2") {
-        if this.rideMode {this.retireRide("off");notify("F4 | Original");return;}
-        this.startRideMode(ped,now);
-    }
+    if !this.rideMode && (key_pressed("F2") || this.rideAuto) {this.startRideMode(ped,now);}
     if !this.rideMode {return;}
-    if !localSession(ped) {this.retireRide("offline only");return;}
-    if key_pressed("INSERT") {
-        this.rideAnim=!this.rideAnim;
-        if !this.rideAnim {this.stopRideClip();}
-    }
+    if !localSession(ped) {this.failRide("offline session ended");return;}
     if this.rideStage!="ready" && now>this.rideUntil {
-        this.retireRide("timeout");notify("P31 timeout | F4");return;
+        this.failRide(this.rideStage+" timeout "+this.rideNote);return;
     }
-    if this.rideStage=="loading" && native_bool("0x622A2E49ED7C4747",[this.rideModel]) {
+    if this.rideStage=="loading" && now>=this.rideRequest {
+        this.rideRequest=now+0.25;
+        native("0x9DB903CF05D701C5",[this.rideModel,false]);
+        if !native_bool("0x622A2E49ED7C4747",[this.rideModel]) {this.rideNote="model streaming";return;}
         let below=diff(native_vec3("GET_ENTITY_COORDS",[ped,false]),vec3(0.0,0.0,7.0));
-        if !finite(below) || !carrier_start(below) {
-            this.retireRide("spawn rejected");notify("P31 spawn unavailable | F4");return;
+        if !finite(below) {this.failRide("nonfinite spawn point");return;}
+        let reason=carrier_start(below);
+        if reason!="" {
+            if ["no active game TLS context","script program unavailable","previous task still draining","previous object still owned"].contains(reason) && this.rideRetry<6 {
+                this.rideRetry+=1;this.rideNote=reason;return;
+            }
+            this.failRide(reason);return;
         }
-        this.rideStage="creating";
+        this.rideStage="creating";this.rideNote="awaiting object task";this.rideUntil=now+12.0;
+        log("P32 requested at "+below);
     }
     if this.rideStage=="creating" {
+        let status=carrier_status();
+        if status=="waiting for original collector" {this.rideNote=status;return;}
+        if status!="" {this.failRide(status);return;}
         let obj=carrier_result();
-        if obj.valid && native_bool("0xD1F0E9882BD42914",[obj]) && native_bool("0x5C8A0210F5D85AB9",[obj]) {
+        if obj.valid {
+            if !native_bool("0xD1F0E9882BD42914",[obj]) {this.rideNote="entity not registered";return;}
+            if !native_bool("0x5C8A0210F5D85AB9",[obj]) {this.failRide("task returned non-object");return;}
             this.platform=obj;
+            native("0xF7D1A79123E63D77",[obj,true,true]);
             native("0x37B27ED0E86B4B03",[obj,false]);
             native("0xF6BAC47309907DF6",[obj,false,false,false]);
             native("0x294E68AB82610485",[this.platform,true]);
-            this.rideStage="ready";notify("P31 carrier ready | RT + A");
+            this.rideStage="ready";this.rideNote="";
         }
     }
-    if this.rideStage=="ready" && (!native_bool("0xD1F0E9882BD42914",[this.platform]) ||
-       native_bool("0x805BFB3500369134",[this.platform]) || !native_bool("0xF0BA562555D0522C",[this.platform])) {
-        this.retireRide("object lost");notify("P31 carrier lost | F4");return;
+    if this.rideStage=="ready" {
+        if !native_bool("0xD1F0E9882BD42914",[this.platform]) {this.failRide("carrier destroyed");return;}
+        if native_bool("0x805BFB3500369134",[this.platform]) {this.failRide("carrier still visible");return;}
+        if !native_bool("0xF0BA562555D0522C",[this.platform]) {this.failRide("carrier collision active");return;}
+        if !this.rideVerified {
+            this.rideVerified=true;this.rememberRide(true);notify("P32 READY | RT web + A reel");
+        }
     }
     if this.riding {
         if ped!=this.ridePed || !native_bool("0x6B68FAC1EAB5C3AD",[ped,this.platform]) {
-            this.retireRide("attachment lost");return;
+            this.failRide("attachment lost");return;
         }
         let measured=native_vec3("GET_ENTITY_COORDS",[ped,false]);
         let actual=native_vec3("GET_ENTITY_COORDS",[this.platform,false]);
@@ -1291,15 +1323,34 @@ fn rideTick(ped,now) {
         let rag=native_bool("0xA7E3A4AAB81B1688",[ped]);
         if rag || !finite(actual) || !finite(measured) || error>1.5 || mag(diff(actual,this.ridePos))>0.75 {
             this.rideFail+=1;
-            if this.rideFail>=3 {this.retireRide("tracking rejected");notify("P31 tracking failed | F4");return;}
+            if this.rideFail>=3 {this.failRide(if rag {"native ragdoll"} else if !finite(actual) || !finite(measured) {"invalid position"} else if error>1.5 {"player tracking error"} else {"carrier position rejected"});return;}
         } else {this.rideFail=0;}
-        if now>=this.rideProbe {
-            this.rideTravel=mag(diff(measured,this.rideOrigin));
-            log("P31 measured "+measured+" predicted "+this.ridePos+" error "+error+" rag "+rag+" clip "+this.rideState+" v "+this.live.v);
-            this.rideProbe=now+0.6;
-        }
+        this.rideTravel=mag(diff(measured,this.rideOrigin));
     }
-    draw_text("F2 carrier "+this.rideStage+" | Insert clips "+this.rideAnim+" "+this.rideState,0.032,0.79,#{size:16});
+}
+fn rideDisplay(now) {
+    if !this.rideHud || !this.enabled || this.actor==() {return;}
+    let p=native_vec3("GET_ENTITY_COORDS",[this.actor,false]);
+    if this.rideSample==() || now-this.rideSampleAt>=0.12 {
+        let dt=now-this.rideSampleAt;
+        this.rideSpeed=if this.rideSample!=() && dt>0.0 && dt<0.5 {mag(diff(p,this.rideSample))/dt} else {0.0};
+        this.rideSample=p;this.rideSampleAt=now;
+    }
+    let stage=if this.riding {"ATTACHED"} else if this.rideStage=="creating" {"LOADING"} else {this.rideStage.to_upper()};
+    let anim=if this.rideAnimError!="" {"FAILED"} else if this.rideState!="" && this.clipSent && this.clipStatus=="Phase advancing" {"ACTIVE"} else {"INACTIVE"};
+    let pose=if this.rideState=="" {"-"} else {this.rideState};
+    let rag=if native_bool("0xA7E3A4AAB81B1688",[this.actor]) {"YES"} else {"NO"};
+    let why=if this.rideReason!="" {this.rideReason} else if this.rideAnimError!="" {this.rideAnimError} else {"-"};
+    let speed=(this.rideSpeed*10.0).round()/10.0;
+    let line="CARRIER: "+stage+"  ANIMATION: "+anim+"  RAGDOLL: "+rag;
+    draw_text(line,0.032,0.74,#{size:15});
+    draw_text("POSE: "+pose+"  ACTUAL: "+speed+" m/s  "+this.rideNote,0.032,0.765,#{size:15});
+    draw_text("FAILURE: "+why,0.032,0.79,#{size:15});
+    let tag=line+" "+pose+" "+why+" "+this.rideNote;
+    if tag!=this.rideReport || (this.riding && now>=this.rideReportAt) {
+        log("P32 "+tag+" m/s "+speed+" at "+p+" solver "+this.live.v);
+        this.rideReport=tag;this.rideReportAt=now+0.75;
+    }
 }
 fn ridePlace(p,v,h) {
     let yaw=this.rideYaw;
@@ -1317,22 +1368,24 @@ fn ridePlace(p,v,h) {
 }
 fn rideTake(ped) {
     if this.riding {return true;}
-    if !this.rideMode || this.rideStage!="ready" || this.actualRag || native_bool("0x40A63F48119529C5",[ped]) {return false;}
+    if !this.rideMode || this.rideStage!="ready" {return false;}
+    if this.actualRag {this.failRide("already ragdolling; retry standing");return false;}
+    if native_bool("0x40A63F48119529C5",[ped]) {this.failRide("player already attached");return false;}
     this.stopRideClip();
     let p=this.live.p;
     this.rideYaw=carrier_heading(this.dir);this.rideTilt=0.0;
     this.ridePlace(p,this.live.v,0.0);
     this.rideVisible=native_bool("0x805BFB3500369134",[ped]);
     this.rideCollision=!native_bool("0xF0BA562555D0522C",[ped]);
-    if !this.rideVisible || !this.rideCollision {return false;}
+    if !this.rideVisible || !this.rideCollision {this.failRide("player hidden or noncolliding");return false;}
     this.ridePed=ped;this.riding=true;this.rideOrigin=p;this.rideProbe=0.0;this.rideFail=0;
     this.rideTravel=0.0;this.rideRelease= -1.0;
     native("0xA95AB1D54ED7C88F",[ped,false]);
     native("0x54F86920946442C7",[ped,this.platform,-1,zero(),zero(),false,false,false,false,2]);
     if !native_bool("0x6B68FAC1EAB5C3AD",[ped,this.platform]) {
-        this.dismount("attach failed");this.dropRide("F4 fallback");return false;
+        this.dismount("attach failed");this.failRide("attachment rejected");return false;
     }
-    log("P31 attached "+p);true
+    log("P32 attached "+p);true
 }
 
 // ---- flight.rhai ----
@@ -1341,7 +1394,7 @@ fn rideTake(ped) {
 fn rideMove(ped,b,h,now) {
     let from=this.ridePos;let d=diff(b.p,from);let travel=mag(d);
     if !finite(b.p) || !finite(b.v) || travel>14.0 || b.p.z< -60.0 {
-        this.retireRide("invalid step");return false;
+        this.failRide("invalid step");return false;
     }
     if travel>0.0001 {
         let axis=unit(d);
@@ -1379,25 +1432,32 @@ fn rideClips(now) {
     if !this.riding {state="landing";index=this.landingRow;}
     else if this.live.linked {
         if this.live.motor {state="powered";index=1;}
-        else if mag(this.live.v)<(if this.rideState=="hang" {3.5} else {2.3}) {state="hang";index=4;}
+        else if mag(this.live.v)<(if this.rideState=="hang" {3.5} else {2.3}) {state="hang";index=2;}
         else if this.live.v.z>0.9 || (this.rideState=="ascending" && this.live.v.z> -0.9) {state="ascending";index=3;}
         else {state="descending";index=2;}
     } else if now<this.rideRelease {state="release";index=3;}
+    if state!=this.rideState && this.rideState!="" && now<this.rideBlend && state!="landing" && state!="release" {state=this.rideState;}
     if state!=this.rideState {
+        this.rideBlend=now+0.22;this.rideAnimError="";
         if this.previewRows==() {this.previewRows=airIndex();}
         this.clipPed=actor;this.clipLoop=state!="landing";this.clipRate=1.0;
         this.clipAvailable=true;
         for id in ["0xF280EAF2AC80BB34","0xCDE06B4B579D5D52","0xFF64BF35D8009017","0xAC5CC2B9B89CEBAF",
                    "0xB818030E885E113A","0x2BF15FF56800C95E","0x61D7758C9D8ADFC7","0x593B6EB7211B62A3"] {
-            if !native_exists(id) {this.rideAnim=false;this.stopRideClip();notify("P31 animation binding missing");return;}
+            if !native_exists(id) {this.rideAnim=false;this.stopRideClip();this.rideAnimError="missing animation "+id;return;}
         }
         this.rideState=state;this.rideRecover=0;this.rideCheck=now+0.6;
-        this.chooseClip(index,now);
+        if !this.clipRequested || this.pick!=index {this.chooseClip(index,now);}
     }
     this.pollClip(actor,now);
+    if this.dictStatus=="Load timeout" {this.rideAnimError="dictionary timeout "+this.pick;return;}
+    if this.clipStatus=="Phase advancing" {this.rideAnimError="";}
     if this.clipSent && this.clipLoop && now>=this.rideCheck {
         this.rideCheck=now+0.6;
-        if !native_bool("0x593B6EB7211B62A3",[actor,this.dictKey,this.clipKey,3]) && now-this.clipAdvance>0.55 && this.rideRecover<2 {
+        let playing=native_bool("0x593B6EB7211B62A3",[actor,this.dictKey,this.clipKey,3]);
+        if now-this.clipAdvance>0.55 && (!playing || this.clipStatus=="No phase change" || this.clipStatus=="Ended / interrupted") {
+            if this.rideRecover>=2 {this.rideAnimError="playback stalled "+this.pick;return;}
+            this.clipChanges=0;this.clipPrev=();this.clipStatus="Retrying";
             this.rideRecover+=1;this.clipSent=false;this.clipDeadline=now+1.0;
         }
     }
@@ -2616,9 +2676,10 @@ fn tick() {
     if this.rideMode {
         if !this.enabled || this.actor==() {this.retireRide("inactive");}
         else if this.rideAnim {
-            try {this.rideClips(startTime);} catch (err) {this.stopRideClip();this.rideAnim=false;log("P31 clip error "+err);}
+            try {this.rideClips(startTime);} catch (err) {this.stopRideClip();this.rideAnim=false;this.rideAnimError="clip error "+err;log("P32 "+this.rideAnimError);}
         }
     }
+    if this.rideHud {this.rideDisplay(startTime);}
     if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
     // Sample the free hand after this frame's web grip has been selected.
     if this.previewOpen || key_pressed("F11") {this.previewTick(startTime);}
@@ -2737,8 +2798,8 @@ fn start() {
     this.ready=true;
     log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
     this.readSwitch();
-    notify("P31 | F2 Carrier | Insert clips | F11 Preview | RB Solar Shot | F3 Stances  F4 Original  F5 Controlled | F4 selected");
-    log("Highline 4.4-L5-P31 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P32 | F2 animated carrier | F4 original | RT web + A reel");
+    log("Highline 4.4-L5-P32 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -3257,6 +3318,9 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
 }
 fn readSwitch() {
     let data=load_data();
+    if !this.rideRead {
+        this.rideRead=true;this.rideAuto=data.contains("carrierP32") && data.carrierP32==true;
+    }
     if data.contains("profileId") && data.profileId!=this.profileId {
         this.profileId=data.profileId;
         for name in ["bodyStabilization","airbornePosing","winchTuning","bodyTelemetry","customCamera","cameraSmoothing","controlledSwingPose","inputSmoothing","performanceLogging","diagnosticMode"] {
@@ -3274,7 +3338,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P31 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P32 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -3343,6 +3407,7 @@ fn travelTick(now) {
         notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
+    if key_pressed("F2") && !this.enabled {this.enabled=true;this.outside=true;this.rt=false;}
     if !this.enabled {this.clearSolar();this.rounds=[];this.webInput=false;return;}
     let poseKey=key_down("F8") || (rb && !left && key_down("PAD_RIGHT"));
     if poseKey && !this.poseHeld && now>=this.poseNext {
@@ -3365,9 +3430,10 @@ fn travelTick(now) {
         this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
         this.wipeQueries();this.rt=false;
     }
+    if this.previewOpen && (key_pressed("F4") || key_down("F4")) {this.closePreview();}
     this.selectControl();
-    if this.rideMode || key_pressed("F2") {
-        try {this.rideTick(ped,now);} catch (err) {log("P31 "+err);this.retireRide("native error");}
+    if this.rideMode || this.rideAuto || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
+        try {this.rideTick(ped,now);} catch (err) {this.failRide("native error "+err);}
     }
     let trigger=key_down("PAD_RT");
     let held=trigger || key_down("SPACE");
@@ -3535,7 +3601,7 @@ fn travelTick(now) {
                     if this.project {
                         let xy=screen(hit.p);if xy!=() {bracket(xy[0],xy[1]);}
                     }
-                    if held && sampled && !this.rideBlocked {this.latch(ped,pos,hit,now);}
+                    if held && sampled && (!this.rideMode || this.rideVerified) && !this.rideBlocked {this.latch(ped,pos,hit,now);}
                 }
             }
         }
