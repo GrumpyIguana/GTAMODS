@@ -96,7 +96,8 @@ fn start() {
         return;
     }
     log!("ready");
-    overlay::notify(format!("RhaiHook {VERSION} ready"));
+    log!("Highline P34.2 skin renderer ready");
+    overlay::notify(format!("RhaiHook {VERSION} | P34.2 hands"));
 }
 
 /// The DLL's entry point.

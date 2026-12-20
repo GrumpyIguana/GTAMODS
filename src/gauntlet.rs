@@ -3,7 +3,7 @@
 use super::Bounds;
 use std::{cell::RefCell,ops::{Add,Sub,Mul},f32::consts::TAU};
 
-pub(super) struct Hand(pub [f32;10],pub f32,pub f32);
+pub(super) struct Hand(pub [f32;10],pub f32,pub f32,pub [f32;2]);
 #[derive(Clone,Copy,Default)]
 struct V(f32,f32,f32);
 impl Add for V{type Output=V;fn add(self,b:V)->V{V(self.0+b.0,self.1+b.1,self.2+b.2)}}
@@ -20,9 +20,41 @@ const NAIL:V=V(227.,164.,146.);
 const CLOTH:V=V(33.,39.,48.);
 const STRAP:V=V(21.,23.,26.);
 #[derive(Clone,Copy,Default)]
-struct Vertex{p:V,c:V}
+struct Vertex{p:V,c:V,uv:V,response:V}
+#[derive(Clone,Copy,Default)]
+struct Pixel{z:f32,c:V}
 #[derive(Default)]
-struct Tile{w:usize,h:usize,pixels:Vec<Vertex>}
+struct Tile{w:usize,h:usize,pixels:Vec<Pixel>}
+// Pixel layout: color RGB, tangent normal XY, roughness, AO and fabric.
+// The complete tile is part of the DLL; no disk reads during rendering.
+const MAP:&[u8;524288]=include_bytes!("../assets/skin002/skin.tile");
+#[inline(always)]
+fn texel(x:i32,y:i32)->&'static [u8] {
+ let i=(((y&255)*256+(x&255))*8) as usize;
+ &MAP[i..i+8]
+}
+#[inline(always)]
+fn shade(c:V,uv:V,response:V)->V {
+ if uv.2==0. {return c;}
+ let x=uv.0+4096.;let y=uv.1+4096.;
+ let i=x as i32;let j=y as i32;
+ let a=texel(i,j);let b=texel(i+1,j);let d=texel(i,j+1);let e=texel(i+1,j+1);
+ let fx=x-i as f32;let fy=y-j as f32;
+ let sample=|ch:usize|{
+  let top=a[ch] as f32+fx*(b[ch] as f32-a[ch] as f32);
+  let bot=d[ch] as f32+fx*(e[ch] as f32-d[ch] as f32);
+  top+fy*(bot-top)
+ };
+ if uv.2<0. {return c*(1.+(sample(7)-128.)*0.008);}
+ let normal=(sample(3)-127.)*response.0+(sample(4)-127.)*response.1;
+ let rough=sample(5)/255.;
+ let spec=response.2*(1.-rough)*(1.-rough);
+ let light=(sample(6)/255.)*(1.+normal*0.0045);
+ // Preserve the diffuse hue but reduce strong yellow patches at hand scale.
+ let albedo=V(sample(0)-199.,sample(1)-154.,sample(2)-122.);
+ let tint=albedo*0.36+V(1.,1.,1.)*(albedo.0*0.38);
+ V(c.0*(1.+tint.0/199.),c.1*(1.+tint.1/154.),c.2*(1.+tint.2/122.))*light+V(spec,spec,spec)
+}
 thread_local!{static TILE:RefCell<Tile>=RefCell::new(Tile::default());}
 impl Tile {
  fn triangle(&mut self,a:Vertex,b:Vertex,c:Vertex){
@@ -34,6 +66,7 @@ impl Tile {
   let top=y.min(b.p.1).min(c.p.1).max(0.) as usize;
   let right=(x.max(b.p.0).max(c.p.0).ceil() as usize).min(self.w);
   let bottom=(y.max(b.p.1).max(c.p.1).ceil() as usize).min(self.h);
+  if left>=right || top>=bottom{return;}
   let du=f.1/det;let dv= -e.1/det;
   for j in top..bottom {
    let dy=j as f32+0.5-y;
@@ -43,9 +76,10 @@ impl Tile {
     if u>=-0.0001 && v>=-0.0001 && u+v<=1.0001 {
      let z=a.p.2+u*e.2+v*f.2;
      let pix=&mut self.pixels[j*self.w+i];
-     if z>pix.p.2 {
-      pix.p.2=z;
-      pix.c=a.c+(b.c-a.c)*u+(c.c-a.c)*v;
+     if z>pix.z {
+      pix.z=z;
+      let bary=|x:V,y:V,z:V|x+(y-x)*u+(z-x)*v;
+      pix.c=shade(bary(a.c,b.c,c.c),bary(a.uv,b.uv,c.uv),bary(a.response,b.response,c.response));
      }
     }
     u+=du;v+=dv;
@@ -53,7 +87,7 @@ impl Tile {
   }
  }
 }
-struct Rig<'a>{tile:&'a mut Tile,origin:V,k:f32,side:f32,s:f32,c:f32,heat:f32}
+struct Rig<'a>{tile:&'a mut Tile,origin:V,k:f32,side:f32,s:f32,c:f32,heat:f32,light:V,day:f32,wet:f32}
 const N:usize=24;
 type Ring=[Vertex;N];
 impl Rig<'_>{
@@ -62,19 +96,31 @@ impl Rig<'_>{
   let screen=V(self.origin.0+self.side*k*(p.0*self.c+p.1*self.s),
                self.origin.1+k*(p.1*self.c-p.0*self.s),p.2);
   let n=n.unit();
-  let light=n.dot(V(-0.52,-0.46,0.72)).max(0.);
+  let ndl=n.dot(self.light);
+  let wrapped=((ndl+0.39)/1.39).clamp(0.,1.);
+  let skin=tint.0>90.;
+  let half=(self.light+V(0.,0.,1.)).unit();
+  let shine=n.dot(half).max(0.).powi(12);
   let rim=(1.-n.2.abs()).powi(3);
-  let sheen=n.dot(V(-0.28,-0.24,0.93)).max(0.).powi(24);
+  let scatter=if skin {(1.-wrapped)*0.8+rim*0.44}else{0.};
   let fire=self.heat*((120.-p.1)/180.).clamp(0.,1.)*(1.-0.45*n.1);
-  let rgb=tint*(0.51+0.62*light)+V(9.,13.,19.)*(rim+0.35)
-       +V(24.,22.,20.)*sheen+V(121.,47.,8.)*fire;
-  Vertex{p:screen,c:rgb}
+  let key=0.29+0.80*wrapped;
+  let sun=V(0.54+0.46*self.day,0.64+0.36*self.day,0.86+0.14*self.day);
+  let base=V(tint.0*sun.0,tint.1*sun.1,tint.2*sun.2)*key;
+  let rgb=base+V(32.,6.,3.)*scatter+V(12.,18.,27.)*(rim+0.23)
+       +V(126.,49.,10.)*fire;
+  let tangent=self.light-n*ndl;
+  Vertex{p:screen,c:rgb,uv:V(p.0,p.1,0.),response:V(tangent.0,tangent.1,shine*(128.+65.*self.wet))}
  }
- fn bridge(&mut self,a:&Ring,b:&Ring){
+ fn bridge(&mut self,a:&Ring,b:&Ring,orientation:f32){
   for j in 0..N {
    let next=(j+1)%N;
-   self.tile.triangle(a[j],a[next],b[j]);
-   self.tile.triangle(b[j],a[next],b[next]);
+   let front=|p:V,q:V,r:V|{
+    let u=q-p;let v=r-p;
+    (u.0*v.1-u.1*v.0)*self.side*orientation>0.
+   };
+   if front(a[j].p,a[next].p,b[j].p){self.tile.triangle(a[j],a[next],b[j]);}
+   if front(b[j].p,a[next].p,b[next].p){self.tile.triangle(b[j],a[next],b[next]);}
   }
  }
  // A skin cross-section in a bone's local frame.
@@ -86,9 +132,27 @@ impl Rig<'_>{
  }
  fn limb(&mut self,rows:&[(f32,f32,f32,f32,f32,V)]){
   let mut prev=None;
-  for &(x,y,z,w,d,tint) in rows {
-   let r=self.section(V(x,y,z),V(1.,0.,0.),V(0.,0.,1.),w,d,tint);
-   if let Some(a)=prev {self.bridge(&a,&r);}
+  for (idx,&(x,y,z,w,d,tint)) in rows.iter().enumerate() {
+   let mut r=self.section(V(x,y,z),V(1.,0.,0.),V(0.,0.,1.),w,d,tint);
+   let fabric=y>=213. || tint.0<80.;
+   // Rest widths, never the pumped muscle radius. Put the wrap on the underside.
+   let rest=if y>210. {76.}else{34.+(y-32.).clamp(0.,168.)*0.155};
+   let back=rows[idx.saturating_sub(1)];
+   let front=rows[(idx+1).min(rows.len()-1)];
+   let slope=((front.4-back.4)/(front.1-back.1).abs().max(1.)).clamp(-0.8,0.8);
+   for (j,q) in r.iter_mut().enumerate(){
+    let arc=((j+N/4)%N) as f32*(TAU/N as f32)-std::f32::consts::PI;
+    let scale=if fabric {0.94}else{1.18};
+    q.uv=V(-arc*rest*scale,y*scale,if fabric {-1.}else{1.});
+    let (sin,cos)=arc.sin_cos();
+    q.response.0=self.light.dot(V(cos,0.,sin));
+    q.response.1=self.light.1;
+    let cast=if fabric || y<0. {1.}else{
+      1.-0.27*((18.-y).min(0.)*0.13).exp()-0.23*((y-211.).min(0.)*0.08).exp()
+    };
+    q.c=q.c*((1.+slope*0.24)*cast);
+   }
+   if let Some(a)=prev {self.bridge(&a,&r,-1.);}
    prev=Some(r);
   }
  }
@@ -102,23 +166,55 @@ impl Rig<'_>{
  fn finger(&mut self,base:V,yaw:f32,angles:[f32;3],lengths:[f32;3],radius:f32,palm:bool){
   let (s,c)=yaw.sin_cos();
   let u=V(c,s,0.);
+  // Soft tissue at the metacarpal closes the space beneath each finger root.
+  // This follows the existing joint, without adding any rotation to the rig.
+  let mut pad=None;
+  for t in [-1f32,-0.78,-0.42,0.,0.48,0.82,1.]{
+   let size=(1.-t*t).max(0.).sqrt()*radius;
+   let mut r=self.section(base+V(0.,t*radius*1.22,-radius*0.33),V(1.,0.,0.),V(0.,0.,1.),size*1.06,size*0.98,SKIN*0.94);
+   for (j,q) in r.iter_mut().enumerate(){
+    q.uv=V((base.0+size*(TAU*j as f32/N as f32).cos())*1.18,(base.1+t*radius*1.22)*1.18,1.);
+   }
+   if let Some(old)=pad {self.bridge(&old,&r,-1.);}
+   pad=Some(r);
+  }
   let mut origin=base;
+  let rest_radius=radius;
+  let mut distance=0.;
+  let light=self.light;
+  let skin_uv=|ring:&mut Ring,len:f32,axis:V,dorsal:V,grip:f32|{
+   for (j,q) in ring.iter_mut().enumerate(){
+    let arc=((j+N/4)%N) as f32*(TAU/N as f32)-std::f32::consts::PI;
+    let (s,c)=arc.sin_cos();
+    q.uv=V((base.0-arc*rest_radius)*1.18,(base.1-len)*1.18,1.);
+    let du=u*c+dorsal*s;
+    q.response.0=light.dot(du);
+    q.response.1= -light.dot(axis);
+    // Adjacent fingers occlude their facing edges more as the grip closes.
+    let inner=(base.0<30. && s<0.) || (base.0> -30. && s>0.);
+    if inner {q.c=q.c*(1.-(0.09+0.22*grip)*s.abs().powi(4));}
+   }
+  };
   let mut prev=None;
   // The skin at each joint follows both neighboring phalanges.
   for joint in 0..3 {
    let angle=angles[joint];
    let (a,b)=angle.sin_cos();
    let axis=V(s*b,-c*b,-a);
-   let dorsal=V(s*(-a),c*a,b);
+   // Orthogonal skin frame around the existing bone. The old frame
+   // collapsed the skin across the knuckle near a 45-degree curl.
+   let dorsal=V(s*a,-c*a,b);
    let len=lengths[joint];
-   let radius=radius*[1.,0.89,0.79][joint];
+   let radius=radius*[1.,0.925,0.82][joint];
    for (t,scale,tone) in [(0.,1.06,0.96),(0.11,1.045,1.03),(0.19,0.992,0.95),
                         (0.24,0.98,1.),(0.52,0.94,1.),(0.83,0.95,0.98),(1.,0.99,0.96)] {
     let bend=if joint>0 && t<0.24 {(angles[joint-1]-angle)*(0.5f32-t*2.).max(0.)}else{0.};
-    let normal=dorsal*bend.cos()-axis*bend.sin();
-    let ring=self.section(origin+axis*(t*len),u,normal,radius*scale,radius*scale*0.91,
-                            SKIN.mix(PINK,if t<0.24 {0.72}else{0.23})*tone);
-    if let Some(old)=prev {self.bridge(&old,&ring);}
+    let next=if joint<2 {(angles[joint+1]-angle)*((t-0.72)*1.7857).max(0.)}else{0.};
+    let normal=dorsal*(bend+next).cos()+axis*(bend+next).sin();
+    let mut ring=self.section(origin+axis*(t*len),u,normal,radius*scale,radius*scale*0.91,
+                            SKIN.mix(PINK,if t<0.24 {0.72}else{0.26})*tone);
+    skin_uv(&mut ring,distance+t*len,axis,normal,(angles[0]*0.88).clamp(0.,1.));
+    if let Some(old)=prev {self.bridge(&old,&ring,1.);}
     prev=Some(ring);
    }
    if joint>0 {
@@ -129,22 +225,32 @@ impl Rig<'_>{
    }
    if joint==2 {
     let end=origin+axis*len;
-    for t in [0.38f32,0.69,0.91,1.] {
+    for t in [0.38f32,0.69,0.91,0.995] {
      let r=radius*(1.-t*t).sqrt();
-     let ring=self.section(end+axis*(radius*0.83*t),u,dorsal,r,r*0.91,PINK);
-     self.bridge(&prev.unwrap(),&ring);prev=Some(ring);
+     let mut ring=self.section(end+axis*(radius*0.83*t),u,dorsal,r,r*0.91,PINK);
+     for q in &mut ring {q.c=q.c*(1.-0.18*t*t);}
+     skin_uv(&mut ring,distance+len+radius*t,axis,dorsal,0.5);
+     self.bridge(&prev.unwrap(),&ring,1.);prev=Some(ring);
     }
     if !palm {
      let mut last=None;
-     for (t,w,tone) in [(0.31,0.31,0.88),(0.39,0.57,1.03),(0.49,0.65,0.97),
-                         (0.95,0.63,1.0),(1.06,0.60,1.11),(1.12,0.46,1.12),(1.14,0.02,1.08)] {
-      let ring=self.section(origin+axis*(t*len)+dorsal*(radius*0.78),u,dorsal,w*radius,0.18*radius,NAIL*tone);
-      if let Some(r)=last {self.bridge(&r,&ring);}
+     // Curved nail bed, proximal fold, lunula and a narrow ivory free edge.
+     for (t,w,h,col) in [(0.22,0.12,0.89,PINK*0.81),(0.27,0.40,0.94,PINK*0.88),
+         (0.34,0.53,0.97,NAIL*0.91),(0.42,0.60,0.98,NAIL),(0.57,0.64,0.99,NAIL*0.94),
+         (0.84,0.63,0.99,NAIL*0.96),(1.01,0.60,0.97,NAIL),(1.06,0.58,0.96,V(234.,197.,174.)),
+         (1.12,0.45,0.94,V(231.,192.,167.)),(1.16,0.16,0.91,NAIL)] {
+      let mut ring=self.section(origin+axis*(t*len)+dorsal*(radius*(h-0.22)),u,dorsal,w*radius,0.22*radius,col);
+      for (j,q) in ring.iter_mut().enumerate(){
+       let across=(TAU*j as f32/N as f32).cos();
+       let edge=across.abs().powi(4);
+       q.c=q.c*(1.-edge*0.16)+V(14.,12.,11.)*(-(across+0.26).powi(2)*17.).exp();
+      }
+      if let Some(r)=last {self.bridge(&r,&ring,1.);}
       last=Some(ring);
      }
     }
    }
-   origin=origin+axis*len;
+   distance+=len;origin=origin+axis*len;
   }
  }
  fn model(&mut self,params:[f32;10]){
@@ -153,7 +259,7 @@ impl Rig<'_>{
   let skin=SKIN;let cuff=CLOTH;
   // Rolled canvas cuff and forearm profile, with the radius flaring at the wrist.
   self.limb(&[
-   (0.,-4.,0.,34.,22.,skin),(0.,15.,0.,36.,24.,skin),(1.,32.,1.,34.,23.,skin),
+   (0.,-4.,0.,34.,22.,skin),(0.,15.,0.,36.,24.,skin),(1.,23.,0.5,35.,23.3,skin),(1.,32.,1.,34.,23.,skin),
    (1.,56.,2.,36.,24.,skin),(2.,93.,4.,42.+flex*0.32,28.,skin),
    (3.,147.,6.,52.+flex*0.7,36.+flex,skin),(3.,198.,9.,60.+flex,41.+flex,skin*0.93),
    (3.,211.,10.,62.+flex,43.+flex,skin*0.67),(3.,213.,10.,69.+flex,51.+flex,cuff*0.57),
@@ -175,7 +281,7 @@ impl Rig<'_>{
     let q=j as f32*0.05-1.;
     let x=q*width-3.*(t*3.14).sin();
     let scallop=(q*6.28+0.18).cos();
-    let y=15.-t*(108.-9.*q*q-4.*q)+t.powi(5)*scallop*4.5;
+    let y=15.-t*(110.-9.*q*q-4.*q)+t.powi(5)*scallop*3.;
     let edge=(1.-q*q).max(0.).sqrt();
     let mut z=(23.+2.*(t*3.14).sin()-8.*t.powi(4))*edge;
     let mut warm=0.;
@@ -189,7 +295,7 @@ impl Rig<'_>{
     }
     z-=((t-0.89).max(0.)*9.).powi(2)*10.;
     grid[row][j]=V(x,y,z);
-    tone[row][j]=skin.mix(PINK,warm*0.91);
+    tone[row][j]=skin.mix(PINK,warm*0.91)*(1.-0.105*(-((t-0.91)*15.).powi(2)).exp());
    }
   }
   let mut prev=None::<[Vertex;41]>;
@@ -198,7 +304,10 @@ impl Rig<'_>{
     let u=grid[row][(j+1).min(40)]-grid[row][j.saturating_sub(1)];
     let v=grid[(row+1).min(22)][j]-grid[row.saturating_sub(1)][j];
     let normal=V(v.1*u.2-v.2*u.1,v.2*u.0-v.0*u.2,v.0*u.1-v.1*u.0);
-    self.vertex(grid[row][j],normal,tone[row][j])
+    let p=grid[row][j];
+    let mut v=self.vertex(p,normal,tone[row][j]);
+    v.uv=V(p.0*1.18,p.1*1.18,1.);
+    v
    });
    if let Some(old)=prev{
     for j in 0..40{
@@ -227,7 +336,7 @@ impl Rig<'_>{
   self.finger(V(-45.,-35.,-2.),-0.66-spread*0.30+opposition*0.26,
               [0.17+opposition,0.43+opposition*1.6,0.52+opposition*2.35],[24.,24.,18.],14.8,false);
   for y in [-5.,-2.,27.,32.] {
-   self.line(V(-14.,y,22.),V(19.,y+2.,23.6),0.79,V(147.,85.,61.));
+   self.line(V(-14.,y,22.),V(19.,y+2.,23.6),0.79,V(145.,92.,72.));
   }
   // Surface landmarks along the forearm, in its rest-space coordinates.
   let surface=|x:f32,y:f32|{
@@ -242,8 +351,8 @@ impl Rig<'_>{
     let x= -19.+j as f32*17.+(y*0.044+j as f32*2.7).sin()*4.5+(j as f32-1.)*y*0.05;
     let p=surface(x,y);
     if let Some(a)=last {
-     self.line(a,p,1.22+effort*0.55,V(164.,118.,92.));
-     self.line(a+V(-1.,0.,0.),p+V(-1.,0.,0.),0.79,skin*1.03);
+     self.line(a,p,1.1+effort*0.55,V(166.,119.,97.)*(1.-x*self.side*0.004));
+     self.line(a+V(-1.,0.,0.),p+V(-1.,0.,0.),0.72,skin*(1.-x*self.side*0.004));
     }
     last=Some(p);
    }
@@ -253,7 +362,8 @@ impl Rig<'_>{
    let y=58.+(seed%149) as f32;
    let x=(((seed>>16)%100) as f32-50.)*(0.52+0.0025*y);
    let p=surface(x,y);
-   self.line(p,p+V(1.8+x*0.04,3.+((seed>>8)%7) as f32,1.),0.62,V(160.,106.,81.));
+   let tip=surface(x+1.8+x*0.04,y+3.+((seed>>8)%7) as f32);
+   self.line(p,tip,0.48,V(170.,112.,87.)*(1.-x*self.side*0.004));
   }
   // Narrow woven elastic, sewn edges and a flush black port at local zero.
   self.limb(&[(0.,-7.,0.,36.,24.,STRAP),(0.,-5.,0.,38.,25.,STRAP*1.6),
@@ -289,23 +399,22 @@ impl Hand {
    let tile=&mut *cell.borrow_mut();
    tile.w=r-l;tile.h=h as usize-t;
    let size=tile.w*tile.h;
-   if tile.pixels.len()<size {tile.pixels.resize(size,Vertex::default());}
-   tile.pixels[..size].fill(Vertex{p:V(0.,0.,-999.),c:V::default()});
+   if tile.pixels.len()<size {tile.pixels.resize(size,Pixel::default());}
+   tile.pixels[..size].fill(Pixel{z: -999.,c:V::default()});
    let (sin,cos)=(self.0[7]+0.075*self.0[5]-0.05*self.0[9]).sin_cos();
    let origin=V(x-ox-l as f32,y-oy-t as f32,0.);
-   Rig{tile,origin,k,side:self.0[2],s:sin,c:cos,heat:self.0[6]}.model(self.0);
+   let [day,wet]=self.3;
+   let lx= -0.55*self.0[2];
+   let light=V(lx*cos+0.47*sin,lx*sin-0.47*cos,0.76+0.1*wet).unit();
+   Rig{tile,origin,k,side:self.0[2],s:sin,c:cos,heat:self.0[6],light,day,wet}.model(self.0);
    for (j,row) in tile.pixels[..size].chunks_exact(tile.w).enumerate(){
     let start=((t+j)*stride as usize+l)*4;
     for (i,p) in row.iter().enumerate(){
-     if p.p.2< -998.{continue;}
+     if p.z< -998.{continue;}
      let dst=&mut buffer[start+i*4..start+i*4+4];
      let alpha=1.-dst[3] as f32/255.;
-     let u=(i as f32-origin.0) as i32 as u32;
-     let v=(j as f32-origin.1) as i32 as u32;
-     let hash=(u.wrapping_mul(73856093)^v.wrapping_mul(19349663)).wrapping_mul(0x85ebca6b);
-     let grain=((hash>>24) as f32-128.)*0.029;
      for (channel,color) in dst.iter_mut().zip([p.c.2,p.c.1,p.c.0]){
-      *channel=(*channel as f32+alpha*(color+grain)) as u8;
+      *channel=(*channel as f32+alpha*color) as u8;
      }
      dst[3]=255;
     }

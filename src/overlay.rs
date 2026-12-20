@@ -57,7 +57,7 @@ pub enum Align {
 /// An item a script draws for one frame.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Item {
-    Glove([f32;10]),
+    Glove([f32;10],[f32;2]),
     Hellfire([f32;10]),
     Silk([f32;9]),
     NightSilk([f32;9]),
@@ -281,7 +281,7 @@ impl Painter {
         let mut prims = Vec::new();
         for item in items {
             match item {
-                Item::Glove(d) => prims.push(Prim::Glove(gauntlet::Hand(*d,w,h))),
+                Item::Glove(d,light) => prims.push(Prim::Glove(gauntlet::Hand(*d,w,h,*light))),
                 Item::Hellfire(data) => prims.push(Prim::Hellfire(crate::hellfire::Effect::new(*data,w,h))),
                 Item::Silk(data) | Item::NightSilk(data) => {
                     let night=matches!(item,Item::NightSilk(_));
@@ -639,18 +639,44 @@ pub(crate) mod tests {
     #[test]
     fn p34_glove_paint() {
         if let Ok(path)=std::env::var("P34_HAND_SAMPLE"){
-            let mut poses=Vec::new();
-            for (x,curl,side) in [(0.14,0.,-1.),(0.42,0.47,1.),(0.67,1.,1.),(0.88,0.1,1.)] {
-                poses.push(Item::Glove([x,0.45,side,curl,0.8*(1.-curl),curl,0.,0.25,1.25,0.]));
-            }
+            // Identical open, fist, casting and loaded grip poses for A/B renders.
+            let poses=[
+                Item::Glove([0.155,0.42,-1.,0.,0.78,0.,0.,0.19,1.30,0.],[1.,0.]),
+                Item::Glove([0.365,0.42,1.,1.,0.,0.,0.,0.12,1.30,0.],[1.,0.]),
+                Item::Glove([0.615,0.42,1.,0.,0.42,0.,0.,0.24,1.30,1.],[1.,0.]),
+                Item::Glove([0.835,0.42,1.,0.86,0.,1.,0.,0.19,1.30,0.],[1.,0.]),
+                Item::Silk([0.615,0.42,0.51,0.01,0.13,42.,2.2,0.,1.]),
+                Item::Silk([0.835,0.42,0.73,0.01,0.6,42.,2.95,0.,1.]),
+            ];
             render_png(&poses,&[],std::path::Path::new(&path));
+            let mut dusk=poses.clone();
+            for (i,item) in dusk.iter_mut().enumerate(){
+                if let Item::Glove(params,sample)=item {
+                    *sample=[0.,0.65];
+                    if i==0 {params[6]=0.83;}
+                }
+            }
+            render_png(&dusk,&[],&std::path::Path::new(&path).with_extension("night.png"));
         }
         let mut p=Painter::new().unwrap();
-        let items=[Item::Glove([0.7,0.68,1.,1.,0.,0.8,0.,0.4,1.,0.]),
-                   Item::Glove([0.3,0.78,-1.,0.,0.75,0.,0.7,0.3,1.,0.]),
+        let items=[Item::Glove([0.7,0.68,1.,1.,0.,0.8,0.,0.4,1.,0.],[1.,0.]),
+                   Item::Glove([0.3,0.78,-1.,0.,0.75,0.,0.7,0.3,1.,0.],[1.,0.]),
                    Item::Silk([0.7,0.68,0.5,0.3,0.26,42.,2.8,1.,1.])];
         let prims=p.scene(&items,&[],&[],1920.,1080.);
         assert_eq!(prims.len(),3);
+        if std::env::var_os("P34_HAND_SAMPLE").is_some(){
+            let mut times=[0u128;32];
+            let mut frame=vec![0u8;1920*1080*4];
+            for t in &mut times {
+                frame.fill(0);
+                let now=std::time::Instant::now();
+                for p in &prims {if let Prim::Glove(m)=p {m.paint(&mut frame,1920,1920,1080,0.,0.);}}
+                *t=now.elapsed().as_micros();
+                std::hint::black_box(&frame);
+            }
+            times.sort();
+            eprintln!("1080p two hands CPU median {}us p95 {}us",times[16],times[30]);
+        }
         let area=Painter::bounds(&prims).unwrap().pixels(4.,1920,1080).unwrap();
         let dc=p.paint(&prims,area).unwrap();
         for (x,y) in [(1344,734),(576,842)] {

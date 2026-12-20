@@ -452,6 +452,20 @@ fn text_item(text: String, x: f64, y: f64, opts: &Map) -> RhaiResultOf<Item> {
 }
 
 // Clock reads run only on the game thread, never on the overlay thread.
+// Read-only environment sample on the game thread. No preview clock changes.
+fn hand_light()->[f32;2] {
+    thread_local! {static LAST:std::cell::Cell<Option<(Instant,[f32;2])>>=const{std::cell::Cell::new(None)};}
+    LAST.with(|last|{
+        if let Some((at,v))=last.get(){if at.elapsed()<Duration::from_millis(600){return v;}}
+        let hour=invoke("GET_CLOCK_HOURS",&[],Ret::Int).ok()
+            .and_then(|v|v.try_cast::<i64>()).filter(|h|(0..24).contains(h)).unwrap_or(12);
+        let rain=invoke("0x3ECFDDB46CE4A0B3",&[],Ret::Float).ok()
+            .and_then(|v|v.try_cast::<f64>()).filter(|n|n.is_finite()).unwrap_or(0.).clamp(0.,1.) as f32;
+        let daylight=((7.5-(hour as f32-12.5).abs())/2.5).clamp(0.,1.);
+        let sample=[daylight*(1.-0.24*rain),rain];
+        last.set(Some((Instant::now(),sample)));sample
+    })
+}
 fn night_silk() -> bool {
     thread_local! {
         static SAMPLE: std::cell::Cell<Option<(Instant,bool)>> = const { std::cell::Cell::new(None) };
@@ -498,7 +512,7 @@ fn drawing(e: &mut Engine) {
         let mut data=[0f32;10];
         if args.len()!=data.len(){return Err("glove layout".into());}
         for (d,v) in data.iter_mut().zip(&args){*d=number(v)? as f32;}
-        if data.iter().all(|v|v.is_finite() && v.abs()<=3.){push_item(Item::Glove(data))?;}
+        if data.iter().all(|v|v.is_finite() && v.abs()<=3.){push_item(Item::Glove(data,hand_light()))?;}
         Ok(())
     });
     e.register_fn("air_sound", |args:Array| -> RhaiResultOf<()> {
