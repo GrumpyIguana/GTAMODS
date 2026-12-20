@@ -256,7 +256,41 @@ fn types(e: &mut Engine) {
         .register_fn("to_debug", |v: &mut Vec3| format!("vec3({}, {}, {})", v.x, v.y, v.z));
 }
 
+// GPL-3.0-or-later. Packet layout documented by VIper mod-paired-anim-player
+// (see NOTICE.md). Use exact words, not a padded Rust struct at flags +0x2c.
+#[repr(C, align(16))]
+struct ClipPacket([u32; 36]);
+
+impl ClipPacket {
+    fn new(dict: u32, clip: u32, speed: f32, looping: bool) -> Self {
+        let mut words = [0; 36];
+        words[2] = dict;
+        words[3] = clip;
+        words[5] = speed.to_bits();
+        words[6] = 1.0f32.to_bits();
+        words[8] = 8.0f32.to_bits();
+        words[9] = (-8.0f32).to_bits();
+        words[10] = u32::MAX;
+        words[11] = u32::from(looping);
+        // Zero filter, phase, pointers and use_initial_pos. No transform supplied.
+        Self(words)
+    }
+}
+
 fn calls(e: &mut Engine) {
+    crate::carrier::register(e);
+    e.register_fn("play_air_clip", |ped: Entity, dict: i64, clip: i64, speed: f64, looping: bool| -> RhaiResultOf<()> {
+        if ped.0[0] == 0 || !(1..=u32::MAX as i64).contains(&dict)
+            || !(1..=u32::MAX as i64).contains(&clip) || !(0.25..=2.0).contains(&speed) {
+            return Err("invalid animation request".into());
+        }
+        let mut packet = ClipPacket::new(dict as u32, clip as u32, speed as f32, looping);
+        // The existing guarded synchronous call marshals the two handle words,
+        // then the packet address. No general-purpose pointer is exposed to Rhai.
+        let ptr = packet.0.as_mut_ptr() as i64;
+        let _ = invoke("0xB818030E885E113A", &[Dynamic::from(ped), Dynamic::from(ptr)], Ret::Unit)?;
+        Ok(())
+    });
     for (name, ret) in NATIVE_FNS {
         e.register_fn(name, move |native: ImmutableString| invoke(&native, &[], ret));
         e.register_fn(name, move |native: ImmutableString, args: Array| invoke(&native, &args, ret));
@@ -450,6 +484,16 @@ fn night_silk() -> bool {
 }
 
 fn drawing(e: &mut Engine) {
+    e.register_fn("draw_hellfire", |args: Array| -> RhaiResultOf<bool> {
+        if args.len()!=10 {return Ok(false);}
+        let mut data=[0.0f32;10];
+        for (dest,v) in data.iter_mut().zip(args.iter()) {
+            *dest=number(v)? as f32;
+            if !dest.is_finite() {return Ok(false);}
+        }
+        if data[0]>=0.0 {push_item(Item::Hellfire(data))?;}
+        Ok(true)
+    });
     e.register_fn("draw_silk", |args: Array| -> RhaiResultOf<()> {
         if args.len()!=9 {return Err("silk: expected 9 parameters".into());}
         let mut data=[0.0f32;9];
@@ -768,6 +812,20 @@ mod tests {
         assert!(o2.u32_at(16).is_err());
         let v = run("let o = out(); o.float(3)").unwrap();
         assert_eq!(v.as_float().unwrap(), 0.0);
+    }
+
+    #[test]
+    fn p30_preview_abi() {
+        use std::mem::{align_of,size_of};
+        assert_eq!(size_of::<ClipPacket>(),0x90);
+        assert_eq!(align_of::<ClipPacket>(),16);
+        let p=ClipPacket::new(0x7acdb4fa,0x71c21326,1.0,true);
+        assert_eq!(p.0[3],joaat("idle"));
+        assert_eq!(p.0[11],1);
+        assert!(p.0[12..].iter().all(|&x|x==0));
+        assert_eq!(ClipPacket::new(1,2,0.5,false).0[11],0);
+        let _=engine().compile(include_str!("../scripts/highline.rhai")).unwrap();
+        assert!(run("play_air_clip(entity(0),1,2,1.0,true)").is_err());
     }
 
     #[test]

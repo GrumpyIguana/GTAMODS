@@ -57,6 +57,7 @@ pub enum Align {
 /// An item a script draws for one frame.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Item {
+    Hellfire([f32;10]),
     Silk([f32;9]),
     NightSilk([f32;9]),
     Text { x: f32, y: f32, text: String, size: f32, color: u32, align: Align, shadow: bool },
@@ -119,6 +120,7 @@ fn rgba(c: u32, fade: f32) -> D2D1_COLOR_F {
 /// What a frame shows, laid out: rectangles and texts, in pixels of the
 /// game's area.
 enum Prim {
+    Hellfire(crate::hellfire::Effect),
     Silk(Vec<crate::silk::Stroke>,Bounds,bool),
     Fill { r: D2D_RECT_F, radius: f32, color: D2D1_COLOR_F },
     Text { at: Vector2, layout: IDWriteTextLayout, color: D2D1_COLOR_F },
@@ -276,6 +278,7 @@ impl Painter {
         let mut prims = Vec::new();
         for item in items {
             match item {
+                Item::Hellfire(data) => prims.push(Prim::Hellfire(crate::hellfire::Effect::new(*data,w,h))),
                 Item::Silk(data) | Item::NightSilk(data) => {
                     let night=matches!(item,Item::NightSilk(_));
                     let mut strokes=crate::silk::weave(data,w,h);
@@ -348,6 +351,7 @@ impl Painter {
             .iter()
             .map(|p| match p {
                 Prim::Fill { r, .. } => Bounds::of(r),
+                Prim::Hellfire(fx) => fx.bounds(),
                 Prim::Silk(_,bounds,_) => *bounds,
                 Prim::Text { at, layout, .. } => {
                     let mut m = DWRITE_TEXT_METRICS::default();
@@ -378,6 +382,7 @@ impl Painter {
             self.target.Clear(Some(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }));
             for p in prims {
                 match p {
+                    Prim::Hellfire(_) => {},
                     Prim::Silk(strokes,_,night) => {
                         let palette=if *night {&crate::silk::NIGHT} else {&crate::silk::PALETTE};
                         let brushes=palette.iter().map(|c|self.target.CreateSolidColorBrush(&rgba(*c,1.0),None)).collect::<windows::core::Result<Vec<_>>>()?;
@@ -403,6 +408,14 @@ impl Painter {
                 }
             }
             self.target.EndDraw(None, None)?;
+        }
+        if prims.iter().any(|p| matches!(p,Prim::Hellfire(_))) {
+            // D2D has finished. Blend only the effect bounds into our top-down DIB.
+            // SAFETY: exclusively owned 32-bit DIB, allocated for the full surface.
+            unsafe { windows_sys::Win32::Graphics::Gdi::GdiFlush(); }
+            let bytes=unsafe {std::slice::from_raw_parts_mut(surface.bits,(surface.w*surface.h*4) as usize)};
+            let mut dst=crate::hellfire::Canvas::new(bytes,surface.w,w,h,ox,oy);
+            for p in prims {if let Prim::Hellfire(fx)=p {fx.paint(&mut dst);}}
         }
         Ok(surface.dc)
     }

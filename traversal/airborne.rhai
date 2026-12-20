@@ -155,8 +155,8 @@ fn bodyFrame(now) {
     if air || now<this.flightUntil {
         this.bodyPhase=if linked {if this.live.motor {"pull"} else {"swing"}} else if motion.z>1.0 {"ascent"} else {"fall"};
         if v==() {this.axisF=();this.axisU=();}
-        this.rootControl(ped,pos,motion,h,air,rag);
-        if !linked && !(this.stances && this.special28) && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
+        if !this.riding {this.rootControl(ped,pos,motion,h,air,rag);}
+        if !this.riding && !linked && !(this.stances && this.special28) && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
             this.fallArms(ped,now,motion);
         }
     } else if previous!="ground" {

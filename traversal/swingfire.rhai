@@ -10,7 +10,13 @@ fn captureGun(ped) {
     if gun!=0 && native_bool("0xA30CCB4C6C838EE9",[gun]) {gun} else {0}
 }
 fn initFire() {
+    this.initSolar();
     this.rounds=[];this.gun=0;this.fireAt= -1.0;this.nextShot= -1.0;this.gunReady=true;
+    this.fireLighting=native_exists("0xF206D80B2D261FB3");
+    this.hitCheck=native_exists("0xD1F0E9882BD42914") && native_exists("0xD225B15A307E896E") &&
+        native_exists("0x73934974EDACB3CB") && native_exists("0x566D8862467FF9E2");
+    this.headFX=native_exists("0x5C72F0C5D2FA312C") && native_exists("0xA30CCB4C6C838EE9");
+    this.poolFX=native_exists("0x0C1416C020317316");
     this.coverKey=joaat("INPUT_COVER");
     for id in ["0xF5C1568E3496F097","0x465FE2ABC5781BB4","0xA30CCB4C6C838EE9","0x389F90D37989AB34","0x739BA6AEDB4EFF39"] {
         if !native_exists(id) {this.gunReady=false;log("RB missing "+id);break;}
@@ -52,6 +58,7 @@ fn handShell(ped,pos,now) {
     let ray=diff(aim,start);
     if mag(ray)<0.01 {return;}
     this.nextShot=now+0.55;
+    this.fireOrb(start,ray,0.0);
     this.rounds.push(#{p:start,v:scale(unit(ray),190.0),age:0.0,owner:ped,cannon:true});
     log("RB hand cannon "+bone+" from "+start+" target "+aim+" linked "+this.live.linked);
 }
@@ -108,6 +115,67 @@ fn swingFire(ped,pos,now,rb,edge,shortcut) {
     if now>=this.shotLog {log("RB fire "+this.gun+" linked "+this.live.linked+" target "+aim);this.shotLog=now+1.0;}
 }
 
+// Layered screen-space flame. Reserve overlay space for the web and HUD.
+fn emberDisc(x,y,r,color,n) {
+    let step=2.0/n.to_float();
+    let t= -1.0+step*0.5;
+    for i in 0..n {
+        let w=r*0.5625*sqrt(1.0-t*t);
+        draw_rect(x-w,y+r*(t-step*0.5),2.0*w,step*r,color);
+        t+=step;
+    }
+}
+fn fireOrb(p,v,age) {
+    let phase=age*31.0;
+    let pulse=sin(phase)*0.65+sin(phase*1.73)*0.35;
+    if this.fireLighting {native("0xF206D80B2D261FB3",[p,255,99,22,7.5,2.7+0.45*pulse]);}
+    if !this.project || this.flameBudget<74 {return;}
+    let xy=screen(p);
+    if xy==() {return;}
+    let x=xy[0];let y=xy[1];
+    let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
+    let range=mag(diff(p,eye));
+    let r=limit(0.84/(6.0+range),0.011,0.046)*(1.0+0.07*pulse);
+    let rear=screen(diff(p,scale(unit(v),limit(age*mag(v),0.0,7.0))));
+    let dx=0.0;let dy=0.0;
+    if rear!=() {
+        dx=limit(rear[0]-x,-3.0*r,3.0*r);
+        dy=limit(rear[1]-y,-5.0*r,5.0*r);
+    }
+    // 148 items near the camera, 74 at distance.
+    let k=if range<55.0 && this.flameBudget>=148 {2} else {1};
+    this.flameBudget-=74*k;
+    emberDisc(x,y,r*2.05,"#ff260519",9*k);
+    emberDisc(x,y,r*1.48,"#ff5a0345",9*k);
+    for i in 0..5 {
+        let t=1.0-0.2*i.to_float();
+        let sway=sin(phase-5.0*t);
+        let u=x+t*(dx+r*0.34*sway);let b=y+t*(dy-r*(1.65+0.32*pulse));
+        emberDisc(u,b,r*(0.93-0.70*t),if i<2 {"#ff39049e"} else {"#ff7309da"},4*k);
+    }
+    // Stagger the sparks around the moving rim and drift into the wake.
+    for j in 0..(5*k) {
+        let a=j.to_float()*2.4+phase*0.32;
+        let t=0.5+0.5*sin(phase*0.78+j.to_float()*3.7);
+        let u=x+0.56*r*cos(a)*(1.0+t)+dx*t*0.67;
+        let b=y+r*(sin(a)*(1.0+t)-t)+dy*t*0.67;
+        draw_rect(u,b,r*(0.035+0.04*t),r*(0.08+0.16*t),if t>0.6 {"#ff8015bc"} else {"#ffe27be6"});
+    }
+    emberDisc(x,y,r,"#ff4102ee",12*k);
+    emberDisc(x+0.06*r*sin(phase),y+0.05*r*pulse,r*0.82,"#ff8804ff",9*k);
+    emberDisc(x-0.07*r*pulse,y+0.06*r,r*0.63,"#ffcb24ff",6*k);
+    emberDisc(x,y+0.10*r,r*(0.40+0.05*pulse),"#fffbdcff",4*k);
+}
+fn npcImpact(ped,actor) {
+    if !this.cfg.impactGore || !this.hitCheck || !actor.valid || actor==ped ||
+        !native_bool("0xD1F0E9882BD42914",[actor]) || !native_bool("0xD225B15A307E896E",[actor]) ||
+        native_bool("0x73934974EDACB3CB",[actor]) || !native_bool("0x566D8862467FF9E2",[actor]) {return;}
+    if this.headFX && native_bool("0xA30CCB4C6C838EE9",[1897255226]) {
+        native("0x5C72F0C5D2FA312C",[actor,1897255226]);
+    }
+    if this.poolFX && native_bool("0xD1F0E9882BD42914",[actor]) {native("0x0C1416C020317316",[actor]);}
+}
+
 // One swept segment per active round per frame. No blast on a miss or timeout.
 fn flyRounds(ped,dt) {
     if this.rounds.len()==0 {return;}
@@ -123,13 +191,15 @@ fn flyRounds(ped,dt) {
             let point=plus(hit[1],scale(hit[2],0.06));
             let power=if round.cannon {3.0} else {1.0};
             native("0x6256DACF8290A709",[point,0,power,true,false,0.25]);
+            if round.cannon {this.npcImpact(ped,hit[3]);}
             log("RB impact cannon "+round.cannon+" at "+point);continue;
         }
         if hit[0]!=0 {log("RB launcher sweep unavailable");continue;}
         round.age+=dt;
         if (round.cannon && round.age>=1.4) || round.age>=3.6 {log("RB launcher miss");continue;}
         round.p=dest;round.v=plus(round.v,scale(accel,dt));
-        if this.project {
+        if round.cannon {this.fireOrb(dest,round.v,round.age);}
+        else if this.project {
             let xy=screen(dest);
             if xy!=() {
                 draw_rect(xy[0]-0.003,xy[1]-0.005,0.006,0.010,"#ff8329");

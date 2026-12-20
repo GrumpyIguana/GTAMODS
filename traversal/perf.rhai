@@ -21,8 +21,19 @@ fn tick() {
     }
     this.countdown-=1;
     this.bodyValid=false;this.alignment=();this.wristError=();this.armUs=0;this.releasedNow=false;
+    this.sunFrame=false;
     this.travelTick(startTime);
+    if this.rideMode {
+        if !this.enabled || this.actor==() {this.retireRide("inactive");}
+        else if this.rideAnim {
+            try {this.rideClips(startTime);} catch (err) {this.stopRideClip();this.rideAnim=false;log("P31 clip error "+err);}
+        }
+    }
     if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
+    // Sample the free hand after this frame's web grip has been selected.
+    if this.previewOpen || key_pressed("F11") {this.previewTick(startTime);}
+    if this.sunFrame {this.solarTick(this.actor,this.sunRoot);}
+    else if this.cast!="IDLE" || this.suns.len()>0 || this.bursts.len()>0 {this.clearSolar();}
     if this.sample {
         let total=((seconds()-startTime)*1000000.0).round().to_int();
         this.cost[0]=if !this.enabled {0} else if !this.live.linked {1} else if this.live.motor {3} else {4};

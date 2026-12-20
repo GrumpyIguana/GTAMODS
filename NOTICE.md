@@ -3,6 +3,43 @@
 RhaiHook is licensed under the GPL v3 or later (see `LICENSE`). It borrows
 ideas and code from the following projects.
 
+## Highline P31
+
+The carrier lifecycle and phase selection are independently implemented from
+[dreddsy/GTA-6-Webshooters](https://github.com/dreddsy/GTA-6-Webshooters/blob/59bf974eae3ba79d773db172b80ae48ead9f6e52/script/web_swing.template.luau)
+(GPL-3.0). No bundled animations, sounds, models or converter data are used.
+The object task adapter follows ViceHook src/spawn.cpp and src/patterns.cpp
+(MIT license below), and VISE core/src/object_spawn.cpp (MIT).
+
+MIT License
+
+Copyright (c) 2026 letilav0
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## VIper Paired Anim Player (GPL-3.0-or-later)
+
+The playback packet layout and single-player sequence follow
+[viper-mods/mod-paired-anim-player](https://github.com/viper-mods/mod-paired-anim-player/blob/main/src/lib.rs)
+(source blob 744e1f3b3a3a74e6e2ee0c643e3f0fc7082e2007). Highline uses its own
+RhaiHook resolver and an aligned word array. No VIper addresses are used.
+
 ## larp (GPL v3)
 
 The script engine (`src/api.rs`, `src/scripts.rs`), money (`src/money.rs`)

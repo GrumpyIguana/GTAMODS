@@ -137,6 +137,7 @@ fn compile(path: &Path) -> Result<rhai::AST, String> {
 
 /// A tick of every script, inside a game script.
 pub fn run() {
+    crate::carrier::service();
     api::new_tick();
     {
         let mut scripts = SCRIPTS.lock().unwrap_or_else(|e| e.into_inner());

@@ -1,7 +1,14 @@
+s.cfg.solarShot=false;
 let solo=s;solo.armed=false;solo.blasts=0;solo.shots=0;solo.keys=["PAD_RB"];
 solo.frame();solo.keys=[];solo.frame();
 if solo.rounds.len()!=1 || solo.lastBone!=7966 || solo.shots!=0 {throw "unarmed cannon";}
 let shell=solo.rounds[0];
+if solo.lit!=true {throw "missing fire light";}
+for target in [0,55,97,98,99] {
+    let test=solo;test.hitActor=target;test.armed=true;test.frame();test.frame();
+    if test.blasts!=1 || (test.headHit==99)!=(target==99) || (test.poolHit==99)!=(target==99) {throw ["impact FX",target];}
+    if target!=99 && (test.contains("headHit") || test.contains("poolHit")) {throw "invalid FX target";}
+}
 if !shell.cannon || mag(cross(unit(shell.v),diff(solo.crossPoint,shell.p)))>0.001 {throw "aim";}
 solo.frame();solo.frame();if solo.blasts!=1 || solo.power!=3.0 {throw "shell impact";}
 let swing=s;swing.air=true;swing.noFloor=true;swing.keys=["PAD_RT"];swing.blasts=0;

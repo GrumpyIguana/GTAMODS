@@ -1,11 +1,13 @@
-// Highline 4.4-L5-P29 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P31 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{bodyStabilization:true,airbornePosing:true,winchTuning:false,bodyTelemetry:true,
       bodyFrequency:4.0,angularAccel:32.0,maxTurnRate:3.5,winchPower:160000.0,winchAccel:110.0,
       cameraSmoothing:true, customCamera:true, inputSmoothing:true, performanceLogging:true, diagnosticMode:false,
       steerOn:0.18, steerOff:0.10, steerTime:0.05, dropoutTime:0.075,
       pivotTime:0.092, turnTime:0.032, lookAhead:0.006, fovTime:0.14, turnAccel:72.0,
-      handCannon:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
+      hellfire:true, solarShot:true, solarCharge:2.0, solarRadius:0.18, solarMaxRadius:0.50,
+      solarSpeed:45.0, solarMaxSpeed:75.0, solarLife:6.0, solarPower:3.0, solarMaxPower:7.5,
+      handCannon:true, impactGore:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
       steering:26.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
       autoUp:0.0, elasticity:0.0, assist:false, showHud:false,
       velocityScale:0.23, forceScale:0.003, bodyRadius:0.39, halfHeight:0.91}

@@ -20,6 +20,7 @@ fn key_down(k) {this.keys.contains(k)}
 fn key_pressed(k) {this.press.contains(k)}
 fn in_vehicle() {this.car}
 fn native_float(name,args) {
+    if name=="0x61D7758C9D8ADFC7" {return this.mockPhase;}
     if name=="0x311391AF095691A5" || name=="0xE1AF7095FB508868" {return 1.0;}
     if name=="0x5ACC207E04945AEF" {return mag(this.hostV);}
     if name=="0xEB31C3C7A18DFDD6" {return this.dt;}
@@ -58,6 +59,15 @@ fn native_vec3(name,args) {
     throw name;
 }
 fn native_bool(name,args) {
+    if ["0xF848F103C6D37271","0x622A2E49ED7C4747","0x5C8A0210F5D85AB9"].contains(name) {return true;}
+    if name=="0x805BFB3500369134" {return args[0]==1;}
+    if name=="0xF0BA562555D0522C" {return args[0]==82;}
+    if name=="0x40A63F48119529C5" || name=="0x6B68FAC1EAB5C3AD" {return this.carriedMock==true;}
+    if name=="0xF280EAF2AC80BB34" {return true;}
+    if name=="0xFF64BF35D8009017" {return this.loadedAnim==true;}
+    if name=="0xD225B15A307E896E" {return args[0]>=97;}
+    if name=="0x73934974EDACB3CB" {return args[0]==98;}
+    if name=="0x566D8862467FF9E2" {return args[0]!=97;}
     if ["0x0D0FF113D58B1E2A","0xF0E3EDFF82317425","0xED6A4B3D621CD89C","0xB74019DCAC1734B0"].contains(name) {return false;}
     if name=="0xA03313B33C26950B" {return args[0]==55 && this.gone!=true;}
     if name=="0x739BA6AEDB4EFF39" {return false;}
@@ -86,7 +96,11 @@ fn native_bool(name,args) {
 }
 fn native_int(name,args) {
     if name=="0x6DEF2C9A2589560C" {return 12345;}
+    if name=="0xF608CDCF55A4837C" {
+        this.sweepRadius=args[2];this.crossPoint=args[1];return if this.noImpact==true {39} else {37};
+    }
     if name=="0x5CE1AA79C886F927" {
+        if this.carriedMock==true && args[2]==19 {return 39;}
         if this.rounds.len()>0 && mag(diff(args[0],args[1]))<15.0 {
             this.crossPoint=args[1];return if this.noImpact==true {39} else {37};
         }
@@ -111,7 +125,8 @@ fn native_int(name,args) {
         let h=args[0];this.resultActor=0;
         if h==56 {this.resultActor=55;this.resultHit=true;this.resultP=this.surface;this.resultN=this.normal;return 2;}
         if h==39 {this.resultHit=false;return 2;}
-        if h==37 {this.resultHit=true;this.resultP=this.crossPoint;this.resultN=vec3(0.0,-1.0,0.0);return 2;}
+        if h==83 {if this.readyHit!=true {return 1;}h=37;}
+        if h==37 {if this.contains("hitActor") {this.resultActor=this.hitActor;}this.resultHit=true;this.resultP=this.crossPoint;this.resultN=vec3(0.0,-1.0,0.0);return 2;}
         if h==25 {if this.expired==true {return -1;}
             this.resultHit=this.noFloor!=true;this.resultP=this.footSample;
             this.resultN=if this.steep==true {vec3(0.8,0.0,0.6)} else {vec3(0.0,0.0,1.0)};
@@ -124,7 +139,22 @@ fn native_int(name,args) {
     }
     throw name;
 }
+fn play_air_clip(ped,d,c,speed,looping) {if ped!=1 {throw "wrong actor";}}
+fn carrier_start(p) {true}
+fn carrier_result() {82}
+fn carrier_heading(v) {0.0}
+fn carrier_remove() {}
 fn native(name,args) {
+    if ["0x9DB903CF05D701C5","0xD742B065B5269106","0x37B27ED0E86B4B03","0xF6BAC47309907DF6","0x294E68AB82610485","0x0121BBE16337CEB2"].contains(name) {return;}
+    if name=="0x54F86920946442C7" {this.carriedMock=true;return;}
+    if name=="0x4071352C9B321629" {this.carriedMock=false;return;}
+    if name=="0x53E25C7ADC65CCAE" && args[0]==82 {if args[3] {throw "clear area";}this.mockRide=args[1];return;}
+    if name=="0xCDE06B4B579D5D52" {this.requests+=1;return;}
+    if name=="0x2BF15FF56800C95E" {this.stops+=1;return;}
+    if name=="0xAC5CC2B9B89CEBAF" {this.releases+=1;return;}
+    if name=="0xF206D80B2D261FB3" {this.lit=true;return;}
+    if name=="0x5C72F0C5D2FA312C" {this.headHit=args[0];return;}
+    if name=="0x0C1416C020317316" {this.poolHit=args[0];return;}
     if name=="0x6C024422F1CAC1EA" {this.angularRequest=args[1];return;}
     if name=="0x6256DACF8290A709" {this.blasts+=1;this.power=args[2];return;}
     if name=="0x389F90D37989AB34" {
@@ -150,6 +180,7 @@ fn native(name,args) {
             args[4]=plus(this.pos,plus(plus(scale(fwd,a.y),scale(side,a.x)),vec3(0.0,0.0,a.z)));
         }
         if mag(diff(args[4],this.pos))>1.35 {throw "bad arm";}
+        if this.cast!="IDLE" && this.cfg.solarShot && args[6]==35 {this.castSlot=args[1];this.castAim=args[4];return;}
         if args[1]!=this.lead {
             if args[1]+this.lead!=7 {throw "bad slot";}
             this.freeAim=args[4];return;

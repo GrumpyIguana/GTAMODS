@@ -54,6 +54,7 @@ fn finishPull(pos,reason) {
     this.attempt=();this.demand=0.0;
 }
 fn start() {
+    this.initRide();this.initPreview();
     this.startGuard();
     this.attempt=();
     this.initFire();this.shotLog= -1.0;this.initOrbit();this.prepareStreet();this.owner=();this.enabled=false;this.ready=false;
@@ -97,10 +98,12 @@ fn start() {
     this.ready=true;
     log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
     this.readSwitch();
-    notify("P29 ready | F3 Stances  F4 Original  F5 Controlled | F4 selected");
-    log("Highline 4.4-L5-P29 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P31 | F2 Carrier | Insert clips | F11 Preview | RB Solar Shot | F3 Stances  F4 Original  F5 Controlled | F4 selected");
+    log("Highline 4.4-L5-P31 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
+    if this.riding && !release {this.dismount("reset");this.stride=true;}
+    if !release && this.rideMode && (!this.enabled || this.actor!=player() || in_vehicle()) {this.dropRide("reset");}
     if !release {this.resetControl();}
     this.pin=();this.pinVelocity=zero();
     this.fireAt= -1.0;this.gun=0;
@@ -110,9 +113,10 @@ fn restore(release) {
     let who=this.owner;
     let b=this.live;
     let v=b.unhook();
+    if this.riding {this.rideRelease=seconds()+0.32;this.ridePos=b.p;}
     // Restore per-actor gravity on RT up, shutdown, script reload, and
     // invalid gameplay transitions. No global physics changes.
-    if !this.stride && native_bool("0xD1F0E9882BD42914",[who]) {
+    if !this.riding && !this.stride && native_bool("0xD1F0E9882BD42914",[who]) {
         native("0x5EF7C058F31248D7",[who,true]);
         // Reassert the measured exit velocity after returning gravity ownership.
         if release && this.exitReady && finite(v) {native("0x91692E90E3664484",[who,v]);}
@@ -125,7 +129,7 @@ fn restore(release) {
     if !release || this.bodyPhase=="ground" {this.resetFlight();}
     log("Detach / handoff "+release+" / velocity "+v);
 }
-fn stop() {this.flushAir();this.flushStats();this.endOrbit();this.restore(true);this.resetControl();this.releaseGuard();hide();}
+fn stop() {this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.endOrbit();this.restore(true);this.resetControl();this.releaseGuard();hide();}
 // The gait flags can persist in open air. Require a recent walkable floor
 // under the character and expire it on a miss or a change of location.
 fn floorBelow(pos,now) {
@@ -184,7 +188,7 @@ fn latch(ped,pos,hit,now) {
     // An inward run or a supported standing start can leave the line unloaded.
     // Keep the game's gait, gravity and controls until the line engages.
     let resting=mag(this.incoming)<0.36;
-    this.stride=this.pin==() && this.floorBelow(pos,now) && !native_bool("0xB68DFF497791C813",[ped])
+    this.stride=!this.riding && this.pin==() && this.floorBelow(pos,now) && !native_bool("0xB68DFF497791C813",[ped])
         && !native_bool("0xA7E3A4AAB81B1688",[ped])
         && (resting || (radialSpeed(b)< -0.05 && ((this.canRun && native_bool("0xE890D75D3AD79003",[ped]))
           || (this.canSprint && native_bool("0xD3F03E97A81BA832",[ped])))));
@@ -194,6 +198,7 @@ fn latch(ped,pos,hit,now) {
     log("Attach / anchor "+b.anchor+" / length "+b.length+" / incoming "+this.incoming+" / v "+b.v);
 }
 fn takePhysics(ped) {
+    if this.rideMode && this.rideTake(ped) {return;}
     if this.experimental && (this.buttonA || this.actualAir || this.actualFall || this.actualRag) {this.hold28(ped);}
     native("0x5EF7C058F31248D7",[ped,false]);
     // Keep normal ground departure available. The controller needs the
@@ -348,7 +353,11 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         this.live=g;this.takePhysics(ped);
     }
     let period=if this.interval>0.0 && abs(this.interval-dt)>0.0011 {this.interval} else {dt};
-    let b=this.settleCable(this.live,pos,period,now);
+    let b=this.live;
+    if this.riding {
+        this.presentation=b.v;this.seatedAt=b.p;this.paid=b.length;
+        this.achieved= -radialSpeed(b);this.error=0.0;
+    } else {b=this.settleCable(b,pos,period,now);}
     if c.bodyTelemetry {this.reconcileJ+=0.5*b.mass*(dot(b.v,b.v)-dot(this.live.v,this.live.v));}
     this.pullObservation(pos,this.presentation,air);
     // Solve in the moving contact frame; the host and release use world velocity.
@@ -403,7 +412,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     if want {
         // Contact can disengage the drum for a single sample. No latched
         // wall state, no use of historical takeoff flags for physics.
-        stopped=this.confirmedWall(ped,pos,scale(n,-1.0),now);
+        stopped=!this.riding && this.confirmedWall(ped,pos,scale(n,-1.0),now);
         if this.groundedDrive && this.pin==() {
             // Maintain a bounded takeoff target while the ground controller
             // rejects the first command. No accumulated impulse or travel debt.
@@ -534,6 +543,14 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         this.attempt.peak=this.demand;
         if this.attempt.awaiting {this.attempt.after=this.demand;this.attempt.awaiting=false;}
     }
+    if this.riding {
+        if this.pin!=() {b.p=plus(origin,scale(cmd,used));}
+        this.driveV=cmd;this.exitReady=true;this.paid=b.length;
+        if this.rideMove(ped,b,used,now) {
+            this.displayLine(ped,pos,now,b,stick,dive,want,planes,cmd);
+        }
+        return;
+    }
     // Preserve the predicted endpoint separately. Only observed motion
     // commits a shorter cable or supplies momentum to a release.
     b.length=this.paid;this.live=b;this.driveV=cmd;
@@ -566,7 +583,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     this.counts[8]+=1;
     if tumble {this.counts[7]+=1;}
     let posed=false;
-    if this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
+    if !this.riding && this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
         posed=this.airGrip(ped,pos,live,now,tumble);
         if !posed && this.poseAt!=() && now-this.poseAt<0.10 {posed=true;}
     }
@@ -577,7 +594,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
         log("HL45 grip "+this.poseMode+" reach "+mag(wrist)+" targetReach "+desired+
             " alignment "+dot(unit(wrist),unit(diff(this.hook,pos))));
     }
-    let palm=if posed || flight || (this.experimental && !trial) {
+    let palm=if !this.riding && (posed || flight || (this.experimental && !trial)) {
         if wrist==() {()} else {plus(pos,wrist)}
     } else {this.aimGrip(ped,pos,wrist,now-this.struck,tumble)};
     this.armUs=((seconds()-poseBegin)*1000000.0).round().to_int();
@@ -618,7 +635,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P29 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P31 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -687,7 +704,7 @@ fn travelTick(now) {
         notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
-    if !this.enabled {this.rounds=[];this.webInput=false;return;}
+    if !this.enabled {this.clearSolar();this.rounds=[];this.webInput=false;return;}
     let poseKey=key_down("F8") || (rb && !left && key_down("PAD_RIGHT"));
     if poseKey && !this.poseHeld && now>=this.poseNext {
         this.poseNext=now+0.25;
@@ -703,13 +720,16 @@ fn travelTick(now) {
     }
     let ped=player();
     if !ped.valid || in_vehicle() || native_bool("0x18AFB44582A4E077",[ped]) {
-        this.rounds=[];this.endOrbit();this.restore(false);this.actor=();this.lastPos=();this.rt=false;this.wipeQueries();return;
+        this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=();this.lastPos=();this.rt=false;this.wipeQueries();return;
     }
     if this.actor!=ped {
-        this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
+        this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
         this.wipeQueries();this.rt=false;
     }
     this.selectControl();
+    if this.rideMode || key_pressed("F2") {
+        try {this.rideTick(ped,now);} catch (err) {log("P31 "+err);this.retireRide("native error");}
+    }
     let trigger=key_down("PAD_RT");
     let held=trigger || key_down("SPACE");
     if !this.live.linked {
@@ -750,26 +770,37 @@ fn travelTick(now) {
         }
         this.tickNo=frame;this.stamp=stamp;
     }
+    this.flameBudget=310;
     if this.rounds.len()>0 {
         let step=native_float("0xEB31C3C7A18DFDD6",[]);
         if step>0.0 && step<=0.12 && elapsed<0.25 {this.flyRounds(ped,step);}
     }
     // Fire is independent of RT, including the frame the cable is released.
-    if rb || rbEdge || this.fireAt>=0.0 {
+    if key_pressed("F10") {
+        this.cfg.solarShot=!this.cfg.solarShot;this.cast="IDLE";this.fireAt= -1.0;
+        notify(if this.cfg.solarShot {"Solar Shot | RB"} else {"Hand cannon | RB"});
+    }
+    if this.suns.len()>0 || this.bursts.len()>0 || (this.cfg.solarShot && (rb || rbEdge || this.cast!="IDLE")) {
+        this.sunFrame=true;this.sunRoot=pos;this.sunHeld=rb;this.sunEdge=rbEdge;
+        this.sunBlocked=combo || left || key_down("PAD_DOWN") || key_down("PAD_RIGHT") ||
+            key_pressed("PAD_DOWN") || key_pressed("PAD_RIGHT") || elapsed>=0.25 || elapsed<0.0;
+    }
+    if !this.cfg.solarShot && (rb || rbEdge || this.fireAt>=0.0) {
         let shortcut=combo || left || key_down("PAD_DOWN") || key_down("PAD_RIGHT") || key_pressed("PAD_DOWN");
         if elapsed<=0.25 && native_bool("0x0430B50DC8065BD9",[]) {
             this.swingFire(ped,pos,now,rb,rbEdge,shortcut);
         } else {this.fireAt= -1.0;}
     }
+    if this.riding {pos=this.ridePos;}
     this.bodyPed=ped;this.bodyPoint=pos;
     let frameTime=native_float("0xEB31C3C7A18DFDD6",[]);
     this.bodyDt=if this.interval>0.0 {this.interval} else {frameTime};
     this.bodyValid=elapsed<0.25 && frameTime>0.0 && frameTime<=0.12 && native_bool("0x0430B50DC8065BD9",[]);
-    this.actualAir=native_bool("0xB68DFF497791C813",[ped]);
+    this.actualAir=this.riding || native_bool("0xB68DFF497791C813",[ped]);
     this.actualFall=this.canFall && native_bool("0x0E3B205C046D5EFD",[ped]);
     this.actualRag=native_bool("0xA7E3A4AAB81B1688",[ped]);
     this.buttonRT=held;this.buttonA=want;this.buttonLT=key_down("PAD_LT");
-    if this.bodyValid {this.beforeMovement(now);}
+    if this.bodyValid && !this.riding {this.beforeMovement(now);}
     else {this.priorCmd=();this.priorPoint=();this.priorDrive="none";this.missTime=0.0;}
     this.rawLT=();this.rawSource=0;
     if this.buttonLT || this.inputBits>=4 {
@@ -790,7 +821,7 @@ fn travelTick(now) {
         }
         let h=frameTime;
         if this.interval>0.0 && abs(this.interval-h)>0.0011 {h=this.interval;}
-        if h>0.0 && h<=0.12 && elapsed<0.25 && this.live.count>0 {
+        if !this.riding && h>0.0 && h<=0.12 && elapsed<0.25 && this.live.count>0 {
             let observed=scale(diff(pos,this.seatedAt),1.0/h);
             if finite(observed) {
                 this.pullObservation(pos,observed,native_bool("0xB68DFF497791C813",[ped]));
@@ -848,9 +879,10 @@ fn travelTick(now) {
     if this.live.linked && this.pin!=() && !this.updatePin(if this.interval>0.0 && abs(this.interval-dt)>0.0011 {this.interval} else {dt}) {
         log("Vehicle web lost target");this.restore(true);this.lastPos=pos;return;
     }
+    if !held {this.rideBlocked=false;}
     if !this.live.linked {
         let sampled=this.lastPos!=();
-        this.observeFree(ped,pos,dt);
+        if this.riding {this.incoming=this.live.v;} else {this.observeFree(ped,pos,dt);}
         if held && !this.rt {this.wipeQueries();}
         let view=this.dir;
         if camera {
@@ -864,7 +896,7 @@ fn travelTick(now) {
                     if this.project {
                         let xy=screen(hit.p);if xy!=() {bracket(xy[0],xy[1]);}
                     }
-                    if held && sampled {this.latch(ped,pos,hit,now);}
+                    if held && sampled && !this.rideBlocked {this.latch(ped,pos,hit,now);}
                 }
             }
         }
@@ -882,5 +914,7 @@ fn travelTick(now) {
         this.readThrottle(want,dt);
         if this.sample {this.cost[6]+=((seconds()-ltAt)*1000000.0).round().to_int();}
         this.drive(ped,pos,dt,now,stick,dive,want);
+    } else if this.riding {
+        this.rideCoast(ped,dt,now);
     }
 }

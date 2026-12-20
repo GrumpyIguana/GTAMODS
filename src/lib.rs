@@ -21,6 +21,8 @@ pub mod money;
 pub mod game;
 pub mod overlay;
 mod silk;
+mod hellfire;
+mod carrier;
 pub mod api;
 pub mod scripts;
 
