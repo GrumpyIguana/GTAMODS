@@ -120,10 +120,17 @@ fn airGrip(ped,pos,live,now,tumble) {
     if fresh {this.poseLead=();this.poseFree=();this.poseLoad=load;}
     if this.poseLoad==() {this.poseLoad=load;}
     this.poseLoad+=(load-this.poseLoad)*blendGain(dt,0.14);
-    let arms=swingArms(unit(line),mag(diff(this.hook,pos)),scale(v,0.35),zero(),unit(up),sign,this.poseLoad,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0));
+    let arms=if this.stances {
+        if this.poseLead!=() && this.palmLocal!=() && this.wristAt==now {
+            let measured=this.poseVector(ped,pos,this.palmLocal,origin,f);
+            if finite(measured) {this.wristError=mag(diff(measured,this.poseLead));}
+        }
+        this.stanceArms(unit(line),mag(diff(this.hook,pos)),v,unit(up),sign,this.poseLoad)
+    } else {swingArms(unit(line),mag(diff(this.hook,pos)),scale(v,0.35),zero(),unit(up),sign,this.poseLoad,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0))};
     // Slightly forward, relaxed elbow, held in body space during rolls.
     let rest=vec3(-sign*0.28,0.13,0.055);
     let balance=plus(rest,cap(scale(diff(arms[1],rest),0.24),0.11));
+    if this.stances {balance=arms[1];}
     if this.experimental {
         balance=balance28(this.controlPose,-sign);
         if this.controlPose=="hang" {
@@ -134,7 +141,8 @@ fn airGrip(ped,pos,live,now,tumble) {
     // Reduce tracking lag when the actor rolls under the fixed world anchor.
     let moving=tumble || this.poseMode=="fall";
     this.poseLead=poseBlend(this.poseLead,arms[0],dt,if moving {0.033} else {0.065},if moving {6.0} else {3.2});
-    this.poseFree=poseBlend(this.poseFree,balance,dt,0.16,0.85);
+    this.poseFree=if this.stances {poseBlend(this.poseFree,balance,dt,0.105,2.9)}
+        else {poseBlend(this.poseFree,balance,dt,0.16,0.85)};
     let other=if this.lead==3 {4} else {3};
     native("0x903113263CD8863E",[ped,other,ped,-1,this.poseFree,0,110,160]);
     native("0x903113263CD8863E",[ped,this.lead,ped,-1,this.poseLead,0,75,125]);

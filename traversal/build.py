@@ -2,9 +2,9 @@
 from pathlib import Path
 import json, re, os
 root=Path(__file__).resolve().parent
-modules='settings vec solver contact targeting queries vehicle bindings orbit grip hud outdoor protection swingfire controlled airborne perf adapter'.split()
+modules='settings vec solver contact targeting queries vehicle bindings orbit grip hud outdoor protection swingfire controlled stances airborne perf adapter'.split()
 def build():
-    text='// Highline 4.4-L5-P28 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
+    text='// Highline 4.4-L5-P29 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
     for n in modules:
         text+='\n// ---- '+n+'.rhai ----\n'+(root/(n+'.rhai')).read_text().strip()+'\n'
     names=re.findall(r'^fn (\w+)\(',text,re.M)

@@ -1,7 +1,7 @@
-// Highline 4.4-L5-P28 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P29 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
-// Highline 4.4-L5-P28 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P29 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{bodyStabilization:true,airbornePosing:true,winchTuning:false,bodyTelemetry:true,
       bodyFrequency:4.0,angularAccel:32.0,maxTurnRate:3.5,winchPower:160000.0,winchAccel:110.0,
@@ -951,10 +951,17 @@ fn airGrip(ped,pos,live,now,tumble) {
     if fresh {this.poseLead=();this.poseFree=();this.poseLoad=load;}
     if this.poseLoad==() {this.poseLoad=load;}
     this.poseLoad+=(load-this.poseLoad)*blendGain(dt,0.14);
-    let arms=swingArms(unit(line),mag(diff(this.hook,pos)),scale(v,0.35),zero(),unit(up),sign,this.poseLoad,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0));
+    let arms=if this.stances {
+        if this.poseLead!=() && this.palmLocal!=() && this.wristAt==now {
+            let measured=this.poseVector(ped,pos,this.palmLocal,origin,f);
+            if finite(measured) {this.wristError=mag(diff(measured,this.poseLead));}
+        }
+        this.stanceArms(unit(line),mag(diff(this.hook,pos)),v,unit(up),sign,this.poseLoad)
+    } else {swingArms(unit(line),mag(diff(this.hook,pos)),scale(v,0.35),zero(),unit(up),sign,this.poseLoad,limit(live.reelSpeed/this.cfg.maximumReelSpeed,0.0,1.0))};
     // Slightly forward, relaxed elbow, held in body space during rolls.
     let rest=vec3(-sign*0.28,0.13,0.055);
     let balance=plus(rest,cap(scale(diff(arms[1],rest),0.24),0.11));
+    if this.stances {balance=arms[1];}
     if this.experimental {
         balance=balance28(this.controlPose,-sign);
         if this.controlPose=="hang" {
@@ -965,7 +972,8 @@ fn airGrip(ped,pos,live,now,tumble) {
     // Reduce tracking lag when the actor rolls under the fixed world anchor.
     let moving=tumble || this.poseMode=="fall";
     this.poseLead=poseBlend(this.poseLead,arms[0],dt,if moving {0.033} else {0.065},if moving {6.0} else {3.2});
-    this.poseFree=poseBlend(this.poseFree,balance,dt,0.16,0.85);
+    this.poseFree=if this.stances {poseBlend(this.poseFree,balance,dt,0.105,2.9)}
+        else {poseBlend(this.poseFree,balance,dt,0.16,0.85)};
     let other=if this.lead==3 {4} else {3};
     native("0x903113263CD8863E",[ped,other,ped,-1,this.poseFree,0,110,160]);
     native("0x903113263CD8863E",[ped,this.lead,ped,-1,this.poseLead,0,75,125]);
@@ -1315,7 +1323,7 @@ fn flyRounds(ped,dt) {
 // F4 keeps P27 ownership. F5 changes only ragdoll permission and IK.
 // No animation task has verified independent root motion on this build.
 fn initControl() {
-    this.experimental=false;this.modeEdge=false;this.modeKeys=0;
+    this.stances=false;this.experimental=false;this.modeEdge=false;this.modeKeys=0;
     this.canBrace=native_exists("0xA95AB1D54ED7C88F");
     this.canImpact=native_exists("0x38B06F0020E78AE1");
     this.canRecover=native_exists("0x0D0FF113D58B1E2A");
@@ -1343,27 +1351,35 @@ fn resetControl() {
     this.priorCmd=();this.priorPoint=();this.priorDrive="none";this.ikAt= -1.0;
 }
 fn selectControl() {
-    let keys=if key_down("F4") || key_pressed("F4") {1} else if key_down("F5") || key_pressed("F5") {2} else {0};
+    let keys=if key_down("F4") || key_pressed("F4") {1} else if key_down("F5") || key_pressed("F5") {2} else if key_down("F3") || key_pressed("F3") {3} else {0};
     let press=keys!=0 && keys!=this.modeKeys;this.modeKeys=keys;
     if !press {return;}
     if keys==2 && !this.canBrace {notify("P28 unavailable | no ragdoll control");return;}
     let next=keys==2;
-    if this.experimental!=next {
+    let active=keys==3;
+    if this.experimental!=next || this.stances!=active {
         this.flushAir();this.modeEdge=true;
         if next && this.brace==true {
             // Transfer the existing permission without a one-frame gap.
             this.guardPed28=this.owner;this.brace=false;
         }
         if !next {
-            let transfer=this.guardPed28!=() && this.guardPed28==this.owner && !this.stride &&
+            let transfer=!active && this.guardPed28!=() && this.guardPed28==this.owner && !this.stride &&
                 native_bool("0xB68DFF497791C813",[this.owner]) && !native_bool("0xA7E3A4AAB81B1688",[this.owner]);
             if transfer {this.brace=true;this.guardPed28=();}
             this.unbrace28();
         }
+        if active && this.brace==true {
+            if this.owner!=() && native_bool("0xD1F0E9882BD42914",[this.owner]) {
+                native("0xA95AB1D54ED7C88F",[this.owner,true]);
+            }
+            this.brace=false;
+        }
+        this.stances=active;this.resetStance();
         this.experimental=next;this.bypass="";this.missTime=0.0;
         this.launchTest=();this.launchChecked=false;this.controlUntil= -1.0;this.releaseUntil= -1.0;
     }
-    let msg=if next {"P28 | Controlled trial"} else {"P27 | Original traversal"};
+    let msg=if active {"P29 | Procedural stances"} else if next {"P28 | Controlled trial"} else {"P27 | Original traversal"};
     notify(msg);log(msg);
 }
 fn hold28(ped) {
@@ -1375,7 +1391,7 @@ fn hold28(ped) {
 fn yield28(reason,now) {
     this.unbrace28();this.bypass=reason;this.rearmAt=now+0.45;
     this.missTime=0.0;this.modeEdge=true;
-    log("HL28 native recovery "+reason);
+    log("HL29 native recovery "+reason);
 }
 // Match the previous writer to this frame's world displacement. Never
 // compare a fresh climbing command to a pre-command ground observation.
@@ -1453,7 +1469,7 @@ fn balance28(phase,side) {
 fn recordControl(now) {
     let linked=this.live.linked;
     let moving=linked && !this.stride;
-    let mode=if this.experimental {"P28"} else {"P27"};
+    let mode=if this.stances {"P29"} else if this.experimental {"P28"} else {"P27"};
     let owner=if moving {"solver"} else if this.releasedNow && this.exitReady {"release"} else {"native"};
     let powered=moving && this.live.motor;
     if !powered {this.launchChecked=false;}
@@ -1465,7 +1481,7 @@ fn recordControl(now) {
         let elapsed=now-this.launchTest.at;
         let lifted=(this.actualAir || this.actualFall) && rise>0.20;
         if lifted || elapsed>=0.35 || !powered {
-            log("HL28 launch "+this.launchTest.mode+" seconds "+elapsed+" rise "+rise+" lifted "+lifted+" rag "+this.actualRag);
+            log("HL29 launch "+this.launchTest.mode+" seconds "+elapsed+" rise "+rise+" lifted "+lifted+" rag "+this.actualRag);
             if this.experimental && powered && !lifted && elapsed>=0.35 && rise<0.15 && this.guardPed28!=() && !this.actualAir && !this.actualFall {
                 this.yield28("ground stall",now);
             }
@@ -1475,6 +1491,104 @@ fn recordControl(now) {
     this.priorPoint=this.bodyPoint;this.priorAt=now;this.priorMode=mode;
     this.priorDrive=owner;
     this.priorCmd=if moving {this.driveV} else if owner=="release" {this.releaseV} else {()};
+}
+
+// ---- stances.rhai ----
+// F3. No gravity, permission, collision, task, root rotation or linear
+// velocity writes. A stance is an entity-frame target plus two hand goals.
+fn resetStance() {
+    this.stance="ground";this.lastStance="";this.wristError=();
+    this.pullLean=zero();this.stanceCorrection=();this.swingAxis=();
+}
+fn chooseStance(v,air) {
+    if this.special28 || !air {return "ground";}
+    if !this.live.linked {
+        if v.z>1.3 || (this.stance=="rise" && v.z>0.2) {return "rise";}
+        return "fall";
+    }
+    if this.live.motor {return "power";}
+    let slow=if this.stance=="hang" {3.1} else {1.65};
+    if this.live.taut && mag(v)<slow {return "hang";}
+    "swing"
+}
+// A full turn is never needed. Use the shortest unit quaternion mapping
+// measured up onto the goal, then twist the corrected forward around it.
+// No native quaternion getter or assumed Euler convention.
+fn stanceError(u,f,goal,heading) {
+    let c=limit(dot(u,goal),-1.0,1.0);
+    let w=sqrt((1.0+c)*0.5);
+    let q=cross(u,goal);
+    if w>0.001 {q=scale(q,0.5/w);}
+    else {
+        q=if this.swingAxis!=() {unit(plane(this.swingAxis,u))} else {f};
+        if mag(q)<0.9 {q=f;}
+        w=0.0;
+    }
+    if w<0.05 && this.swingAxis!=() && dot(q,this.swingAxis)<0.0 {
+        q=scale(q,-1.0);w= -w;
+    }
+    if mag(q)>0.2 {this.swingAxis=unit(q);}
+    let rotated=plus(f,scale(cross(q,plus(cross(q,f),scale(f,w))),2.0));
+    let forward=unit(plane(heading,goal));
+    let yaw=acos(limit(dot(rotated,forward),-1.0,1.0));
+    if dot(cross(rotated,forward),goal)<0.0 {yaw= -yaw;}
+    // Soft yaw authority leaves room for collision response.
+    let half=0.5*yaw*0.38;
+    let twist=scale(goal,sin(half));
+    let imag=plus(plus(scale(q,cos(half)),scale(twist,w)),cross(twist,q));
+    let real=limit(w*cos(half)-dot(twist,q),-1.0,1.0);
+    if real< -0.05 {imag=scale(imag,-1.0);real= -real;}
+    scale(unit(imag),2.0*acos(real))
+}
+fn stanceUp(pos,v,heading,turn,dt) {
+    let up=vec3(0.0,0.0,1.0);
+    let magnitude=limit(mag(horizontal(v))/36.0,0.0,1.0);
+    let lean=zero();
+    if this.live.linked {
+        let line=unit(diff(this.live.anchor,pos));
+        let load=limit(this.live.tension/(this.live.mass*19.62),0.0,1.0);
+        let accel=cap(horizontal(this.live.a),22.0);
+        this.pullLean=plus(this.pullLean,scale(diff(accel,this.pullLean),blendGain(dt,0.16)));
+        if this.stance=="power" {
+            lean=plus(scale(horizontal(line),0.43),scale(this.pullLean,0.012));
+        } else if this.stance=="hang" {
+            lean=scale(horizontal(line),0.16);
+        } else {
+            lean=plus(scale(horizontal(line),0.17+0.29*load),scale(heading,0.11*magnitude));
+        }
+        lean=plus(lean,scale(turn,0.12*magnitude));
+    } else {
+        this.pullLean=zero();
+        if this.stance=="rise" {
+            lean=scale(heading,-0.09*magnitude);
+        } else {
+            let dive=limit(-v.z/42.0,0.0,1.0);
+            lean=plus(scale(heading,0.14+0.59*magnitude+0.25*dive),scale(turn,0.16));
+        }
+    }
+    unit(plus(up,cap(lean,0.95)))
+}
+// Use the known shoulder and hand offsets. IK receives bounded, blended
+// local positions. Do not feed actual wrist tracking error into motion.
+fn stanceArms(line,distance,v,up,sign,load) {
+    let pull=this.stance=="power";
+    let hang=this.stance=="hang";
+    let chest=plus(vec3(0.0,0.0,0.44),scale(line,if pull {0.065} else {0.035*load}));
+    let shoulder=plus(chest,vec3(sign*0.184,0.0,0.0));
+    let ray=diff(scale(line,distance),shoulder);
+    let reach=if pull {0.59} else if hang {0.56} else {0.53+0.055*load};
+    let hand=plus(shoulder,scale(unit(ray),limit(mag(ray)-0.04,0.0,reach)));
+    let other=plus(chest,vec3(-sign*0.184,0.0,0.0));
+    let trail=cap(scale(v,1.0/17.0),1.0);
+    let offset=if pull {
+        diff(vec3(-sign*0.14,-0.11,-0.10),scale(trail,0.39))
+    } else if hang {
+        plus(scale(up,-0.47),vec3(-sign*0.055,0.06,0.0))
+    } else {
+        let speed=limit(mag(plane(trail,line)),0.0,1.0);
+        diff(plus(vec3(-sign*(0.16+0.25*speed),0.03,0.0),scale(up,-0.31+0.18*speed)),scale(plane(trail,line),0.24))
+    };
+    [hand,plus(other,cap(offset,0.56))]
 }
 
 // ---- airborne.rhai ----
@@ -1488,7 +1602,7 @@ fn initBody() {
     this.resetFlight();
 }
 fn resetFlight() {
-    this.clearPose();this.flightUntil= -1.0;this.bodyPhase="ground";
+    this.resetStance();this.clearPose();this.flightUntil= -1.0;this.bodyPhase="ground";
     this.axisF=();this.axisU=();this.omega=();this.tilt=();this.spinCmd=();
     this.travelFacing=();this.goalUp=();this.bodyPos=();this.bodyStamp= -1.0;
 }
@@ -1548,16 +1662,29 @@ fn rootControl(ped,pos,v,h,air,rag) {
     }
     let lean=limit(mag(travel)*0.009,0.0,if this.live.linked {0.22} else {0.36});
     let target=unit(plus(z,plus(scale(heading,lean),scale(turn,0.22))));
+    if this.stances {target=this.stanceUp(pos,v,heading,turn,dt);}
     this.goalUp=unit(plus(this.goalUp,scale(diff(target,this.goalUp),blendGain(dt,0.14))));
     let error=tiltAxis(u,this.goalUp,f);this.tilt=mag(error);
     if this.experimental || !air || !this.cfg.bodyStabilization || !this.spinWrite || this.omega==() {return;}
     // Only act on an airborne physical body or clear runaway spin.
     // A discontinuity at a task/actor transition is not a spin sample.
     if mag(this.omega)>24.0 || (!rag && mag(this.omega)<2.5) {return;}
-    let yaw=dot(cross(f,heading),u);
-    error=plus(error,scale(u,0.45*yaw));
+    if this.stances {
+        if this.special28 || this.contact28 {return;}
+        error=this.stanceError(u,f,this.goalUp,heading);
+    } else {
+        let yaw=dot(cross(f,heading),u);
+        error=plus(error,scale(u,0.45*yaw));
+    }
     if mag(error)<0.035 && mag(this.omega)<0.12 {return;}
     this.spinCmd=dampSpin(this.omega,error,h,this.cfg);
+    if this.stances {
+        // Keep the rate request close to measured spin, never amplify an
+        // already fast roll, and yield near an impact.
+        let change=cap(diff(this.spinCmd,this.omega),this.cfg.angularAccel*dt);
+        this.spinCmd=cap(plus(this.omega,change),limit(mag(this.omega),this.cfg.maxTurnRate,24.0));
+        this.stanceCorrection=mag(diff(this.spinCmd,this.omega));
+    }
     if finite(this.spinCmd) {native("0x6C024422F1CAC1EA",[ped,this.spinCmd]);}
 }
 fn fallArms(ped,now,v) {
@@ -1573,6 +1700,15 @@ fn fallArms(ped,now,v) {
     if this.experimental {
         right=balance28(this.controlPose,sign);left=balance28(this.controlPose,-sign);
     }
+    if this.stances {
+        let dive=limit(-v.z/40.0,0.0,1.0);
+        let wind=limit(mag(horizontal(v))/38.0,0.0,1.0);
+        let rise=this.stance=="rise";
+        let span=if rise {0.67} else {0.49+0.11*dive};
+        let y=if rise {-0.11} else {-0.18*wind};
+        let z=if rise {0.51} else {0.27+0.15*dive};
+        right=vec3(sign*span,y,z);left=vec3(-sign*span,y,z);
+    }
     this.poseLead=poseBlend(this.poseLead,right,dt,0.15,2.8);
     this.poseFree=poseBlend(this.poseFree,left,dt,0.15,2.8);
     this.ikAt=now;
@@ -1587,7 +1723,7 @@ fn traceVector(v) {
     [v.x,v.y,v.z]
 }
 fn flushAir() {
-    if this.airRows.len()>0 {log("HL28 "+this.airRows);this.airRows=[];}
+    if this.airRows.len()>0 {log("HL29 "+this.airRows);this.airRows=[];}
 }
 fn bodyFrame(now) {
     if !this.bodyValid {return;}
@@ -1604,13 +1740,17 @@ fn bodyFrame(now) {
     let previous=this.bodyPhase;
     if this.releasedNow && mag(this.releaseV)>15.0 {this.releaseUntil=now+0.26;}
     this.controlPose=this.phase28(now,linked,this.live.motor,motion);
+    if this.stances {
+        this.stanceCorrection=();
+        if !linked {this.stance=this.chooseStance(motion,air);}
+    }
     let trial=this.experimental && this.bypass=="" && !this.special28;
     if air {this.flightUntil=now+0.12;}
     if air || now<this.flightUntil {
         this.bodyPhase=if linked {if this.live.motor {"pull"} else {"swing"}} else if motion.z>1.0 {"ascent"} else {"fall"};
         if v==() {this.axisF=();this.axisU=();}
         this.rootControl(ped,pos,motion,h,air,rag);
-        if !linked && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
+        if !linked && !(this.stances && this.special28) && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
             this.fallArms(ped,now,motion);
         }
     } else if previous!="ground" {
@@ -1624,6 +1764,7 @@ fn bodyFrame(now) {
     this.lastRag=rag;this.lastAir=this.actualAir;this.lastFall=this.actualFall;
     this.inputBits=bits;this.wasLinked=linked;
     let braced=this.brace==true || this.guardPed28!=();
+    edge=edge || this.stance!=this.lastStance;this.lastStance=this.stance;
     edge=edge || this.modeEdge || this.controlPose!=this.lastPhase28 || this.lastBrace28!=braced;
     this.modeEdge=false;this.lastPhase28=this.controlPose;this.lastBrace28=braced;
     if edge || (now>=this.airNext && (linked || air || rag)) {
@@ -1631,13 +1772,14 @@ fn bodyFrame(now) {
         let cost=this.armUs+((seconds()-t)*1000000.0).round().to_int();
         let observed=if rag {"ragdoll"} else if this.upState {"getting up"} else if this.chute28 {"parachute fall"}
             else if this.actualFall {"falling"} else if this.actualAir {"air"} else {"ground flags"};
-        let selected=if this.experimental {"P28"} else {"P27"};
+        let selected=if this.stances {"P29"} else if this.experimental {"P28"} else {"P27"};
         let ikAge=if this.ikAt>=0.0 {now-this.ikAt} else {()};
         this.airRows.push([now,bits,this.rawLT,this.pressure,this.actualAir,this.actualFall,rag,this.bodyPhase,
             linked,traceVector(this.axisF),traceVector(this.axisU),traceVector(this.omega),traceVector(this.spinCmd),this.tilt,this.alignment,traceVector(v),traceVector(cmd),h,cost,
             this.motorJ,this.residualJ,this.reconcileJ,this.controlJ,this.frameMs,braced,this.lossJ,this.setupJ,this.live.length,this.live.reelSpeed,this.live.tension,this.pin!=(),this.poseMode,this.cfg.bodyStabilization && !this.experimental,this.cfg.airbornePosing && this.cfg.controlledSwingPose,this.cfg.winchTuning,
             selected,this.controlPose,observed,this.priorDrive,this.priorMode,traceVector(this.priorCmd),
-            traceVector(this.travelDelta),this.trackingError,this.contact28,this.bypass,ikAge]);
+            traceVector(this.travelDelta),this.trackingError,this.contact28,this.bypass,ikAge,
+            if this.stances {this.stance} else {()},traceVector(this.goalUp),this.wristError,this.stanceCorrection]);
         this.motorJ=0.0;this.residualJ=0.0;this.reconcileJ=0.0;this.controlJ=0.0;this.lossJ=0.0;this.setupJ=0.0;
         this.airNext=now+0.12;
     }
@@ -1668,7 +1810,7 @@ fn tick() {
         this.countdown=if this.cfg.diagnosticMode {2} else {7};
     }
     this.countdown-=1;
-    this.bodyValid=false;this.alignment=();this.armUs=0;this.releasedNow=false;
+    this.bodyValid=false;this.alignment=();this.wristError=();this.armUs=0;this.releasedNow=false;
     this.travelTick(startTime);
     if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
     if this.sample {
@@ -1778,13 +1920,13 @@ fn start() {
         "0x18AFB44582A4E077","0xA7E3A4AAB81B1688","0x0430B50DC8065BD9","0xB68DFF497791C813"] {
         if !native_exists(id) {log("Missing required binding "+id);notify("Highline unavailable. See RhaiHook.log");return;}
     }
-    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
+    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F3","F4","F5","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
-    log("HL28 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge");
+    log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
     this.readSwitch();
-    notify("P28 ready | F4 P27  F5 Controlled | P27 selected");
-    log("Highline 4.4-L5-P28 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P29 ready | F3 Stances  F4 Original  F5 Controlled | F4 selected");
+    log("Highline 4.4-L5-P29 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if !release {this.resetControl();}
@@ -1884,7 +2026,7 @@ fn takePhysics(ped) {
     native("0x5EF7C058F31248D7",[ped,false]);
     // Keep normal ground departure available. The controller needs the
     // falling state to hand movement to physics during takeoff.
-    this.brace=!this.experimental && this.canBrace && native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
+    this.brace=!this.stances && !this.experimental && this.canBrace && native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
     if this.brace {native("0xA95AB1D54ED7C88F",[ped,false]);}
 }
 fn observeFree(ped,pos,dt) {
@@ -2246,12 +2388,13 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     let airborne=tumble || this.actualAir || this.actualFall;
     if airborne {this.poseUntil=now+0.11;}
     let trial=this.experimental && this.bypass=="" && !this.special28;
+    if this.stances {this.stance=this.chooseStance(live.v,airborne);}
     if trial {this.controlPose=this.phase28(now,true,want,live.v);}
     let flight=(now<this.poseUntil || (trial && (want || now<this.controlUntil))) && !this.stride;
     this.counts[8]+=1;
     if tumble {this.counts[7]+=1;}
     let posed=false;
-    if this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && (!this.experimental || trial) {
+    if this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
         posed=this.airGrip(ped,pos,live,now,tumble);
         if !posed && this.poseAt!=() && now-this.poseAt<0.10 {posed=true;}
     }
@@ -2303,7 +2446,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P28 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P29 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.

@@ -92,13 +92,13 @@ fn start() {
         "0x18AFB44582A4E077","0xA7E3A4AAB81B1688","0x0430B50DC8065BD9","0xB68DFF497791C813"] {
         if !native_exists(id) {log("Missing required binding "+id);notify("Highline unavailable. See RhaiHook.log");return;}
     }
-    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
+    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F3","F4","F5","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
-    log("HL28 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge");
+    log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
     this.readSwitch();
-    notify("P28 ready | F4 P27  F5 Controlled | P27 selected");
-    log("Highline 4.4-L5-P28 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P29 ready | F3 Stances  F4 Original  F5 Controlled | F4 selected");
+    log("Highline 4.4-L5-P29 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if !release {this.resetControl();}
@@ -198,7 +198,7 @@ fn takePhysics(ped) {
     native("0x5EF7C058F31248D7",[ped,false]);
     // Keep normal ground departure available. The controller needs the
     // falling state to hand movement to physics during takeoff.
-    this.brace=!this.experimental && this.canBrace && native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
+    this.brace=!this.stances && !this.experimental && this.canBrace && native_bool("0xB68DFF497791C813",[ped]) && !native_bool("0xA7E3A4AAB81B1688",[ped]);
     if this.brace {native("0xA95AB1D54ED7C88F",[ped,false]);}
 }
 fn observeFree(ped,pos,dt) {
@@ -560,12 +560,13 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     let airborne=tumble || this.actualAir || this.actualFall;
     if airborne {this.poseUntil=now+0.11;}
     let trial=this.experimental && this.bypass=="" && !this.special28;
+    if this.stances {this.stance=this.chooseStance(live.v,airborne);}
     if trial {this.controlPose=this.phase28(now,true,want,live.v);}
     let flight=(now<this.poseUntil || (trial && (want || now<this.controlUntil))) && !this.stride;
     this.counts[8]+=1;
     if tumble {this.counts[7]+=1;}
     let posed=false;
-    if this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && (!this.experimental || trial) {
+    if this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
         posed=this.airGrip(ped,pos,live,now,tumble);
         if !posed && this.poseAt!=() && now-this.poseAt<0.10 {posed=true;}
     }
@@ -617,7 +618,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P28 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P29 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.

@@ -1,6 +1,6 @@
 {
   "scope": "Rhai WASM and mocked game host. No live gameplay.",
-  "script_sha256": "44da83679aa7b227005a188142e510feec25a67c91eb28669c9da3a529265c5b",
+  "script_sha256": "8c8657afc8fbcf20f62fdbc70e86e444cd71603412a8fff55ee67faefca0b300",
   "runtime_sha256": "4aa7eb923d5772cb6da4b03c019e4ae203573a63a987396829f05381e79def37",
   "sdk_checked": true,
   "results": {
@@ -381,6 +381,9 @@
     ],
     "controlled": [
       "guard on departure, paired motor, release, native recovery, chain, F4, landing"
+    ],
+    "stances": [
+      "F4 trajectory parity, release, recatch, quaternion, switches, landing"
     ]
   }
 }

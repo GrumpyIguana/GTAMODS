@@ -20,7 +20,7 @@ fn tick() {
         this.countdown=if this.cfg.diagnosticMode {2} else {7};
     }
     this.countdown-=1;
-    this.bodyValid=false;this.alignment=();this.armUs=0;this.releasedNow=false;
+    this.bodyValid=false;this.alignment=();this.wristError=();this.armUs=0;this.releasedNow=false;
     this.travelTick(startTime);
     if this.enabled && this.bodyValid {this.bodyFrame(startTime);}
     if this.sample {

@@ -1,7 +1,7 @@
 // F4 keeps P27 ownership. F5 changes only ragdoll permission and IK.
 // No animation task has verified independent root motion on this build.
 fn initControl() {
-    this.experimental=false;this.modeEdge=false;this.modeKeys=0;
+    this.stances=false;this.experimental=false;this.modeEdge=false;this.modeKeys=0;
     this.canBrace=native_exists("0xA95AB1D54ED7C88F");
     this.canImpact=native_exists("0x38B06F0020E78AE1");
     this.canRecover=native_exists("0x0D0FF113D58B1E2A");
@@ -29,27 +29,35 @@ fn resetControl() {
     this.priorCmd=();this.priorPoint=();this.priorDrive="none";this.ikAt= -1.0;
 }
 fn selectControl() {
-    let keys=if key_down("F4") || key_pressed("F4") {1} else if key_down("F5") || key_pressed("F5") {2} else {0};
+    let keys=if key_down("F4") || key_pressed("F4") {1} else if key_down("F5") || key_pressed("F5") {2} else if key_down("F3") || key_pressed("F3") {3} else {0};
     let press=keys!=0 && keys!=this.modeKeys;this.modeKeys=keys;
     if !press {return;}
     if keys==2 && !this.canBrace {notify("P28 unavailable | no ragdoll control");return;}
     let next=keys==2;
-    if this.experimental!=next {
+    let active=keys==3;
+    if this.experimental!=next || this.stances!=active {
         this.flushAir();this.modeEdge=true;
         if next && this.brace==true {
             // Transfer the existing permission without a one-frame gap.
             this.guardPed28=this.owner;this.brace=false;
         }
         if !next {
-            let transfer=this.guardPed28!=() && this.guardPed28==this.owner && !this.stride &&
+            let transfer=!active && this.guardPed28!=() && this.guardPed28==this.owner && !this.stride &&
                 native_bool("0xB68DFF497791C813",[this.owner]) && !native_bool("0xA7E3A4AAB81B1688",[this.owner]);
             if transfer {this.brace=true;this.guardPed28=();}
             this.unbrace28();
         }
+        if active && this.brace==true {
+            if this.owner!=() && native_bool("0xD1F0E9882BD42914",[this.owner]) {
+                native("0xA95AB1D54ED7C88F",[this.owner,true]);
+            }
+            this.brace=false;
+        }
+        this.stances=active;this.resetStance();
         this.experimental=next;this.bypass="";this.missTime=0.0;
         this.launchTest=();this.launchChecked=false;this.controlUntil= -1.0;this.releaseUntil= -1.0;
     }
-    let msg=if next {"P28 | Controlled trial"} else {"P27 | Original traversal"};
+    let msg=if active {"P29 | Procedural stances"} else if next {"P28 | Controlled trial"} else {"P27 | Original traversal"};
     notify(msg);log(msg);
 }
 fn hold28(ped) {
@@ -61,7 +69,7 @@ fn hold28(ped) {
 fn yield28(reason,now) {
     this.unbrace28();this.bypass=reason;this.rearmAt=now+0.45;
     this.missTime=0.0;this.modeEdge=true;
-    log("HL28 native recovery "+reason);
+    log("HL29 native recovery "+reason);
 }
 // Match the previous writer to this frame's world displacement. Never
 // compare a fresh climbing command to a pre-command ground observation.
@@ -139,7 +147,7 @@ fn balance28(phase,side) {
 fn recordControl(now) {
     let linked=this.live.linked;
     let moving=linked && !this.stride;
-    let mode=if this.experimental {"P28"} else {"P27"};
+    let mode=if this.stances {"P29"} else if this.experimental {"P28"} else {"P27"};
     let owner=if moving {"solver"} else if this.releasedNow && this.exitReady {"release"} else {"native"};
     let powered=moving && this.live.motor;
     if !powered {this.launchChecked=false;}
@@ -151,7 +159,7 @@ fn recordControl(now) {
         let elapsed=now-this.launchTest.at;
         let lifted=(this.actualAir || this.actualFall) && rise>0.20;
         if lifted || elapsed>=0.35 || !powered {
-            log("HL28 launch "+this.launchTest.mode+" seconds "+elapsed+" rise "+rise+" lifted "+lifted+" rag "+this.actualRag);
+            log("HL29 launch "+this.launchTest.mode+" seconds "+elapsed+" rise "+rise+" lifted "+lifted+" rag "+this.actualRag);
             if this.experimental && powered && !lifted && elapsed>=0.35 && rise<0.15 && this.guardPed28!=() && !this.actualAir && !this.actualFall {
                 this.yield28("ground stall",now);
             }
