@@ -387,7 +387,7 @@ impl Painter {
             self.target.Clear(Some(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }));
             for p in prims {
                 match p {
-                    Prim::Glove(hand) => hand.paint(&self.target,ox,oy)?,
+                    Prim::Glove(_) => {},
                     Prim::Hellfire(_) => {},
                     Prim::Silk(strokes,_,night) => {
                         let palette=if *night {&crate::silk::NIGHT} else {&crate::silk::PALETTE};
@@ -415,11 +415,14 @@ impl Painter {
             }
             self.target.EndDraw(None, None)?;
         }
-        if prims.iter().any(|p| matches!(p,Prim::Hellfire(_))) {
+        if prims.iter().any(|p| matches!(p,Prim::Hellfire(_) | Prim::Glove(_))) {
             // D2D has finished. Blend only the effect bounds into our top-down DIB.
             // SAFETY: exclusively owned 32-bit DIB, allocated for the full surface.
             unsafe { windows_sys::Win32::Graphics::Gdi::GdiFlush(); }
             let bytes=unsafe {std::slice::from_raw_parts_mut(surface.bits,(surface.w*surface.h*4) as usize)};
+            for p in prims {
+                if let Prim::Glove(hand)=p {hand.paint(bytes,surface.w,w,h,ox,oy);}
+            }
             let mut dst=crate::hellfire::Canvas::new(bytes,surface.w,w,h,ox,oy);
             for p in prims {if let Prim::Hellfire(fx)=p {fx.paint(&mut dst);}}
         }
@@ -635,6 +638,13 @@ pub(crate) mod tests {
 
     #[test]
     fn p34_glove_paint() {
+        if let Ok(path)=std::env::var("P34_HAND_SAMPLE"){
+            let mut poses=Vec::new();
+            for (x,curl,side) in [(0.14,0.,-1.),(0.42,0.47,1.),(0.67,1.,1.),(0.88,0.1,1.)] {
+                poses.push(Item::Glove([x,0.45,side,curl,0.8*(1.-curl),curl,0.,0.25,1.25,0.]));
+            }
+            render_png(&poses,&[],std::path::Path::new(&path));
+        }
         let mut p=Painter::new().unwrap();
         let items=[Item::Glove([0.7,0.68,1.,1.,0.,0.8,0.,0.4,1.,0.]),
                    Item::Glove([0.3,0.78,-1.,0.,0.75,0.,0.7,0.3,1.,0.]),
