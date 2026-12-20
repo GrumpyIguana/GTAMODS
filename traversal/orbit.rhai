@@ -1,5 +1,6 @@
 // Independent yaw/pitch, in the same radians as the final rendered view.
 fn initOrbit() {
+    this.initEyes();
     this.orbit=0;this.orbitOK=true;this.orbitUntil= -1.0;this.boomRay=0;
     this.haveFov=native_exists("0x311391AF095691A5") && native_exists("0x77262BD6D89991A6");
     this.lookX=joaat("INPUT_LOOK_LR");
@@ -8,6 +9,7 @@ fn initOrbit() {
     }
 }
 fn endOrbit() {
+    if this.fpId!=0 || this.fpHidden!=() {this.closeEyes();}
     if this.orbit==0 {return;}
     let id=this.orbit;this.orbit=0;this.boomRay=0;this.orbitUntil= -1.0;
     if native_bool("0x89B028FBEAC52BA8",[id]) {

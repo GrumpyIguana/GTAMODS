@@ -8,7 +8,7 @@ for i in 0..18 {
 }
 if move.suns.len()!=1 {throw ["tap",move.cast];}
 let shot=move.suns[0];
-if abs(mag(shot.v)-45.0)>0.001 || mag(diff(shot.p,plus(move.pos,vec3(0.16,0.55,0.47))))>0.001 || mag(move.hostV)<3.9 {throw "moving origin";}
+if abs(mag(shot.v)-54.0)>0.001 || mag(diff(shot.p,plus(move.pos,vec3(0.16,0.55,0.47))))>0.001 || mag(move.hostV)<3.9 {throw "moving origin";}
 let miss=move;miss.noImpact=true;miss.cfg.solarLife=0.10;
 for i in 0..6 {miss.frame();}
 if miss.suns.len()>0 || miss.blasts!=0 {throw "expiry";}
@@ -20,7 +20,7 @@ for i in 0..84 {hold.frame();}
 if hold.cast!="CHARGING" || hold.charge!=1.0 || hold.suns.len()!=0 {throw "held";}
 hold.keys=[];hold.angle=1.3;
 for i in 0..10 {hold.frame();if hold.cast=="RELEASE" {break;}}
-if abs(mag(hold.suns[0].v)-75.0)>0.001 || mag(cross(unit(hold.suns[0].v),diff(hold.crossPoint,hold.suns[0].p)))>0.001 {throw "speed or aim";}
+if abs(mag(hold.suns[0].v)-90.0)>0.001 || mag(cross(unit(hold.suns[0].v),diff(hold.crossPoint,hold.suns[0].p)))>0.001 {throw "speed or aim";}
 hold.frame();if hold.sweepRadius!=0.50 || hold.power!=7.5 {throw "charged hit";}
 let q=s;q.air=true;q.noFloor=true;q.keys=["PAD_RT"];q.blasts=0;
 for i in 0..6 {q.frame();}

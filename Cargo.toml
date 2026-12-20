@@ -16,6 +16,7 @@ rhai = { version = "1.27.0", features = ["sync"] }
 iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "encoder", "block_encoder", "instr_info"] }
 windows-sys = { version = "0.61.2", features = [
     "Win32_Foundation",
+    "Win32_Media_Audio",
     "Win32_Graphics_Gdi",
     "Win32_UI_HiDpi",
     "Win32_Security",
@@ -35,6 +36,7 @@ windows-sys = { version = "0.61.2", features = [
 ] }
 windows = { version = "0.62.2", features = [
     "Win32_Foundation",
+    "Win32_Media_Audio",
     "Win32_Graphics_Direct2D",
     "Win32_Graphics_Direct2D_Common",
     "Win32_Graphics_DirectWrite",

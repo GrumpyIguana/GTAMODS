@@ -24,8 +24,8 @@ fn initFire() {
 }
 // Resolve the reticle at the actual surface depth, independent of web targets.
 fn shotTarget(ped,pos) {
-    let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
-    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let eye=if this.fpId!=0 {this.fpEye} else {native_vec3("0x13D4BE90ACAD1FDA",[])};
+    let rot=if this.fpId!=0 {this.fpAngles} else {native_vec3("0x7A22D9359FD97A42",[2])};
     if !finite(eye) || !finite(rot) || mag(diff(eye,pos))>42.0 {return ();}
     let view=scale(facing(rot),cos(rot.x));view.z=sin(rot.x);
     let far=plus(eye,scale(view,250.0));

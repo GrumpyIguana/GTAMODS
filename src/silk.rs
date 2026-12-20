@@ -77,7 +77,8 @@ pub fn weave(data:&[f32;9],w:f32,h:f32)->Vec<Stroke> {
  let k=h/1080.; let time=age.max(0.);
  if len<3.*k || len>w.hypot(h)*1.05 {return out;}
  let n=path.normal().mul(1./len);
- let tension=taut.clamp(0.,1.);
+ let wrist=taut>=2.;
+ let tension=if wrist {(taut-2.).clamp(0.,1.)}else{taut.clamp(0.,1.)};
  let reach=0.102+0.00046*dist.min(130.);
  let progress=(time/reach).clamp(0.,1.);
  let lead=1.-(1.-progress).powf(1.35);
@@ -101,9 +102,9 @@ pub fn weave(data:&[f32;9],w:f32,h:f32)->Vec<Stroke> {
       +(1.-settle)*pulse*(28.*t-time*38.).sin()*6.1;
   let drift=(t*6.5-time*2.9+seed).sin()*(0.7+3.4*(1.-tension));
   let bow=P(0.,envelope*(10.2-8.7*tension)*span*k);
-  start.add(path.mul(t)).add(n.mul((drift+snap)*size*envelope)).add(bow)
+  start.add(path.mul(t)).add(n.mul((drift+snap+if wrist {0.64*tension*(time*48.-t*34.).sin()}else{0.})*size*envelope)).add(bow)
  };
- let width=|t:f32| size*(1.44-0.77*t)*(1.+0.15*(51.*t+seed).sin()+0.08*(113.*t).cos());
+ let width=|t:f32| size*(if wrist {0.50+1.53/(1.+5.*t)}else{1.44-0.77*t})*(1.+0.15*(51.*t+seed).sin()+0.08*(113.*t).cos());
  let loops=3.2+span*2.15;
  let strand=|t:f32,j:usize| {
   let phase=(t*loops*PI+0.76*(22.*t+seed).sin()+0.55*t).sin();

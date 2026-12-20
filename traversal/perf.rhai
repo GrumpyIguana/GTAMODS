@@ -23,6 +23,9 @@ fn tick() {
     this.bodyValid=false;this.alignment=();this.wristError=();this.armUs=0;this.releasedNow=false;
     this.sunFrame=false;
     this.travelTick(startTime);
+    if this.vmOK && this.fpId!=0 {
+        try {this.handFrame(startTime);} catch (err) {this.vmOK=false;log("P34 presentation fallback "+err);}
+    }
     if this.rideMode {
         if !this.enabled || this.actor==() {this.retireRide("inactive");}
         else if this.rideAnim {
@@ -35,6 +38,9 @@ fn tick() {
     if this.previewOpen || key_pressed("F11") {this.previewTick(startTime);}
     if this.sunFrame {this.solarTick(this.actor,this.sunRoot);}
     else if this.cast!="IDLE" || this.suns.len()>0 || this.bursts.len()>0 {this.clearSolar();}
+    if this.musicOK {
+        try {this.musicTick(startTime);} catch (err) {this.musicNext=startTime+4.0;log("Music signal retry "+err);}
+    }
     if this.sample {
         let total=((seconds()-startTime)*1000000.0).round().to_int();
         this.cost[0]=if !this.enabled {0} else if !this.live.linked {1} else if this.live.motor {3} else {4};

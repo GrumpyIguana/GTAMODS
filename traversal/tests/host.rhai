@@ -8,6 +8,8 @@ fn floatout() {0.5}
 fn draw_text(s,x,y) {}
 fn draw_text(s,x,y,o) {}
 fn draw_rect(x,y,w,h,c) {}
+fn draw_glove(v) {if v.len()!=10 {throw "glove";}}
+fn air_sound(v) {if v.len()!=8 {throw "mix";}}
 fn draw_silk(v) {if v.len()!=9 {throw "silk";}}
 fn hide() {}
 fn notify(msg) {}
@@ -26,8 +28,9 @@ fn native_float(name,args) {
     if name=="0xEB31C3C7A18DFDD6" {return this.dt;}
     if name=="0x91D0AAF83DCF226A" {return this.heading;}
     if name=="0xACD84A9C13C36472" || name=="0x13ADF63AA47B2F63" {
+        if args[1]==this.attack {return if this.analogTrigger==true {0.84} else {0.0};}
         if args[1]==this.throttleKey {return if this.contains("pressureInput") {this.pressureInput} else {0.0};}
-        if args[1]==this.lookX {return this.pan;}
+        if args[1]==this.lookX {return if this.contains("pan") {this.pan} else {0.0};}
         if args[1]==this.lookY {return if this.contains("lookAxis") {this.lookAxis} else {0.0};}
         if !this.contains("axes") || ((this.raw==true)!=(name=="0x13ADF63AA47B2F63")) {return 0.0;}
         if args[1]==this.moveX {return this.axes.x;}
@@ -52,6 +55,7 @@ fn native_vec3(name,args) {
         let v=args[1];let r=if this.contains("roll") {this.roll} else {0.0};
         return plus(this.pos,vec3(v.x*cos(r)+v.z*sin(r),v.y,v.z*cos(r)-v.x*sin(r)));
     }
+    if name=="0xD560FCBB94ED0EE3" {return this.mockEye;}
     if name=="GET_ENTITY_COORDS" {return this.pos;}
     if name=="0x13D4BE90ACAD1FDA" {return plus(this.pos,vec3(0.0,-3.0,2.0));}
     if name=="0x7A22D9359FD97A42" {if this.rendering==true && this.contains("mockRot") {return this.mockRot;} return vec3(0.42,0.0,this.angle);}
@@ -59,8 +63,12 @@ fn native_vec3(name,args) {
     throw name;
 }
 fn native_bool(name,args) {
+    if name=="0x6F9A64F38E2B40A7" {return this.loading==true;}
+    if name=="0x9C3A7C8B37E7C516" {return this.arrest==true;}
+    if ["0xE152AEA6B1DF64D3","0x32F80E5ECB9E97D7"].contains(name) {return this.fighting==true;}
+    if name=="0x6A8DA5B50C5DE432" {return this.gameTrigger==true;}
     if ["0xF848F103C6D37271","0x622A2E49ED7C4747","0x5C8A0210F5D85AB9"].contains(name) {return true;}
-    if name=="0x805BFB3500369134" {return args[0]==1;}
+    if name=="0x805BFB3500369134" {return args[0]==1 && this.hidden!=true;}
     if name=="0xF0BA562555D0522C" {return args[0]==82;}
     if name=="0x40A63F48119529C5" || name=="0x6B68FAC1EAB5C3AD" {return this.carriedMock==true;}
     if name=="0xF280EAF2AC80BB34" {return true;}
@@ -95,8 +103,11 @@ fn native_bool(name,args) {
     throw name;
 }
 fn native_int(name,args) {
+    if name=="0xF6740262543ACD06" {return if this.wanted==true {2} else {0};}
+    if name=="0xD81D48E75A8E2B98" {return 0;}
     if name=="0x6DEF2C9A2589560C" {return 12345;}
     if name=="0xF608CDCF55A4837C" {
+        if args[3]==17 {return 39;}
         this.sweepRadius=args[2];this.crossPoint=args[1];return if this.noImpact==true {39} else {37};
     }
     if name=="0x5CE1AA79C886F927" {
@@ -114,6 +125,7 @@ fn native_int(name,args) {
         if args[0]==this.pos && abs(args[1].z-this.pos.z+1.28)<0.00001 {
             this.footSample=diff(this.pos,vec3(0.0,0.0,1.0));return 25;
         }
+        if args[2]==19 && this.fpId!=0 && args[0]==this.fpEye {this.lastEyeRay=args[0];return 21;}
         if mag(diff(args[0],this.pos))>2.0 {
             if this.carTarget==true && args[2]==19 {return 56;}
             return 21;
@@ -147,6 +159,8 @@ fn carrier_result() {82}
 fn carrier_heading(v) {0.0}
 fn carrier_remove() {}
 fn native(name,args) {
+    if name=="0x611B6219061182BE" {this.mockEye=args[1];return;}
+    if name=="0x37B27ED0E86B4B03" && args[0]==1 {this.hidden=!args[1];return;}
     if ["0xF7D1A79123E63D77","0x9DB903CF05D701C5","0xD742B065B5269106","0x37B27ED0E86B4B03","0xF6BAC47309907DF6","0x294E68AB82610485","0x0121BBE16337CEB2"].contains(name) {return;}
     if name=="0x54F86920946442C7" {this.carriedMock=true;return;}
     if name=="0x4071352C9B321629" {this.carriedMock=false;return;}

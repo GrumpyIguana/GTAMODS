@@ -494,6 +494,20 @@ fn drawing(e: &mut Engine) {
         if data[0]>=0.0 {push_item(Item::Hellfire(data))?;}
         Ok(true)
     });
+    e.register_fn("draw_glove", |args:Array| -> RhaiResultOf<()> {
+        let mut data=[0f32;10];
+        if args.len()!=data.len(){return Err("glove layout".into());}
+        for (d,v) in data.iter_mut().zip(&args){*d=number(v)? as f32;}
+        if data.iter().all(|v|v.is_finite() && v.abs()<=3.){push_item(Item::Glove(data))?;}
+        Ok(())
+    });
+    e.register_fn("air_sound", |args:Array| -> RhaiResultOf<()> {
+        let mut data=[0f32;8];
+        if args.len()!=data.len(){return Err("air mix layout".into());}
+        for (d,v) in data.iter_mut().zip(&args){*d=number(v)? as f32;}
+        if data.iter().all(|v|v.is_finite()){crate::airmix::send(data);}
+        Ok(())
+    });
     e.register_fn("draw_silk", |args: Array| -> RhaiResultOf<()> {
         if args.len()!=9 {return Err("silk: expected 9 parameters".into());}
         let mut data=[0.0f32;9];

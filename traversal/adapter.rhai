@@ -54,6 +54,12 @@ fn finishPull(pos,reason) {
     this.attempt=();this.demand=0.0;
 }
 fn start() {
+    this.musicNext=0.0;this.musicLast="";this.musicBeat=0.0;this.musicCalm=0.0;
+    this.musicOK=true;this.musicStarted=false;this.musicReadyAt=0.0;
+    this.musicLoadingCheck=native_exists("0x6F9A64F38E2B40A7");
+    for id in ["0xF6740262543ACD06","0x9C3A7C8B37E7C516"] {
+        if !native_exists(id) {this.musicOK=false;log("Music unsupported "+id);}
+    }
     this.initRide();this.initPreview();
     this.startGuard();
     this.attempt=();
@@ -76,6 +82,7 @@ fn start() {
     this.live=bodyState(zero(),zero(),this.cfg);
     this.lookY=joaat("INPUT_LOOK_UD");this.throttleKey=joaat("INPUT_AIM");this.boostTime=0.0;this.pressure=0.0;this.ltGap=0.0;this.ltSource=0;this.activeStick=false;this.quiet=0.0;
     this.moveX=joaat("INPUT_MOVE_LR");this.moveY=joaat("INPUT_MOVE_UD");
+    this.nativePress=native_exists("0x6A8DA5B50C5DE432");
     this.attack=joaat("INPUT_ATTACK");this.altAttack=joaat("INPUT_ATTACK2");
     this.jump=joaat("INPUT_JUMP");this.sprint=joaat("INPUT_SPRINT");
     this.unboundMove=native_exists("0x13ADF63AA47B2F63");
@@ -93,13 +100,16 @@ fn start() {
         "0x18AFB44582A4E077","0xA7E3A4AAB81B1688","0x0430B50DC8065BD9","0xB68DFF497791C813"] {
         if !native_exists(id) {log("Missing required binding "+id);notify("Highline unavailable. See RhaiHook.log");return;}
     }
-    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F3","F4","F5","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
+    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F1","F2","F3","F4","F5","F8","MOUSELEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
     log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
+    // A persisted launcher command is not a fresh toggle.
+    let initial=load_data();
+    if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P32 | F2 animated carrier | F4 original | RT web + A reel");
-    log("Highline 4.4-L5-P32 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.1 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.1 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -113,6 +123,7 @@ fn restore(release) {
     let who=this.owner;
     let b=this.live;
     let v=b.unhook();
+    b.g=vec3(0.0,0.0,-this.cfg.gravity);b.a=b.g;
     if this.riding {this.rideRelease=seconds()+0.32;this.ridePos=b.p;}
     // Restore per-actor gravity on RT up, shutdown, script reload, and
     // invalid gameplay transitions. No global physics changes.
@@ -129,7 +140,7 @@ fn restore(release) {
     if !release || this.bodyPhase=="ground" {this.resetFlight();}
     log("Detach / handoff "+release+" / velocity "+v);
 }
-fn stop() {this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.endOrbit();this.restore(true);this.resetControl();this.releaseGuard();hide();}
+fn stop() {this.endOrbit();this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.restore(true);this.resetControl();this.releaseGuard();hide();}
 // The gait flags can persist in open air. Require a recent walkable floor
 // under the character and expire it on a miss or a change of location.
 fn floorBelow(pos,now) {
@@ -169,6 +180,7 @@ fn latch(ped,pos,hit,now) {
         if elapsed>0.001 {speed=cap(scale(diff(current,hit.p),1.0/elapsed),110.0);}
         attachPoint=current;b.v=diff(b.v,speed);
     }
+    b.g=vec3(0.0,0.0,-this.cfg.swingGravity);
     if !b.bindLine(attachPoint) {return;}
     this.pin=hit.pin;this.pinVelocity=speed;
     this.towStart= -1.0;this.towTrace= -1.0;this.towActive=false;
@@ -302,18 +314,35 @@ fn confirmedWall(ped,pos,u,now) {
 // Leave headroom below the observed engine limit. The cable may go slack
 // when the body coasts faster than the motor. Never clip free velocity.
 fn smoothDrum(b,c,requested,dt) {
-    let side=mag(b.tangent);
+    // Reserve enough cable for angular momentum and drum braking.
+    // Stop adding power before a short radius amplifies sideways speed.
     let radius=mag(diff(b.p,b.anchor));
-    let angular=side*radius;
-    // Forecast tangential speed after one callback of shortening.
-    let remaining=limit(b.length-requested*dt,c.minLength,b.length);
+    let angular=mag(plane(b.v,radiusDir(b)))*radius;
+    let ceiling=c.swingBudget;
+    let reserve=max(c.minLength,angular/ceiling);
+    let room=max(0.0,b.length-reserve);
+    let remaining=max(c.minLength,b.length-requested*dt);
     let predicted=angular/remaining;
-    let budget=sqrt(limit(76.0*76.0-predicted*predicted,0.0,76.0*76.0));
-    // Ease off over the last braking distance before the drum hits its stop.
-    let room=limit(b.length-c.minLength,0.0,b.length);
+    let budget=sqrt(max(0.0,ceiling*ceiling-predicted*predicted));
     let brake=85.0;
     let next=sqrt(2.0*brake*room+brake*brake*dt*dt)-brake*dt;
     limit(requested,0.0,limit(next,0.0,budget))
+}
+// Active winch brake. Use actual distance, even when the line is slack.
+// Ease into the final meters and leave sideways and outward motion alone.
+fn brakeApproach(c,h) {
+    let room=max(0.0,mag(diff(this.p,this.anchor))-c.minLength);
+    let step=c.approachBrake*h;
+    let speed=min(c.approachGain*room,sqrt(2.0*c.approachBrake*room+step*step)-step);
+    let n=radiusDir(this);
+    let excess= -dot(this.v,n)-speed;
+    if excess>0.0 {
+        this.v=plus(this.v,scale(n,min(excess,2.0*step)));
+        this.sampleMotion();
+    }
+    this.reelSpeed=min(this.reelSpeed,speed);
+    this.motorTarget=min(this.motorTarget,speed);
+    speed
 }
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
@@ -392,7 +421,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         let boost=this.pressure*(0.70+0.30*this.boostTime/c.boostSeconds);
         c.reelAcceleration=c.poweredAcceleration+(c.boostAcceleration-c.poweredAcceleration)*this.pressure;
         let requested=this.pullLimit*(base+(1.0-base)*boost);
-        if air && this.pin==() {
+        if (air || this.actualRag || this.actualFall || mag(b.v)>30.0) && this.pin==() {
             requested=smoothDrum(b,c,requested,dt);
             if c.winchTuning {
                 // Limit positive motor demand, never existing world speed.
@@ -470,6 +499,10 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         }
     }
     if air || stopped {this.launchPending=false;this.launchUntil= -1.0;}
+    if want && !this.supported && !stopped && this.pin==() && b.anchor.z>pos.z {
+        let approach=b.brakeApproach(c,dt);
+        c.maximumReelSpeed=min(c.maximumReelSpeed,approach);
+    }
     let planes=if c.customCollisionPrevention {this.contactsAt(ped,pos,b.v,now)} else {[]};
     // Outside the constraint after a native impact, solve at the boundary.
     // Recover the gap by bounded radial velocity only. No position writes.
@@ -572,7 +605,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
 fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     let poseBegin=seconds();
     let tumble=this.actualRag;
-    let wrist=this.sampleGrip(ped,pos,now,tumble);
+    let wrist=if this.fpId!=0 {()} else {this.sampleGrip(ped,pos,now,tumble)};
     if wrist!=() {this.alignment=dot(unit(wrist),unit(diff(this.hook,pos)));}
     let airborne=tumble || this.actualAir || this.actualFall;
     if airborne {this.poseUntil=now+0.11;}
@@ -583,7 +616,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     this.counts[8]+=1;
     if tumble {this.counts[7]+=1;}
     let posed=false;
-    if !this.riding && this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
+    if this.fpId==0 && !this.riding && this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
         posed=this.airGrip(ped,pos,live,now,tumble);
         if !posed && this.poseAt!=() && now-this.poseAt<0.10 {posed=true;}
     }
@@ -594,7 +627,10 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
         log("HL45 grip "+this.poseMode+" reach "+mag(wrist)+" targetReach "+desired+
             " alignment "+dot(unit(wrist),unit(diff(this.hook,pos))));
     }
-    let palm=if !this.riding && (posed || flight || (this.experimental && !trial)) {
+    let palm=if this.fpId!=0 {
+        if this.lead==0 {this.lead=4;this.handBone=7966;}
+        this.eyePalm(1.0,0.52)
+    } else if !this.riding && (posed || flight || (this.experimental && !trial)) {
         if wrist==() {()} else {plus(pos,wrist)}
     } else {this.aimGrip(ped,pos,wrist,now-this.struck,tumble)};
     this.armUs=((seconds()-poseBegin)*1000000.0).round().to_int();
@@ -602,7 +638,9 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     if this.project && palm!=() {
         // Draw at the measured hand even while the IK target is blending.
         let webAt=if this.sample {seconds()} else {0.0};
-        silk(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);
+        if this.fpId!=0 {
+            if !this.vmOK {this.eyeWeb(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);}
+        } else {silk(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);}
         if this.sample {this.cost[7]+=((seconds()-webAt)*1000000.0).round().to_int();}
     }
     let hudAt=if this.sample {seconds()} else {0.0};
@@ -616,17 +654,22 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
         this.trace=now+0.65;
     }
 }
+// A new Highline session always starts on the normal F4 movement path.
+// A manual mode or view choice lasts until the next deactivation.
+fn defaultView() {
+    if this.previewOpen {this.closePreview();}
+    if this.rideMode {this.retireRide("Highline off");}
+    this.rideHud=false;this.stances=false;this.experimental=false;
+    this.firstPerson=true;this.fpRetry=0.0;
+}
 fn readSwitch() {
     let data=load_data();
-    if !this.rideRead {
-        this.rideRead=true;this.rideAuto=data.contains("carrierP32") && data.carrierP32==true;
-    }
     if data.contains("profileId") && data.profileId!=this.profileId {
         this.profileId=data.profileId;
         for name in ["bodyStabilization","airbornePosing","winchTuning","bodyTelemetry","customCamera","cameraSmoothing","controlledSwingPose","inputSmoothing","performanceLogging","diagnosticMode"] {
             if data.contains(name) && type_of(data[name])=="bool" {this.cfg[name]=data[name];}
         }
-        if !this.cfg.customCamera {this.endOrbit();}
+        if !this.cfg.customCamera && this.orbit!=0 {this.endOrbit();}
         if !this.cfg.airbornePosing {this.poseAt=();this.poseMode="";}
         if this.cfg.diagnosticMode {this.detailUntil=seconds()+60.0;}
     }
@@ -634,11 +677,11 @@ fn readSwitch() {
     if data.mode!="on" && data.mode!="off" {return;}
     this.commandId=data.switchId;
     let on=data.mode=="on";
-    if !on {this.endOrbit();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();}
+    if !on {this.endOrbit();this.defaultView();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();}
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P32 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.1 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -702,9 +745,10 @@ fn travelTick(now) {
         }
         notify("Highline ON | RT web");log("HL45 hold recovery ON");
     } else if toggle && now>=this.nextToggle {
-        this.rbAt= -1.0;this.leftAt= -1.0;this.toggleUntil=now+2.0;this.nextToggle=now+0.24;this.endOrbit();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();this.enabled=!this.enabled;this.outside=true;
+        if combo {this.chordDone=true;}
+        this.rbAt= -1.0;this.leftAt= -1.0;this.toggleUntil=now+2.0;this.nextToggle=now+0.24;this.endOrbit();this.defaultView();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();this.enabled=!this.enabled;this.outside=true;
         this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
-        notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
+        notify(if this.enabled {"Highline ON | RT web | A reel | RB + Left to exit"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
     if key_pressed("F2") && !this.enabled {this.enabled=true;this.outside=true;this.rt=false;}
@@ -730,12 +774,33 @@ fn travelTick(now) {
         this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
         this.wipeQueries();this.rt=false;
     }
+    if key_pressed("F1") {
+        this.firstPerson=!this.firstPerson;this.endOrbit();this.fpRetry=0.0;this.wipeQueries();
+        notify(if this.firstPerson {"First person | F4 physics"} else {"Third person"});
+    }
+    if key_pressed("F2") || key_pressed("F3") || key_pressed("F5") || key_pressed("F11") {
+        if this.fpId!=0 {this.closeEyes();this.wipeQueries();}
+    }
     if this.previewOpen && (key_pressed("F4") || key_down("F4")) {this.closePreview();}
+    if key_pressed("F4") && (this.rideMode || this.stances || this.experimental) {this.fpRetry=0.0;}
     this.selectControl();
-    if this.rideMode || this.rideAuto || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
+    if this.rideMode || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
         try {this.rideTick(ped,now);} catch (err) {this.failRide("native error "+err);}
     }
+    // Sample before disabling gunfire. The game can see a controller
+    // even when the hook's separate XInput poll misses it.
     let trigger=key_down("PAD_RT");
+    let source="RT";
+    if !trigger && this.fpId!=0 {
+        if key_down("MOUSELEFT") {trigger=true;source="mouse";}
+        else if this.unboundMove && native_float("0x13ADF63AA47B2F63",[0,this.attack])>0.12 {
+            trigger=true;source="game RT unbound";
+        } else if this.analog && native_float("0xACD84A9C13C36472",[0,this.attack])>0.12 {
+            trigger=true;source="game RT";
+        } else if this.nativePress && native_bool("0x6A8DA5B50C5DE432",[0,this.attack]) {
+            trigger=true;source="game attack";
+        }
+    }
     let held=trigger || key_down("SPACE");
     if !this.live.linked {
         marker(held,now);
@@ -747,7 +812,7 @@ fn travelTick(now) {
     }
     if held!=this.webInput {
         this.webInput=held;
-        if held {log(if trigger {"HL45 RT pressed"} else {"HL45 Space pressed"});}
+        if held {log(if trigger {"HL45 RT pressed via "+source} else {"HL45 Space pressed"});}
         else if !this.live.linked {log("HL45 released without anchor");}
     }
     // Only consume the shared trigger when an actual web command is read.
@@ -818,6 +883,15 @@ fn travelTick(now) {
             if this.rawLT>0.01 && this.rawLT<=1.01 {this.rawSource=2;}
         }
     }
+    let useEyes=this.firstPerson && !this.rideMode && !this.stances && !this.experimental && !this.previewOpen && !key_pressed("F11");
+    if !useEyes && this.fpId!=0 {this.closeEyes();}
+    if useEyes && this.bodyValid {
+        if this.orbit!=0 {this.endOrbit();}
+        try {this.eyeFrame(ped,pos,this.bodyDt,now);}
+        catch (err) {
+            this.closeEyes();this.firstPerson=false;notify("P33 camera unavailable | F1 retry");log("P33 camera error "+err);
+        }
+    }
     if !held && this.live.linked {
         this.releasedNow=true;
         if this.bodyValid && this.orbit!=0 {
@@ -855,9 +929,12 @@ fn travelTick(now) {
         if this.live.linked && dt>0.0 && dt<10.0 {this.lostTime+=dt;}
         this.fireAt= -1.0;this.lastPos=pos;return;
     }
-    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let rot=if this.fpId!=0 {this.fpAngles} else {native_vec3("0x7A22D9359FD97A42",[2])};
     let camera=finite(rot);
-    if camera {
+    if this.fpId!=0 {
+        this.dir=facing(rot);
+        if this.live.linked {marker(false,now);}
+    } else if camera {
         let cameraAt=if this.sample {seconds()} else {0.0};
         this.airOrbit(ped,pos,rot,if this.interval>0.0 && abs(this.interval-dt)>0.0011 {this.interval} else {dt},now);
         if this.sample {this.cost[9]+=((seconds()-cameraAt)*1000000.0).round().to_int();}
@@ -892,7 +969,7 @@ fn travelTick(now) {
         let view=this.dir;
         if camera {
             view=scale(this.dir,cos(rot.x));view.z=sin(rot.x);
-            let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
+            let eye=if this.fpId!=0 {this.fpEye} else {native_vec3("0x13D4BE90ACAD1FDA",[])};
             if finite(eye) && mag(diff(pos,eye))<42.0 {
                 let scanAt=if this.sample {seconds()} else {0.0};
                 let hit=this.scanAnchors(ped,pos,eye,view,this.dir,stick,this.incoming,now,held);
@@ -914,7 +991,7 @@ fn travelTick(now) {
     }
     this.lastPos=pos;this.rt=held;
     if this.live.linked {
-        if camera && this.orbit==0 {marker(false,now);}
+        if camera && this.orbit==0 && this.fpId==0 {marker(false,now);}
         let ltAt=if this.sample {seconds()} else {0.0};
         this.readThrottle(want,dt);
         if this.sample {this.cost[6]+=((seconds()-ltAt)*1000000.0).round().to_int();}

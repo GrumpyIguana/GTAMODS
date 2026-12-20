@@ -10,6 +10,7 @@
 //! input, then loads the scripts. If anything is missing, RhaiHook logs it
 //! and stays off without getting in the game's way.
 
+mod airmix;
 pub mod log;
 pub mod image;
 pub mod natives;
@@ -85,6 +86,7 @@ fn start() {
     log!("{names} native names");
     input::install();
     overlay::install();
+    airmix::start();
     scripts::install(dir.join("scripts"), dir.join("script-data"), dir.join("disabled-scripts.txt"));
     tick::on_each_frame(input::begin_tick);
     tick::on_each_frame(scripts::run);

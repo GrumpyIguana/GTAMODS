@@ -1,7 +1,7 @@
 // P32. Only the owned async result may be hidden, frozen or positioned.
 fn initRide() {
     this.rideReason="";this.rideNote="";this.rideSpeed=0.0;this.rideSample=();this.rideSampleAt=0.0;
-    this.rideAuto=false;this.rideRead=false;this.rideHud=false;this.rideVerified=false;
+    this.rideHud=false;this.rideVerified=false;
     this.rideReport="";this.rideReportAt=0.0;this.rideAnimError="";
     this.rideBlocked=false;this.platform=();this.ridePed=();this.rideMode=false;this.riding=false;
     this.rideModel=6930548170662888139;this.rideStage="off";this.rideAnim=false;
@@ -48,19 +48,13 @@ fn retireRide(reason) {
     }
     this.stopRideClip();this.dropRide(reason);
 }
-fn rememberRide(value) {
-    let data=load_data();
-    if data.contains("carrierP32") && data.carrierP32==value {return;}
-    data.carrierP32=value;
-    if !save_data(data) {notify("P32 preference save failed");}
-}
 fn failRide(why) {
     this.retireRide(why);this.rideReason=why;this.rideStage="failed";this.rideHud=true;
     notify("P32 FAILED | "+why+" | F2 retry / F4 original");
     log("P32 FAILED "+why);
 }
 fn startRideMode(ped,now) {
-    this.rideAuto=false;this.rideHud=true;
+    this.rideHud=true;
     this.rideReason="";this.rideNote="";this.rideAnimError="";this.rideSample=();this.rideVerified=false;
     if !localSession(ped) {this.failRide("offline on foot only");return;}
     if !this.canBrace {this.failRide("ragdoll control missing");return;}
@@ -82,11 +76,11 @@ fn startRideMode(ped,now) {
 fn rideTick(ped,now) {
     if this.modeKeys!=0 || key_pressed("F11") {
         if this.rideMode {this.retireRide("mode changed");}
-        this.rideAuto=false;this.rideStage="off";this.rideReason="";this.rideAnimError="";
-        if this.rideHud {this.rememberRide(false);this.rideHud=false;}
+        this.rideStage="off";this.rideReason="";this.rideAnimError="";
+        if this.rideHud {this.rideHud=false;}
         return;
     }
-    if !this.rideMode && (key_pressed("F2") || this.rideAuto) {this.startRideMode(ped,now);}
+    if !this.rideMode && key_pressed("F2") {this.startRideMode(ped,now);}
     if !this.rideMode {return;}
     if !localSession(ped) {this.failRide("offline session ended");return;}
     if this.rideStage!="ready" && now>this.rideUntil {
@@ -129,7 +123,7 @@ fn rideTick(ped,now) {
         if native_bool("0x805BFB3500369134",[this.platform]) {this.failRide("carrier still visible");return;}
         if !native_bool("0xF0BA562555D0522C",[this.platform]) {this.failRide("carrier collision active");return;}
         if !this.rideVerified {
-            this.rideVerified=true;this.rememberRide(true);notify("P32 READY | RT web + A reel");
+            this.rideVerified=true;notify("P32 READY | RT web + A reel");
         }
     }
     if this.riding {

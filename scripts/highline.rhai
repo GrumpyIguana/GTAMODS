@@ -1,17 +1,21 @@
-// Highline 4.4-L5-P32 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P34.1 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
-// Highline 4.4-L5-P31 locking winch. SI units, +Z up.
+// Highline 4.4-L5-P33 locking winch. SI units, +Z up.
 fn swingSettings() {
     #{bodyStabilization:true,airbornePosing:true,winchTuning:false,bodyTelemetry:true,
       bodyFrequency:4.0,angularAccel:32.0,maxTurnRate:3.5,winchPower:160000.0,winchAccel:110.0,
+      eyeHeight:0.69, eyeFrequency:34.0, eyePrediction:0.004, mouseGain:0.13,
+      firstPersonArms:true,webCastAnimation:true,enhancedWebRendering:true,
+      windAudio:true,windVolume:0.42,webAudio:true,dynamicFov:true,accelerationEffects:true,firstPersonHellfire:true,
+      eyeSpeedFov:true, eyeFov:75.0, eyeMaxFov:90.0,
       cameraSmoothing:true, customCamera:true, inputSmoothing:true, performanceLogging:true, diagnosticMode:false,
       steerOn:0.18, steerOff:0.10, steerTime:0.05, dropoutTime:0.075,
       pivotTime:0.092, turnTime:0.032, lookAhead:0.006, fovTime:0.14, turnAccel:72.0,
       hellfire:true, solarShot:true, solarCharge:2.0, solarRadius:0.18, solarMaxRadius:0.50,
-      solarSpeed:45.0, solarMaxSpeed:75.0, solarLife:6.0, solarPower:3.0, solarMaxPower:7.5,
-      handCannon:true, impactGore:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
-      steering:26.0, dive:9.0, damping:0.0, autoAim:false, autoForward:0.0,
+      solarSpeed:54.0, solarMaxSpeed:90.0, solarLife:6.0, solarPower:3.0, solarMaxPower:7.5,
+      handCannon:true, impactGore:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, swingGravity:11.28, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, approachBrake:27.0, approachGain:2.4, swingBudget:52.0, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
+      steering:26.0, dive:90.0, damping:0.0, autoAim:false, autoForward:0.0,
       autoUp:0.0, elasticity:0.0, assist:false, showHud:false,
       velocityScale:0.23, forceScale:0.003, bodyRadius:0.39, halfHeight:0.91}
 }
@@ -720,6 +724,7 @@ fn bracket(x,y) {
 // ---- orbit.rhai ----
 // Independent yaw/pitch, in the same radians as the final rendered view.
 fn initOrbit() {
+    this.initEyes();
     this.orbit=0;this.orbitOK=true;this.orbitUntil= -1.0;this.boomRay=0;
     this.haveFov=native_exists("0x311391AF095691A5") && native_exists("0x77262BD6D89991A6");
     this.lookX=joaat("INPUT_LOOK_LR");
@@ -728,6 +733,7 @@ fn initOrbit() {
     }
 }
 fn endOrbit() {
+    if this.fpId!=0 || this.fpHidden!=() {this.closeEyes();}
     if this.orbit==0 {return;}
     let id=this.orbit;this.orbit=0;this.boomRay=0;this.orbitUntil= -1.0;
     if native_bool("0x89B028FBEAC52BA8",[id]) {
@@ -829,6 +835,313 @@ fn airOrbit(ped,pos,rot,dt,now) {
     }
     native("0x611B6219061182BE",[this.orbit,diff(pivot,scale(view,this.boom)),false]);
     native("0xF52878E69C20597E",[this.orbit,angles,2,false]);
+}
+
+// ---- eyes.rhai ----
+// P33. A presentation-only rig. No joint, task or entity orientation inputs.
+fn initEyes() {
+    this.initHands();
+    this.firstPerson=true;this.fpId=0;this.fpHidden=();this.fpRetry=0.0;
+    this.fpPrev=();this.fpRay=0;this.fpResets=0;this.fpRows=[];this.fpSample=0.0;
+    this.fpFlush=0.0;this.fpLocalAt=0.0;this.fpProbe=0.0;this.fpPlane=();
+    this.fpMouse=native_exists("0xD81D48E75A8E2B98");
+    this.fpCanRead=native_exists("0xD560FCBB94ED0EE3");
+    this.fpSafe=native_exists("0x805BFB3500369134") && native_exists("0x37B27ED0E86B4B03");
+}
+fn flushEyes() {
+    if this.fpRows.len()>0 {log("HL33 camera "+this.fpRows);this.fpRows=[];}
+}
+fn closeEyes() {
+    let id=this.fpId;
+    if id!=0 {
+        if native_bool("0x89B028FBEAC52BA8",[id]) {
+            if native_bool("0x3AC92C60BBEA0759",[id]) {native("0x1B6BD1B0CCD7EE98",[false,false,0,true,false,0]);}
+            native("0x2802AEBAB1981F49",[id,false]);
+        }
+        this.fpId=0;this.fpPrev=();this.fpRay=0;this.fpPlane=();
+    }
+    if this.fpHidden!=() {
+        let who=this.fpHidden;
+        if native_bool("0xD1F0E9882BD42914",[who]) {native("0x37B27ED0E86B4B03",[who,true]);}
+        this.fpHidden=();
+    }
+    this.flushEyes();
+}
+fn openEyes(ped,pos,now) {
+    if now<this.fpRetry || !this.orbitOK || !this.fpSafe {return;}
+    this.fpRetry=now+0.25;
+    if !localSession(ped) || !native_bool("0xB7CB1BED799F158E",[]) {return;}
+    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let base=native_float("0xE1AF7095FB508868",[]);
+    if !finite(rot) || !(base>0.01 && base<179.0) {return;}
+    this.fpOriginal=rot;this.fpBase=base;this.fpFov=base;this.fpVertical=false;this.fpChecks=0;
+    this.fpYaw=rot.z;this.fpPitch=limit(rot.x,-1.5533,1.5533);
+    this.fpAngles=vec3(this.fpPitch,0.0,this.fpYaw);
+    this.fpEye=plus(pos,vec3(0.0,0.0,this.cfg.eyeHeight));
+    let previous=native_vec3("0x13D4BE90ACAD1FDA",[]);
+    this.zoomOffset=zero();
+    if finite(previous) && mag(diff(previous,this.fpEye))<7.0 {
+        this.zoomOffset=diff(previous,this.fpEye);
+        this.fpEye=previous;
+    }
+    let id=native_int("0xD81D29F467466460",[joaat("DEFAULT_SCRIPTED_CAMERA"),this.fpEye,this.fpAngles,base,true,2]);
+    if id<=0 || !native_bool("0x89B028FBEAC52BA8",[id]) {return;}
+    this.fpId=id;this.wipeQueries();this.fpStart=now;this.fpLast=now;this.fpLocalAt=now+0.35;this.fpProbe=now;
+    if native_bool("0x805BFB3500369134",[ped]) {
+        this.fpHidden=ped;native("0x37B27ED0E86B4B03",[ped,false]);
+    }
+    native("0x1B6BD1B0CCD7EE98",[true,false,0,true,false,0]);
+    this.fpFlush=now+4.0;this.fpRetry=0.0;
+}
+fn eyeLook(h,x,y,mouse) {
+    let yaw=if mouse {x*this.cfg.mouseGain} else {x*3.8*h};
+    let pitch=if mouse {y*this.cfg.mouseGain} else {y*2.8*h};
+    this.fpYaw-=yaw;
+    this.fpPitch=limit(this.fpPitch-pitch,-1.5533,1.5533);
+    this.fpAngles=vec3(this.fpPitch,0.0,this.fpYaw);
+    this.fpRight=vec3(cos(this.fpYaw),sin(this.fpYaw),0.0);
+    this.fpForward=scale(facing(this.fpAngles),cos(this.fpPitch));this.fpForward.z=sin(this.fpPitch);
+    this.fpUp=cross(this.fpRight,this.fpForward);
+}
+// Exact critically damped residual about a moving target. Bound corrections
+// in meters, so a slow frame cannot park the eye behind the character.
+fn eyeTrack(p,h) {
+    let target=plus(p,vec3(0.0,0.0,this.cfg.eyeHeight));
+    if this.fpPrev==() || h<=0.0 || h>0.16 || mag(diff(p,this.fpPrev))>max(4.0,160.0*h) {
+        this.fpRoot=target;this.fpVelocity=zero();this.fpTrackV=zero();this.fpResets+=1;
+    } else {
+        let measured=cap(scale(diff(p,this.fpPrev),1.0/h),150.0);
+        this.fpVelocity=plus(this.fpVelocity,scale(diff(measured,this.fpVelocity),blendGain(h,0.033)));
+        let v=this.fpVelocity;
+        let w=this.cfg.eyeFrequency;let decay=exp(-w*h);
+        let e=diff(plus(this.fpRoot,scale(v,h)),target);
+        let rel=diff(this.fpTrackV,v);
+        let c=plus(rel,scale(e,w));
+        this.fpRoot=plus(target,cap(scale(plus(e,scale(c,h)),decay),0.19));
+        this.fpTrackV=plus(v,cap(scale(diff(rel,scale(c,w*h)),decay),18.0));
+    }
+    this.fpPrev=p;this.fpTarget=target;
+    plus(this.fpRoot,cap(scale(this.fpVelocity,this.cfg.eyePrediction),0.09))
+}
+fn eyeClear(ped,p,eye,now) {
+    // At most one asynchronous root-to-eye probe in flight. Reuse only a
+    // nearby contact plane, never a stale hit from the previous building.
+    if this.fpRay!=0 {
+        let hit=readShape(this.fpRay);
+        if hit[0]!=1 || now-this.fpRayAt>0.09 {
+            this.fpRay=0;
+            if hit[0]==2 && finite(hit[1]) && finite(hit[2]) && mag(hit[2])>0.8 {
+                this.fpPlane=hit[1];this.fpNormal=unit(hit[2]);this.fpUntil=now+0.08;
+            } else if hit[0]==0 {this.fpPlane=();}
+        }
+    }
+    if this.fpRay==0 && now>=this.fpProbe {
+        let arm=diff(eye,p);
+        let tip=plus(eye,plus(scale(unit(arm),0.14),scale(this.fpForward,0.13)));
+        this.fpRay=if this.sphereSweep {
+            native_int("0xF608CDCF55A4837C",[p,tip,0.115,17,ped,0])
+        } else {worldRay(ped,p,tip)};
+        this.fpRayAt=now;
+        this.fpProbe=now+if mag(this.fpVelocity)<0.35 {0.055} else {0.0};
+    }
+    if this.fpPlane!=() && now<=this.fpUntil && mag(diff(eye,this.fpPlane))<1.25 {
+        let n=this.fpNormal;let dist=dot(diff(eye,this.fpPlane),n);
+        if dist<0.13 && dot(diff(p,this.fpPlane),n)>=0.0 {eye=plus(eye,scale(n,limit(0.13-dist,0.0,this.cfg.eyeHeight)));}
+    }
+    eye
+}
+fn eyeFov(h,now) {
+    if !this.haveFov || !this.project {return;}
+    // Confirm degree units AND vertical projection against an actual
+    // normalized screen offset before changing the scripted lens.
+    if !this.fpVertical && this.fpChecks<8 && now-this.fpStart>0.12 && this.fpBase>15.0 && this.fpBase<130.0 {
+        this.fpChecks+=1;
+        let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+        let dir=scale(facing(rot),cos(rot.x));dir.z=sin(rot.x);
+        let up=cross(vec3(cos(rot.z),sin(rot.z),0.0),dir);
+        let mid=plus(native_vec3("0x13D4BE90ACAD1FDA",[]),scale(dir,5.0));
+        let uv=screen(plus(mid,scale(up,0.8)));
+        let a=this.fpBase*0.00872664626;
+        this.fpVertical=uv!=() && abs(0.5-uv[1]-0.08*cos(a)/sin(a))<0.022;
+    }
+    if !this.fpVertical {return;}
+    let target=this.cfg.eyeFov+if this.cfg.dynamicFov && this.cfg.eyeSpeedFov {lensRise(mag(this.fpVelocity))}else{0.0};
+    let next=this.fpFov+(target-this.fpFov)*blendGain(h,0.26);
+    if abs(next-this.fpFov)>0.002 {
+        this.fpFov=next;native("0x77262BD6D89991A6",[this.fpId,next]);
+    }
+}
+fn eyeAxis(axis,mouse) {
+    if !mouse {return this.orbitAxis(axis);}
+    let x=if this.analog {native_float("0xACD84A9C13C36472",[0,axis])} else {0.0};
+    if x==0.0 && this.unboundMove {x=native_float("0x13ADF63AA47B2F63",[0,axis]);}
+    limit(x,-1.0,1.0)
+}
+fn eyeFrame(ped,p,dt,now) {
+    let begin=seconds();
+    if this.fpId==0 {this.openEyes(ped,p,now);if this.fpId==0 {return;}}
+    if now-this.fpLast>0.25 {this.fpPrev=();this.fpRay=0;this.fpPlane=();}
+    this.fpLast=now;
+    if now>=this.fpLocalAt {
+        this.fpLocalAt=now+0.35;
+        if !localSession(ped) || !native_bool("0x89B028FBEAC52BA8",[this.fpId]) || !native_bool("0x3AC92C60BBEA0759",[this.fpId]) {
+            this.closeEyes();this.fpRetry=now+0.5;return;
+        }
+        if native_bool("0x805BFB3500369134",[ped]) {this.fpHidden=ped;native("0x37B27ED0E86B4B03",[ped,false]);}
+    }
+    let h=limit(dt,0.001,0.065);
+    let mouse=this.fpMouse && native_int("0xD81D48E75A8E2B98",[0])!=0;
+    this.eyeLook(h,this.eyeAxis(this.lookX,mouse),this.eyeAxis(this.lookY,mouse),mouse);
+    let desired=this.eyeTrack(p,dt);
+    this.fpEye=this.eyeClear(ped,p,desired,now);
+    // Ease the initial gameplay camera offset to zero once, in world space.
+    // Aiming and effects use this same eye throughout the transition.
+    if now-this.fpStart<0.38 {
+        this.fpEye=plus(this.fpEye,scale(this.zoomOffset,1.0-ease((now-this.fpStart)/0.38)));
+    }
+    this.eyeFov(h,now);
+    native("0x611B6219061182BE",[this.fpId,this.fpEye,false]);
+    native("0xF52878E69C20597E",[this.fpId,this.fpAngles,2,false]);
+    if this.sample {this.cost[9]+=((seconds()-begin)*1000000.0).round().to_int();}
+    if now>=this.fpSample {
+        this.fpSample=now+0.15;
+        let actual=if this.fpCanRead {native_vec3("0xD560FCBB94ED0EE3",[this.fpId])} else {native_vec3("0x13D4BE90ACAD1FDA",[])};
+        this.fpRows.push([now,actual,this.fpTarget,mag(diff(actual,this.fpTarget)),this.fpYaw,this.fpPitch,0.0,this.fpVelocity,this.actualRag,this.fpResets,dt,((seconds()-begin)*1000000.0).round().to_int(),this.fpFov,this.fpVertical]);
+        if now>=this.fpFlush || this.fpRows.len()>=32 {this.flushEyes();this.fpFlush=now+4.0;}
+    }
+}
+fn eyePalm(side,depth) {
+    plus(this.fpEye,scale(plus(this.fpForward,plus(scale(this.fpRight,side*0.53),scale(this.fpUp,-0.46))),depth))
+}
+
+// Camera-relative wrist. A visible endpoint always uses engine projection.
+// Offscreen anchors exit at the border, never extrapolate through the eye.
+fn eyeWeb(palm,anchor,age,tension,seed) {
+    let d=diff(anchor,this.fpEye);
+    let depth=dot(d,this.fpForward);
+    let tip=if depth>0.06 {screen(anchor)} else {()};
+    let arm=this.cfg.firstPersonArms && this.vmOK;
+    let x=if arm {this.vmX}else{0.74};let y=if arm {this.vmY}else{0.83};
+    let endX=0.0;let endY=0.0;let visible=0.0;
+    if tip!=() {
+        endX=tip[0];endY=tip[1];visible=1.0;
+    } else {
+        let dx=dot(d,this.fpRight)*0.5625;let dy= -dot(d,this.fpUp);
+        if depth<0.0 {
+            // An anchor behind the shoulder leaves on the hand side.
+            dx+= -depth*0.83*if arm {this.vmSide}else{1.0};dy+= -depth*0.55;
+        }
+        if abs(dx)+abs(dy)<0.0001 {return;}
+        let tx=if dx>0.0 {1.0-x} else {x};
+        let ty=if dy>0.0 {1.0-y} else {y};
+        let t=min(tx/max(abs(dx),0.00001),ty/max(abs(dy),0.00001));
+        endX=x+dx*t;endY=y+dy*t;
+    }
+    this.vmEndX=endX;this.vmEndY=endY;this.vmLine=true;
+    if this.vmOK && this.cfg.enhancedWebRendering {tension=2.0+this.vmLoad;}
+    draw_silk([x,y,endX,endY,age,mag(diff(anchor,palm)),tension,visible,seed]);
+}
+
+// ---- immersion.rhai ----
+// Presentation only. Use the same measured velocity as the stabilized eye.
+fn lensRise(v) {
+    if v<=15.0 {0.0} else if v<25.0 {(v-15.0)*0.2}
+    else if v<40.0 {2.0+(v-25.0)/7.5} else if v<60.0 {4.0+(v-40.0)*0.15}
+    else {min(9.0,7.0+(v-60.0)*0.1)}
+}
+fn initHands() {
+    this.vmOK=true;this.vmAt= -10.0;this.vmCast= -10.0;this.vmDrop= -10.0;this.vmLand= -10.0;
+    this.vmNext=1.0;this.vmSide=1.0;this.vmHeld=false;this.vmLinked=false;this.vmAir=false;
+    this.vmEffort=0.0;this.vmLoad=0.0;this.vmSpeed=0.0;this.vmInertia=0.0;
+    this.vmRush=false;this.vmTight=false;this.vmLine=false;
+    this.vmX=0.74;this.vmY=1.14;this.vmEndX=0.5;this.vmEndY=0.5;this.vmTilt=0.4;
+    this.vmDepth=1.0;this.vmRange=0.0;this.vmPan=0.0;this.vmUp=0.0;
+}
+fn handFrame(now) {
+    if !this.enabled || this.fpId==0 || this.fpLast!=now {return;}
+    let c=this.cfg;let link=this.live.linked;let v=this.fpVelocity;let speed=mag(v);
+    let dt=limit(now-this.vmAt,0.001,0.08);
+    if now-this.vmAt>0.25 {this.vmSpeed=speed;this.vmAir=this.actualAir;this.vmHeld=false;this.vmLinked=false;this.vmDrop= -10.0;this.vmCast= -10.0;}
+    this.vmAt=now;
+    let event=0;
+    let shot=this.webInput && !this.vmHeld;
+    if shot || (link && !this.vmLinked && now-this.vmCast>0.32) {
+        this.vmSide=this.vmNext;
+        if this.cast!="IDLE" && c.firstPersonHellfire {this.vmSide=if this.castArm==4 {-1.0}else{1.0};}
+        this.vmLine=false;this.vmCast=now;this.vmX=0.5+this.vmSide*0.31;this.vmY=1.12;
+        this.vmPan=0.0;this.vmDepth=1.0;this.vmUp=0.0;
+        if shot {event+=1;}
+    }
+    if link && !this.vmLinked {this.vmNext= -this.vmSide;event+=2;}
+    if !link && this.vmLinked {this.vmDrop=now;event+=8;}
+    if this.actualAir!=true && this.vmAir==true {this.vmLand=now;}
+    this.vmAir=this.actualAir==true;this.vmHeld=this.webInput;this.vmLinked=link;
+    let side=this.vmSide;
+    if link {
+        let d=diff(this.live.anchor,this.fpEye);this.vmRange=mag(d);
+        let dir=unit(d);this.vmDepth=dot(dir,this.fpForward);this.vmPan=dot(dir,this.fpRight);this.vmUp=dot(dir,this.fpUp);
+    }
+    let load=if link && this.live.taut {0.25+0.75*ease(this.live.tension/3500.0)} else {0.0};
+    let motor=if link && this.live.motor {ease(this.live.reelSpeed/8.0)*(0.55+0.45*this.pressure)} else {0.0};
+    this.vmLoad+=(load-this.vmLoad)*blendGain(dt,0.075);
+    this.vmEffort+=(motor-this.vmEffort)*blendGain(dt,0.105);
+    if !this.vmTight && load>0.2 {event+=4;this.vmTight=true;}
+    if !link || this.vmLoad<0.08 {this.vmTight=false;}
+    if !this.vmRush && speed>44.0 && link {event+=16;this.vmRush=true;}
+    if speed<32.0 {this.vmRush=false;}
+    if c.windAudio || c.webAudio {
+        air_sound([speed,if c.accelerationEffects {this.vmLoad}else{0.0},motor,
+            if c.windAudio {limit(c.windVolume,0.0,1.0)}else{0.0},event,this.vmPan,this.vmRange,if c.webAudio {0.68}else{0.0}]);
+    }
+    let inertia=if c.accelerationEffects {limit((speed-this.vmSpeed)/(dt*80.0),-1.0,1.0)}else{0.0};
+    this.vmInertia+=(inertia-this.vmInertia)*blendGain(dt,0.13);this.vmSpeed=speed;
+    let age=now-this.vmCast;let drop=now-this.vmDrop;
+    let miss=!link && this.vmDrop<this.vmCast;
+    let reach=if c.webCastAnimation {ease(age/0.08)}else{1.0};
+    let extend=if c.webCastAnimation {ease((age-0.08)/0.07)}else{1.0};
+    let kick=if c.webCastAnimation {extend*(1.0-ease((age-0.15)/0.10))}else{0.0};
+    let follow=if link {0.0}else if miss {ease((age-0.16)/0.18)}else{ease(drop/0.22)};
+    let grip=if link {ease((age-0.12)/0.13)}else if miss {0.0}else{1.0-ease(drop/0.09)};
+    let off=ease((-this.vmDepth-0.02)/0.45);
+    let effort=this.vmEffort;
+    let wx=0.5+side*(0.24-0.067*extend+0.06*effort+0.5*off)+0.095*this.vmPan;
+    let wy=0.735-0.29*this.vmUp+0.145*effort+0.035*kick+0.032*this.vmInertia-0.022*this.vmLoad;
+    let gain=if age<0.08 || !c.webCastAnimation {1.0}else{blendGain(dt,0.048)};
+    this.vmX+=(wx-this.vmX)*gain;
+    this.vmY+=(wy+(1.16-wy)*max(1.0-reach,follow)-this.vmY)*gain;
+    this.vmTilt+=(limit(0.46-side*this.vmPan*0.55-this.vmUp*0.31, -0.18,0.88)-this.vmTilt)*gain;
+    let fire=c.firstPersonArms && c.firstPersonHellfire && this.cast!="IDLE";
+    let fs=if this.castArm==4 {1.0}else{-1.0};
+    let active=link || (miss && age<0.41 && c.webCastAnimation) || (!miss && drop<0.29);
+    if c.firstPersonArms {
+        if active && off<0.99 && (!fire || fs!=side || link) {
+            draw_glove([this.vmX,this.vmY,side,grip,0.42*(1.0-grip),effort,0.0,this.vmTilt,
+                0.91+effort*0.18-0.04*extend+0.04*this.vmLoad,if c.webCastAnimation {reach*(1.0-extend)}else{0.0}]);
+        }
+        let brace=1.0-ease((now-this.vmLand)/0.24);
+        if (!link && this.vmAir) || brace>0.0 {
+            let rise=limit(v.z/36.0,-1.0,1.0);let travel=limit(dot(v,this.fpRight)/45.0,-1.0,1.0);
+            for hand in [-1.0,1.0] {
+                if (active && hand==side) || (fire && hand==fs) {continue;}
+                let y=1.075-0.105*rise-0.18*brace+0.026*this.vmInertia+0.085*sin(now*1.65+hand);
+                draw_glove([0.5+hand*(0.414-0.06*brace)-travel*0.033,y,hand,0.1,0.93,0.0,0.0,0.37,0.88,0.0]);
+            }
+        }
+        if fire && (!link || fs!=side) {
+            let thrust=ease(this.throwTime/0.15);
+            let back=if this.cast=="RECOVERY" {ease(this.follow/0.25)}else{0.0};
+            let a=this.fpFov*0.00872664626;let focal=0.5*cos(a)/max(0.05,sin(a));
+            let x=0.5+fs*0.53*focal*0.5625;
+            let y=0.5+0.46*focal+0.115+0.28*(1.0-ease(this.castAge/0.15)+back)-0.075*thrust;
+            draw_glove([x,y,fs,0.08,0.78,0.0,(1.0-back)*ease(this.castAge/0.34),0.22,1.04-0.17*thrust,0.0]);
+        }
+    }
+    if link && this.project && (off<0.99 || !c.firstPersonArms) {
+        this.eyeWeb(this.fpEye,this.live.anchor,now-this.struck,if this.live.taut {1.0}else{0.06},this.seed);
+    } else if !link && !miss && drop<0.12 && c.enhancedWebRendering && this.vmLine {
+        let t=ease(drop/0.12);let x=if c.firstPersonArms {this.vmX}else{0.74};let y=if c.firstPersonArms {this.vmY}else{0.83};
+        draw_silk([x,y,this.vmEndX+(x-this.vmEndX)*t,this.vmEndY+(y-this.vmEndY)*t,0.5,this.vmRange,0.1,0.0,this.seed]);
+    }
 }
 
 // ---- grip.rhai ----
@@ -1182,7 +1495,7 @@ fn tickGuard(){
 // P32. Only the owned async result may be hidden, frozen or positioned.
 fn initRide() {
     this.rideReason="";this.rideNote="";this.rideSpeed=0.0;this.rideSample=();this.rideSampleAt=0.0;
-    this.rideAuto=false;this.rideRead=false;this.rideHud=false;this.rideVerified=false;
+    this.rideHud=false;this.rideVerified=false;
     this.rideReport="";this.rideReportAt=0.0;this.rideAnimError="";
     this.rideBlocked=false;this.platform=();this.ridePed=();this.rideMode=false;this.riding=false;
     this.rideModel=6930548170662888139;this.rideStage="off";this.rideAnim=false;
@@ -1229,19 +1542,13 @@ fn retireRide(reason) {
     }
     this.stopRideClip();this.dropRide(reason);
 }
-fn rememberRide(value) {
-    let data=load_data();
-    if data.contains("carrierP32") && data.carrierP32==value {return;}
-    data.carrierP32=value;
-    if !save_data(data) {notify("P32 preference save failed");}
-}
 fn failRide(why) {
     this.retireRide(why);this.rideReason=why;this.rideStage="failed";this.rideHud=true;
     notify("P32 FAILED | "+why+" | F2 retry / F4 original");
     log("P32 FAILED "+why);
 }
 fn startRideMode(ped,now) {
-    this.rideAuto=false;this.rideHud=true;
+    this.rideHud=true;
     this.rideReason="";this.rideNote="";this.rideAnimError="";this.rideSample=();this.rideVerified=false;
     if !localSession(ped) {this.failRide("offline on foot only");return;}
     if !this.canBrace {this.failRide("ragdoll control missing");return;}
@@ -1263,11 +1570,11 @@ fn startRideMode(ped,now) {
 fn rideTick(ped,now) {
     if this.modeKeys!=0 || key_pressed("F11") {
         if this.rideMode {this.retireRide("mode changed");}
-        this.rideAuto=false;this.rideStage="off";this.rideReason="";this.rideAnimError="";
-        if this.rideHud {this.rememberRide(false);this.rideHud=false;}
+        this.rideStage="off";this.rideReason="";this.rideAnimError="";
+        if this.rideHud {this.rideHud=false;}
         return;
     }
-    if !this.rideMode && (key_pressed("F2") || this.rideAuto) {this.startRideMode(ped,now);}
+    if !this.rideMode && key_pressed("F2") {this.startRideMode(ped,now);}
     if !this.rideMode {return;}
     if !localSession(ped) {this.failRide("offline session ended");return;}
     if this.rideStage!="ready" && now>this.rideUntil {
@@ -1310,7 +1617,7 @@ fn rideTick(ped,now) {
         if native_bool("0x805BFB3500369134",[this.platform]) {this.failRide("carrier still visible");return;}
         if !native_bool("0xF0BA562555D0522C",[this.platform]) {this.failRide("carrier collision active");return;}
         if !this.rideVerified {
-            this.rideVerified=true;this.rememberRide(true);notify("P32 READY | RT web + A reel");
+            this.rideVerified=true;notify("P32 READY | RT web + A reel");
         }
     }
     if this.riding {
@@ -1490,8 +1797,8 @@ fn initFire() {
 }
 // Resolve the reticle at the actual surface depth, independent of web targets.
 fn shotTarget(ped,pos) {
-    let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
-    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let eye=if this.fpId!=0 {this.fpEye} else {native_vec3("0x13D4BE90ACAD1FDA",[])};
+    let rot=if this.fpId!=0 {this.fpAngles} else {native_vec3("0x7A22D9359FD97A42",[2])};
     if !finite(eye) || !finite(rot) || mag(diff(eye,pos))>42.0 {return ();}
     let view=scale(facing(rot),cos(rot.x));view.z=sin(rot.x);
     let far=plus(eye,scale(view,250.0));
@@ -1737,6 +2044,9 @@ fn solarCast(ped,pos,dt) {
         this.throwTime= -1.0;this.follow= -1.0;this.letGo=false;this.castArm=4;
     }
     if this.live.linked && this.lead!=0 {this.castArm=7-this.lead;}
+    if this.fpId!=0 && this.live.linked && this.vmOK && this.cfg.firstPersonArms && this.cfg.firstPersonHellfire {
+        this.castArm=if this.vmSide>0.0 {3}else{4};
+    }
     let arm=this.castArm;
     this.castAge+=dt;
     if this.cast=="RELEASE" {this.cast="RECOVERY";this.follow=0.0;}
@@ -1757,8 +2067,11 @@ fn solarCast(ped,pos,dt) {
         }
     }
     if this.castAge<0.085 {return;}
-    this.overhand(ped,pos,arm,this.castAge,this.throwTime,this.follow);
-    let hand=this.castPalm(ped,pos,arm);
+    if this.fpId==0 {this.overhand(ped,pos,arm,this.castAge,this.throwTime,this.follow);}
+    let hand=if this.fpId!=0 {
+        let depth=0.78+0.22*this.charge+0.13*ease(this.throwTime/0.15);
+        this.eyePalm(if arm==4 {1.0} else {-1.0},depth)
+    } else {this.castPalm(ped,pos,arm)};
     if hand==() {
         if this.cast=="RELEASE" {this.cast="IDLE";notify("Solar Shot | hand unavailable");}
         return;
@@ -1777,7 +2090,7 @@ fn solarCast(ped,pos,dt) {
     }
     let formation=ease((this.castAge-0.20)/0.25);
     let lift=(0.07+r*0.72)*formation*(1.0-ease(this.throwTime/0.15));
-    let center=plus(hand,vec3(0.0,0.0,lift));
+    let center=if this.fpId!=0 {plus(hand,scale(this.fpUp,lift*0.25))} else {plus(hand,vec3(0.0,0.0,lift))};
     if formation<1.0 {this.sunSparks(center,this.castAge,1.0-formation,false);}
     if formation>0.0 {this.plasma(center,zero(),r*formation,q,this.castAge,false,0.0);}
 }
@@ -2610,7 +2923,7 @@ fn bodyFrame(now) {
         this.bodyPhase=if linked {if this.live.motor {"pull"} else {"swing"}} else if motion.z>1.0 {"ascent"} else {"fall"};
         if v==() {this.axisF=();this.axisU=();}
         if !this.riding {this.rootControl(ped,pos,motion,h,air,rag);}
-        if !this.riding && !linked && !(this.stances && this.special28) && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
+        if this.fpId==0 && !this.riding && !linked && !(this.stances && this.special28) && (air || (trial && this.controlPose=="landing")) && (!this.experimental || trial) {
             this.fallArms(ped,now,motion);
         }
     } else if previous!="ground" {
@@ -2647,6 +2960,41 @@ fn bodyFrame(now) {
     if this.airRows.len()>=8 || now>=this.airFlush {this.flushAir();this.airFlush=now+1.4;}
 }
 
+// ---- ambience.rhai ----
+// P34.1. The launcher owns audio. Send only transitions and a slow heartbeat.
+fn musicState(state,now) {
+    if state!=this.musicLast || now>=this.musicBeat {
+        this.musicLast=state;this.musicBeat=now+4.0;
+        log("HLmusic "+state);
+    }
+}
+fn musicTick(now) {
+    if now<this.musicNext {return;}
+    this.musicNext=now+0.16;
+    let ped=player();
+    // A valid ped can exist during the intro. Gate only the first track.
+    if !this.musicStarted {
+        if !ped.valid || !this.outside ||
+           (this.musicLoadingCheck && native_bool("0x6F9A64F38E2B40A7",[])) ||
+           !native_bool("0x0430B50DC8065BD9",[]) ||
+           !native_bool("0xAD4630A3414E9FF6",[ped]) ||
+           (this.fpId==0 && !native_bool("0xB7CB1BED799F158E",[])) {
+            this.musicReadyAt=0.0;return;
+        }
+        if this.musicReadyAt==0.0 {this.musicReadyAt=now+2.5;}
+        if now<this.musicReadyAt {return;}
+        this.musicStarted=true;
+    }
+    if !ped.valid {
+        if this.musicLast!="" {this.musicState(this.musicLast,now);}
+        return;
+    }
+    let wanted=native_int("0xF6740262543ACD06",[ped]);
+    let police=wanted>0 || native_bool("0x9C3A7C8B37E7C516",[ped,false]);
+    if police {this.musicCalm=now+8.0;}
+    this.musicState(if now<this.musicCalm {"police"} else {"calm"},now);
+}
+
 // ---- perf.rhai ----
 // Times cover synchronous script work only, in microseconds.
 // Counts: steer edges, zeros while active, stick channel changes, LT gaps,
@@ -2673,6 +3021,9 @@ fn tick() {
     this.bodyValid=false;this.alignment=();this.wristError=();this.armUs=0;this.releasedNow=false;
     this.sunFrame=false;
     this.travelTick(startTime);
+    if this.vmOK && this.fpId!=0 {
+        try {this.handFrame(startTime);} catch (err) {this.vmOK=false;log("P34 presentation fallback "+err);}
+    }
     if this.rideMode {
         if !this.enabled || this.actor==() {this.retireRide("inactive");}
         else if this.rideAnim {
@@ -2685,6 +3036,9 @@ fn tick() {
     if this.previewOpen || key_pressed("F11") {this.previewTick(startTime);}
     if this.sunFrame {this.solarTick(this.actor,this.sunRoot);}
     else if this.cast!="IDLE" || this.suns.len()>0 || this.bursts.len()>0 {this.clearSolar();}
+    if this.musicOK {
+        try {this.musicTick(startTime);} catch (err) {this.musicNext=startTime+4.0;log("Music signal retry "+err);}
+    }
     if this.sample {
         let total=((seconds()-startTime)*1000000.0).round().to_int();
         this.cost[0]=if !this.enabled {0} else if !this.live.linked {1} else if this.live.motor {3} else {4};
@@ -2754,6 +3108,12 @@ fn finishPull(pos,reason) {
     this.attempt=();this.demand=0.0;
 }
 fn start() {
+    this.musicNext=0.0;this.musicLast="";this.musicBeat=0.0;this.musicCalm=0.0;
+    this.musicOK=true;this.musicStarted=false;this.musicReadyAt=0.0;
+    this.musicLoadingCheck=native_exists("0x6F9A64F38E2B40A7");
+    for id in ["0xF6740262543ACD06","0x9C3A7C8B37E7C516"] {
+        if !native_exists(id) {this.musicOK=false;log("Music unsupported "+id);}
+    }
     this.initRide();this.initPreview();
     this.startGuard();
     this.attempt=();
@@ -2776,6 +3136,7 @@ fn start() {
     this.live=bodyState(zero(),zero(),this.cfg);
     this.lookY=joaat("INPUT_LOOK_UD");this.throttleKey=joaat("INPUT_AIM");this.boostTime=0.0;this.pressure=0.0;this.ltGap=0.0;this.ltSource=0;this.activeStick=false;this.quiet=0.0;
     this.moveX=joaat("INPUT_MOVE_LR");this.moveY=joaat("INPUT_MOVE_UD");
+    this.nativePress=native_exists("0x6A8DA5B50C5DE432");
     this.attack=joaat("INPUT_ATTACK");this.altAttack=joaat("INPUT_ATTACK2");
     this.jump=joaat("INPUT_JUMP");this.sprint=joaat("INPUT_SPRINT");
     this.unboundMove=native_exists("0x13ADF63AA47B2F63");
@@ -2793,13 +3154,16 @@ fn start() {
         "0x18AFB44582A4E077","0xA7E3A4AAB81B1688","0x0430B50DC8065BD9","0xB68DFF497791C813"] {
         if !native_exists(id) {log("Missing required binding "+id);notify("Highline unavailable. See RhaiHook.log");return;}
     }
-    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F3","F4","F5","F8","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
+    for k in ["PAD_LT","PAD_RB","PAD_LEFT","PAD_RIGHT","F1","F2","F3","F4","F5","F8","MOUSELEFT","PAD_RT","PAD_A","PAD_LB","PAD_DOWN","SPACE","SHIFT","F6","F7"] {key_down(k);}
     this.aimShown=false;this.webInput=false;this.commandId="";this.commandAt= -1.0;
     this.ready=true;
     log("HL29 fields seconds buttonsRT1A2LT4 rawLT appliedLT air falling rag phase linked rootForward rootUp omegaEstimated omegaRequest rootTiltRad wristDot measuredV requestedV dt poseUs winchJ residualJ reconcileJ controlsJ frameMs brace catchJ setupJ length reel tension vehicle ikMode stabilize pose tuning selectedMode controlPose observedTask priorOwner priorMode priorCmd displacement trackingError contact fallback ikAge stance targetUp wristErrorM angularCorrection");
+    // A persisted launcher command is not a fresh toggle.
+    let initial=load_data();
+    if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P32 | F2 animated carrier | F4 original | RT web + A reel");
-    log("Highline 4.4-L5-P32 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.1 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.1 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -2813,6 +3177,7 @@ fn restore(release) {
     let who=this.owner;
     let b=this.live;
     let v=b.unhook();
+    b.g=vec3(0.0,0.0,-this.cfg.gravity);b.a=b.g;
     if this.riding {this.rideRelease=seconds()+0.32;this.ridePos=b.p;}
     // Restore per-actor gravity on RT up, shutdown, script reload, and
     // invalid gameplay transitions. No global physics changes.
@@ -2829,7 +3194,7 @@ fn restore(release) {
     if !release || this.bodyPhase=="ground" {this.resetFlight();}
     log("Detach / handoff "+release+" / velocity "+v);
 }
-fn stop() {this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.endOrbit();this.restore(true);this.resetControl();this.releaseGuard();hide();}
+fn stop() {this.endOrbit();this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.restore(true);this.resetControl();this.releaseGuard();hide();}
 // The gait flags can persist in open air. Require a recent walkable floor
 // under the character and expire it on a miss or a change of location.
 fn floorBelow(pos,now) {
@@ -2869,6 +3234,7 @@ fn latch(ped,pos,hit,now) {
         if elapsed>0.001 {speed=cap(scale(diff(current,hit.p),1.0/elapsed),110.0);}
         attachPoint=current;b.v=diff(b.v,speed);
     }
+    b.g=vec3(0.0,0.0,-this.cfg.swingGravity);
     if !b.bindLine(attachPoint) {return;}
     this.pin=hit.pin;this.pinVelocity=speed;
     this.towStart= -1.0;this.towTrace= -1.0;this.towActive=false;
@@ -3002,18 +3368,35 @@ fn confirmedWall(ped,pos,u,now) {
 // Leave headroom below the observed engine limit. The cable may go slack
 // when the body coasts faster than the motor. Never clip free velocity.
 fn smoothDrum(b,c,requested,dt) {
-    let side=mag(b.tangent);
+    // Reserve enough cable for angular momentum and drum braking.
+    // Stop adding power before a short radius amplifies sideways speed.
     let radius=mag(diff(b.p,b.anchor));
-    let angular=side*radius;
-    // Forecast tangential speed after one callback of shortening.
-    let remaining=limit(b.length-requested*dt,c.minLength,b.length);
+    let angular=mag(plane(b.v,radiusDir(b)))*radius;
+    let ceiling=c.swingBudget;
+    let reserve=max(c.minLength,angular/ceiling);
+    let room=max(0.0,b.length-reserve);
+    let remaining=max(c.minLength,b.length-requested*dt);
     let predicted=angular/remaining;
-    let budget=sqrt(limit(76.0*76.0-predicted*predicted,0.0,76.0*76.0));
-    // Ease off over the last braking distance before the drum hits its stop.
-    let room=limit(b.length-c.minLength,0.0,b.length);
+    let budget=sqrt(max(0.0,ceiling*ceiling-predicted*predicted));
     let brake=85.0;
     let next=sqrt(2.0*brake*room+brake*brake*dt*dt)-brake*dt;
     limit(requested,0.0,limit(next,0.0,budget))
+}
+// Active winch brake. Use actual distance, even when the line is slack.
+// Ease into the final meters and leave sideways and outward motion alone.
+fn brakeApproach(c,h) {
+    let room=max(0.0,mag(diff(this.p,this.anchor))-c.minLength);
+    let step=c.approachBrake*h;
+    let speed=min(c.approachGain*room,sqrt(2.0*c.approachBrake*room+step*step)-step);
+    let n=radiusDir(this);
+    let excess= -dot(this.v,n)-speed;
+    if excess>0.0 {
+        this.v=plus(this.v,scale(n,min(excess,2.0*step)));
+        this.sampleMotion();
+    }
+    this.reelSpeed=min(this.reelSpeed,speed);
+    this.motorTarget=min(this.motorTarget,speed);
+    speed
 }
 fn drive(ped,pos,dt,now,stick,dive,want) {
     let c=this.cfg;
@@ -3092,7 +3475,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         let boost=this.pressure*(0.70+0.30*this.boostTime/c.boostSeconds);
         c.reelAcceleration=c.poweredAcceleration+(c.boostAcceleration-c.poweredAcceleration)*this.pressure;
         let requested=this.pullLimit*(base+(1.0-base)*boost);
-        if air && this.pin==() {
+        if (air || this.actualRag || this.actualFall || mag(b.v)>30.0) && this.pin==() {
             requested=smoothDrum(b,c,requested,dt);
             if c.winchTuning {
                 // Limit positive motor demand, never existing world speed.
@@ -3170,6 +3553,10 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
         }
     }
     if air || stopped {this.launchPending=false;this.launchUntil= -1.0;}
+    if want && !this.supported && !stopped && this.pin==() && b.anchor.z>pos.z {
+        let approach=b.brakeApproach(c,dt);
+        c.maximumReelSpeed=min(c.maximumReelSpeed,approach);
+    }
     let planes=if c.customCollisionPrevention {this.contactsAt(ped,pos,b.v,now)} else {[]};
     // Outside the constraint after a native impact, solve at the boundary.
     // Recover the gap by bounded radial velocity only. No position writes.
@@ -3272,7 +3659,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
 fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     let poseBegin=seconds();
     let tumble=this.actualRag;
-    let wrist=this.sampleGrip(ped,pos,now,tumble);
+    let wrist=if this.fpId!=0 {()} else {this.sampleGrip(ped,pos,now,tumble)};
     if wrist!=() {this.alignment=dot(unit(wrist),unit(diff(this.hook,pos)));}
     let airborne=tumble || this.actualAir || this.actualFall;
     if airborne {this.poseUntil=now+0.11;}
@@ -3283,7 +3670,7 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     this.counts[8]+=1;
     if tumble {this.counts[7]+=1;}
     let posed=false;
-    if !this.riding && this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
+    if this.fpId==0 && !this.riding && this.cfg.airbornePosing && this.cfg.controlledSwingPose && flight && this.ik && !(this.stances && this.special28) && (!this.experimental || trial) {
         posed=this.airGrip(ped,pos,live,now,tumble);
         if !posed && this.poseAt!=() && now-this.poseAt<0.10 {posed=true;}
     }
@@ -3294,7 +3681,10 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
         log("HL45 grip "+this.poseMode+" reach "+mag(wrist)+" targetReach "+desired+
             " alignment "+dot(unit(wrist),unit(diff(this.hook,pos))));
     }
-    let palm=if !this.riding && (posed || flight || (this.experimental && !trial)) {
+    let palm=if this.fpId!=0 {
+        if this.lead==0 {this.lead=4;this.handBone=7966;}
+        this.eyePalm(1.0,0.52)
+    } else if !this.riding && (posed || flight || (this.experimental && !trial)) {
         if wrist==() {()} else {plus(pos,wrist)}
     } else {this.aimGrip(ped,pos,wrist,now-this.struck,tumble)};
     this.armUs=((seconds()-poseBegin)*1000000.0).round().to_int();
@@ -3302,7 +3692,9 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
     if this.project && palm!=() {
         // Draw at the measured hand even while the IK target is blending.
         let webAt=if this.sample {seconds()} else {0.0};
-        silk(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);
+        if this.fpId!=0 {
+            if !this.vmOK {this.eyeWeb(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);}
+        } else {silk(palm,live.anchor,now-this.struck,if live.taut {1.0} else {0.06},this.seed);}
         if this.sample {this.cost[7]+=((seconds()-webAt)*1000000.0).round().to_int();}
     }
     let hudAt=if this.sample {seconds()} else {0.0};
@@ -3316,17 +3708,22 @@ fn displayLine(ped,pos,now,live,stick,dive,want,planes,cmd) {
         this.trace=now+0.65;
     }
 }
+// A new Highline session always starts on the normal F4 movement path.
+// A manual mode or view choice lasts until the next deactivation.
+fn defaultView() {
+    if this.previewOpen {this.closePreview();}
+    if this.rideMode {this.retireRide("Highline off");}
+    this.rideHud=false;this.stances=false;this.experimental=false;
+    this.firstPerson=true;this.fpRetry=0.0;
+}
 fn readSwitch() {
     let data=load_data();
-    if !this.rideRead {
-        this.rideRead=true;this.rideAuto=data.contains("carrierP32") && data.carrierP32==true;
-    }
     if data.contains("profileId") && data.profileId!=this.profileId {
         this.profileId=data.profileId;
         for name in ["bodyStabilization","airbornePosing","winchTuning","bodyTelemetry","customCamera","cameraSmoothing","controlledSwingPose","inputSmoothing","performanceLogging","diagnosticMode"] {
             if data.contains(name) && type_of(data[name])=="bool" {this.cfg[name]=data[name];}
         }
-        if !this.cfg.customCamera {this.endOrbit();}
+        if !this.cfg.customCamera && this.orbit!=0 {this.endOrbit();}
         if !this.cfg.airbornePosing {this.poseAt=();this.poseMode="";}
         if this.cfg.diagnosticMode {this.detailUntil=seconds()+60.0;}
     }
@@ -3334,11 +3731,11 @@ fn readSwitch() {
     if data.mode!="on" && data.mode!="off" {return;}
     this.commandId=data.switchId;
     let on=data.mode=="on";
-    if !on {this.endOrbit();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();}
+    if !on {this.endOrbit();this.defaultView();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();}
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P32 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.1 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -3402,9 +3799,10 @@ fn travelTick(now) {
         }
         notify("Highline ON | RT web");log("HL45 hold recovery ON");
     } else if toggle && now>=this.nextToggle {
-        this.rbAt= -1.0;this.leftAt= -1.0;this.toggleUntil=now+2.0;this.nextToggle=now+0.24;this.endOrbit();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();this.enabled=!this.enabled;this.outside=true;
+        if combo {this.chordDone=true;}
+        this.rbAt= -1.0;this.leftAt= -1.0;this.toggleUntil=now+2.0;this.nextToggle=now+0.24;this.endOrbit();this.defaultView();this.restore(true);this.resetControl();this.resetFlight();this.flushAir();this.enabled=!this.enabled;this.outside=true;
         this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
-        notify(if this.enabled {"Physics ON   |   RT web   Hold A to pull   Release A to lock"} else {"Highline OFF"});
+        notify(if this.enabled {"Highline ON | RT web | A reel | RB + Left to exit"} else {"Highline OFF"});
         log("Toggle / enabled "+this.enabled);return;
     }
     if key_pressed("F2") && !this.enabled {this.enabled=true;this.outside=true;this.rt=false;}
@@ -3430,12 +3828,33 @@ fn travelTick(now) {
         this.clearSolar();this.rounds=[];this.endOrbit();this.restore(false);this.actor=ped;this.lastPos=();this.freeAge=10.0;
         this.wipeQueries();this.rt=false;
     }
+    if key_pressed("F1") {
+        this.firstPerson=!this.firstPerson;this.endOrbit();this.fpRetry=0.0;this.wipeQueries();
+        notify(if this.firstPerson {"First person | F4 physics"} else {"Third person"});
+    }
+    if key_pressed("F2") || key_pressed("F3") || key_pressed("F5") || key_pressed("F11") {
+        if this.fpId!=0 {this.closeEyes();this.wipeQueries();}
+    }
     if this.previewOpen && (key_pressed("F4") || key_down("F4")) {this.closePreview();}
+    if key_pressed("F4") && (this.rideMode || this.stances || this.experimental) {this.fpRetry=0.0;}
     this.selectControl();
-    if this.rideMode || this.rideAuto || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
+    if this.rideMode || key_pressed("F2") || (this.rideHud && this.modeKeys!=0) {
         try {this.rideTick(ped,now);} catch (err) {this.failRide("native error "+err);}
     }
+    // Sample before disabling gunfire. The game can see a controller
+    // even when the hook's separate XInput poll misses it.
     let trigger=key_down("PAD_RT");
+    let source="RT";
+    if !trigger && this.fpId!=0 {
+        if key_down("MOUSELEFT") {trigger=true;source="mouse";}
+        else if this.unboundMove && native_float("0x13ADF63AA47B2F63",[0,this.attack])>0.12 {
+            trigger=true;source="game RT unbound";
+        } else if this.analog && native_float("0xACD84A9C13C36472",[0,this.attack])>0.12 {
+            trigger=true;source="game RT";
+        } else if this.nativePress && native_bool("0x6A8DA5B50C5DE432",[0,this.attack]) {
+            trigger=true;source="game attack";
+        }
+    }
     let held=trigger || key_down("SPACE");
     if !this.live.linked {
         marker(held,now);
@@ -3447,7 +3866,7 @@ fn travelTick(now) {
     }
     if held!=this.webInput {
         this.webInput=held;
-        if held {log(if trigger {"HL45 RT pressed"} else {"HL45 Space pressed"});}
+        if held {log(if trigger {"HL45 RT pressed via "+source} else {"HL45 Space pressed"});}
         else if !this.live.linked {log("HL45 released without anchor");}
     }
     // Only consume the shared trigger when an actual web command is read.
@@ -3518,6 +3937,15 @@ fn travelTick(now) {
             if this.rawLT>0.01 && this.rawLT<=1.01 {this.rawSource=2;}
         }
     }
+    let useEyes=this.firstPerson && !this.rideMode && !this.stances && !this.experimental && !this.previewOpen && !key_pressed("F11");
+    if !useEyes && this.fpId!=0 {this.closeEyes();}
+    if useEyes && this.bodyValid {
+        if this.orbit!=0 {this.endOrbit();}
+        try {this.eyeFrame(ped,pos,this.bodyDt,now);}
+        catch (err) {
+            this.closeEyes();this.firstPerson=false;notify("P33 camera unavailable | F1 retry");log("P33 camera error "+err);
+        }
+    }
     if !held && this.live.linked {
         this.releasedNow=true;
         if this.bodyValid && this.orbit!=0 {
@@ -3555,9 +3983,12 @@ fn travelTick(now) {
         if this.live.linked && dt>0.0 && dt<10.0 {this.lostTime+=dt;}
         this.fireAt= -1.0;this.lastPos=pos;return;
     }
-    let rot=native_vec3("0x7A22D9359FD97A42",[2]);
+    let rot=if this.fpId!=0 {this.fpAngles} else {native_vec3("0x7A22D9359FD97A42",[2])};
     let camera=finite(rot);
-    if camera {
+    if this.fpId!=0 {
+        this.dir=facing(rot);
+        if this.live.linked {marker(false,now);}
+    } else if camera {
         let cameraAt=if this.sample {seconds()} else {0.0};
         this.airOrbit(ped,pos,rot,if this.interval>0.0 && abs(this.interval-dt)>0.0011 {this.interval} else {dt},now);
         if this.sample {this.cost[9]+=((seconds()-cameraAt)*1000000.0).round().to_int();}
@@ -3592,7 +4023,7 @@ fn travelTick(now) {
         let view=this.dir;
         if camera {
             view=scale(this.dir,cos(rot.x));view.z=sin(rot.x);
-            let eye=native_vec3("0x13D4BE90ACAD1FDA",[]);
+            let eye=if this.fpId!=0 {this.fpEye} else {native_vec3("0x13D4BE90ACAD1FDA",[])};
             if finite(eye) && mag(diff(pos,eye))<42.0 {
                 let scanAt=if this.sample {seconds()} else {0.0};
                 let hit=this.scanAnchors(ped,pos,eye,view,this.dir,stick,this.incoming,now,held);
@@ -3614,7 +4045,7 @@ fn travelTick(now) {
     }
     this.lastPos=pos;this.rt=held;
     if this.live.linked {
-        if camera && this.orbit==0 {marker(false,now);}
+        if camera && this.orbit==0 && this.fpId==0 {marker(false,now);}
         let ltAt=if this.sample {seconds()} else {0.0};
         this.readThrottle(want,dt);
         if this.sample {this.cost[6]+=((seconds()-ltAt)*1000000.0).round().to_int();}

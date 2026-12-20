@@ -57,6 +57,7 @@ pub enum Align {
 /// An item a script draws for one frame.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Item {
+    Glove([f32;10]),
     Hellfire([f32;10]),
     Silk([f32;9]),
     NightSilk([f32;9]),
@@ -119,7 +120,9 @@ fn rgba(c: u32, fade: f32) -> D2D1_COLOR_F {
 
 /// What a frame shows, laid out: rectangles and texts, in pixels of the
 /// game's area.
+#[path="gauntlet.rs"] mod gauntlet;
 enum Prim {
+    Glove(gauntlet::Hand),
     Hellfire(crate::hellfire::Effect),
     Silk(Vec<crate::silk::Stroke>,Bounds,bool),
     Fill { r: D2D_RECT_F, radius: f32, color: D2D1_COLOR_F },
@@ -278,6 +281,7 @@ impl Painter {
         let mut prims = Vec::new();
         for item in items {
             match item {
+                Item::Glove(d) => prims.push(Prim::Glove(gauntlet::Hand(*d,w,h))),
                 Item::Hellfire(data) => prims.push(Prim::Hellfire(crate::hellfire::Effect::new(*data,w,h))),
                 Item::Silk(data) | Item::NightSilk(data) => {
                     let night=matches!(item,Item::NightSilk(_));
@@ -351,6 +355,7 @@ impl Painter {
             .iter()
             .map(|p| match p {
                 Prim::Fill { r, .. } => Bounds::of(r),
+                Prim::Glove(hand) => hand.bounds(),
                 Prim::Hellfire(fx) => fx.bounds(),
                 Prim::Silk(_,bounds,_) => *bounds,
                 Prim::Text { at, layout, .. } => {
@@ -382,6 +387,7 @@ impl Painter {
             self.target.Clear(Some(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }));
             for p in prims {
                 match p {
+                    Prim::Glove(hand) => hand.paint(&self.target,ox,oy)?,
                     Prim::Hellfire(_) => {},
                     Prim::Silk(strokes,_,night) => {
                         let palette=if *night {&crate::silk::NIGHT} else {&crate::silk::PALETTE};
@@ -625,6 +631,22 @@ pub(crate) mod tests {
         let r = b.pixels(4.0, 1920, 1080).unwrap();
         assert_eq!((r.left, r.top, r.right, r.bottom), (0, 6, 55, 1080));
         assert!(Bounds { left: 10.0, top: 10.0, right: 10.0, bottom: 10.0 }.pixels(0.0, 100, 100).is_none());
+    }
+
+    #[test]
+    fn p34_glove_paint() {
+        let mut p=Painter::new().unwrap();
+        let items=[Item::Glove([0.7,0.68,1.,1.,0.,0.8,0.,0.4,1.,0.]),
+                   Item::Glove([0.3,0.78,-1.,0.,0.75,0.,0.7,0.3,1.,0.]),
+                   Item::Silk([0.7,0.68,0.5,0.3,0.26,42.,2.8,1.,1.])];
+        let prims=p.scene(&items,&[],&[],1920.,1080.);
+        assert_eq!(prims.len(),3);
+        let area=Painter::bounds(&prims).unwrap().pixels(4.,1920,1080).unwrap();
+        let dc=p.paint(&prims,area).unwrap();
+        for (x,y) in [(1344,734),(576,842)] {
+            let color=unsafe{windows_sys::Win32::Graphics::Gdi::GetPixel(dc,x-area.left,y-area.top)};
+            assert!(color!=0 && color!=u32::MAX);
+        }
     }
 
     #[test]

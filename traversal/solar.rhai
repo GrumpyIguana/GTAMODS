@@ -57,6 +57,9 @@ fn solarCast(ped,pos,dt) {
         this.throwTime= -1.0;this.follow= -1.0;this.letGo=false;this.castArm=4;
     }
     if this.live.linked && this.lead!=0 {this.castArm=7-this.lead;}
+    if this.fpId!=0 && this.live.linked && this.vmOK && this.cfg.firstPersonArms && this.cfg.firstPersonHellfire {
+        this.castArm=if this.vmSide>0.0 {3}else{4};
+    }
     let arm=this.castArm;
     this.castAge+=dt;
     if this.cast=="RELEASE" {this.cast="RECOVERY";this.follow=0.0;}
@@ -77,8 +80,11 @@ fn solarCast(ped,pos,dt) {
         }
     }
     if this.castAge<0.085 {return;}
-    this.overhand(ped,pos,arm,this.castAge,this.throwTime,this.follow);
-    let hand=this.castPalm(ped,pos,arm);
+    if this.fpId==0 {this.overhand(ped,pos,arm,this.castAge,this.throwTime,this.follow);}
+    let hand=if this.fpId!=0 {
+        let depth=0.78+0.22*this.charge+0.13*ease(this.throwTime/0.15);
+        this.eyePalm(if arm==4 {1.0} else {-1.0},depth)
+    } else {this.castPalm(ped,pos,arm)};
     if hand==() {
         if this.cast=="RELEASE" {this.cast="IDLE";notify("Solar Shot | hand unavailable");}
         return;
@@ -97,7 +103,7 @@ fn solarCast(ped,pos,dt) {
     }
     let formation=ease((this.castAge-0.20)/0.25);
     let lift=(0.07+r*0.72)*formation*(1.0-ease(this.throwTime/0.15));
-    let center=plus(hand,vec3(0.0,0.0,lift));
+    let center=if this.fpId!=0 {plus(hand,scale(this.fpUp,lift*0.25))} else {plus(hand,vec3(0.0,0.0,lift))};
     if formation<1.0 {this.sunSparks(center,this.castAge,1.0-formation,false);}
     if formation>0.0 {this.plasma(center,zero(),r*formation,q,this.castAge,false,0.0);}
 }
