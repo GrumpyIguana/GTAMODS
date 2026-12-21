@@ -1,4 +1,4 @@
-// Highline 4.4-L5-P34.5 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P34.6 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
 // Highline 4.4-L5-P33 locking winch. SI units, +Z up.
@@ -1053,9 +1053,14 @@ fn initHands() {
     this.vmOK=true;this.vmAt= -10.0;this.vmCast= -10.0;this.vmDrop= -10.0;this.vmLand= -10.0;
     this.vmNext=1.0;this.vmSide=1.0;this.vmHeld=false;this.vmLinked=false;this.vmAir=false;
     this.vmEffort=0.0;this.vmLoad=0.0;this.vmSpeed=0.0;this.vmInertia=0.0;
-    this.vmRush=false;this.vmTight=false;this.vmLine=false;
+    this.sprayHeld=false;this.vmLine=false;
     this.vmX=0.74;this.vmY=1.14;this.vmEndX=0.5;this.vmEndY=0.5;this.vmTilt=0.4;
     this.vmDepth=1.0;this.vmRange=0.0;this.vmPan=0.0;this.vmUp=0.0;
+}
+fn sprayEvent(held) {
+    let start=held && !this.sprayHeld;
+    this.sprayHeld=held;
+    if start {1} else {0}
 }
 fn handFrame(now) {
     if !this.enabled || this.fpId==0 || this.fpLast!=now {return;}
@@ -1063,17 +1068,17 @@ fn handFrame(now) {
     let dt=limit(now-this.vmAt,0.001,0.08);
     if now-this.vmAt>0.25 {this.vmSpeed=speed;this.vmAir=this.actualAir;this.vmHeld=false;this.vmLinked=false;this.vmDrop= -10.0;this.vmCast= -10.0;}
     this.vmAt=now;
-    let event=0;
+    // Keep the sound latch through camera gaps and delayed anchor acquisition.
+    let event=this.sprayEvent(this.webInput);
     let shot=this.webInput && !this.vmHeld;
     if shot || (link && !this.vmLinked && now-this.vmCast>0.32) {
         this.vmSide=this.vmNext;
         if this.cast!="IDLE" && c.firstPersonHellfire {this.vmSide=if this.castArm==4 {-1.0}else{1.0};}
         this.vmLine=false;this.vmCast=now;this.vmX=0.5+this.vmSide*0.31;this.vmY=1.12;
         this.vmPan=0.0;this.vmDepth=1.0;this.vmUp=0.0;
-        if shot {event+=1;}
     }
-    if link && !this.vmLinked {this.vmNext= -this.vmSide;event+=2;}
-    if !link && this.vmLinked {this.vmDrop=now;event+=8;}
+    if link && !this.vmLinked {this.vmNext= -this.vmSide;}
+    if !link && this.vmLinked {this.vmDrop=now;}
     if this.actualAir!=true && this.vmAir==true {this.vmLand=now;}
     this.vmAir=this.actualAir==true;this.vmHeld=this.webInput;this.vmLinked=link;
     let side=this.vmSide;
@@ -1085,12 +1090,8 @@ fn handFrame(now) {
     let motor=if link && this.live.motor {ease(this.live.reelSpeed/8.0)*(0.55+0.45*this.pressure)} else {0.0};
     this.vmLoad+=(load-this.vmLoad)*blendGain(dt,0.075);
     this.vmEffort+=(motor-this.vmEffort)*blendGain(dt,0.105);
-    if !this.vmTight && load>0.2 {event+=4;this.vmTight=true;}
-    if !link || this.vmLoad<0.08 {this.vmTight=false;}
-    if !this.vmRush && speed>44.0 && link {event+=16;this.vmRush=true;}
-    if speed<32.0 {this.vmRush=false;}
     if c.windAudio || c.webAudio {
-        air_sound([speed,if c.accelerationEffects {this.vmLoad}else{0.0},motor,
+        air_sound([speed,0.0,0.0,
             if c.windAudio {limit(c.windVolume,0.0,1.0)}else{0.0},event,this.vmPan,this.vmRange,if c.webAudio {0.68}else{0.0}]);
     }
     let inertia=if c.accelerationEffects {limit((speed-this.vmSpeed)/(dt*80.0),-1.0,1.0)}else{0.0};
@@ -3260,8 +3261,8 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.5 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.5 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.6 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.6 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 // Native gravity takes over after RT up. Ease only excessive upward speed.
 fn trimRise(v,c) {
@@ -3840,7 +3841,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.5 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.6 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.

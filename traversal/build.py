@@ -4,7 +4,7 @@ import json, re, os
 root=Path(__file__).resolve().parent
 modules='settings vec solver contact targeting queries vehicle bindings orbit eyes immersion grip hud outdoor protection carrier flight swingfire solar hellfire plasma clipindex preview controlled stances airborne ambience perf adapter'.split()
 def build():
-    text='// Highline 4.4-L5-P34.5 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
+    text='// Highline 4.4-L5-P34.6 Locking Winch / game 1794606036 / RhaiHook 0.1.0\n'
     for n in modules:
         text+='\n// ---- '+n+'.rhai ----\n'+(root/(n+'.rhai')).read_text().strip()+'\n'
     names=re.findall(r'^fn (\w+)\(',text,re.M)
