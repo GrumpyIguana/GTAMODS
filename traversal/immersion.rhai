@@ -24,7 +24,7 @@ fn handFrame(now) {
     if now-this.vmAt>0.25 {this.vmSpeed=speed;this.vmAir=this.actualAir;this.vmHeld=false;this.vmLinked=false;this.vmDrop= -10.0;this.vmCast= -10.0;}
     this.vmAt=now;
     // Keep the sound latch through camera gaps and delayed anchor acquisition.
-    let event=this.sprayEvent(this.webInput);
+    if this.sprayEvent(this.webInput)==1 && c.webAudio {log("HL347 thwip");}
     let shot=this.webInput && !this.vmHeld;
     if shot || (link && !this.vmLinked && now-this.vmCast>0.32) {
         this.vmSide=this.vmNext;
@@ -45,9 +45,9 @@ fn handFrame(now) {
     let motor=if link && this.live.motor {ease(this.live.reelSpeed/8.0)*(0.55+0.45*this.pressure)} else {0.0};
     this.vmLoad+=(load-this.vmLoad)*blendGain(dt,0.075);
     this.vmEffort+=(motor-this.vmEffort)*blendGain(dt,0.105);
-    if c.windAudio || c.webAudio {
+    if c.windAudio {
         air_sound([speed,0.0,0.0,
-            if c.windAudio {limit(c.windVolume,0.0,1.0)}else{0.0},event,this.vmPan,this.vmRange,if c.webAudio {0.68}else{0.0}]);
+            limit(c.windVolume,0.0,1.0),0,this.vmPan,this.vmRange,0.0]);
     }
     let inertia=if c.accelerationEffects {limit((speed-this.vmSpeed)/(dt*80.0),-1.0,1.0)}else{0.0};
     this.vmInertia+=(inertia-this.vmInertia)*blendGain(dt,0.13);this.vmSpeed=speed;

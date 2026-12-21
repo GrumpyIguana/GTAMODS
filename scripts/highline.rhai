@@ -1,4 +1,4 @@
-// Highline 4.4-L5-P34.6 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P34.7 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
 // Highline 4.4-L5-P33 locking winch. SI units, +Z up.
@@ -1069,7 +1069,7 @@ fn handFrame(now) {
     if now-this.vmAt>0.25 {this.vmSpeed=speed;this.vmAir=this.actualAir;this.vmHeld=false;this.vmLinked=false;this.vmDrop= -10.0;this.vmCast= -10.0;}
     this.vmAt=now;
     // Keep the sound latch through camera gaps and delayed anchor acquisition.
-    let event=this.sprayEvent(this.webInput);
+    if this.sprayEvent(this.webInput)==1 && c.webAudio {log("HL347 thwip");}
     let shot=this.webInput && !this.vmHeld;
     if shot || (link && !this.vmLinked && now-this.vmCast>0.32) {
         this.vmSide=this.vmNext;
@@ -1090,9 +1090,9 @@ fn handFrame(now) {
     let motor=if link && this.live.motor {ease(this.live.reelSpeed/8.0)*(0.55+0.45*this.pressure)} else {0.0};
     this.vmLoad+=(load-this.vmLoad)*blendGain(dt,0.075);
     this.vmEffort+=(motor-this.vmEffort)*blendGain(dt,0.105);
-    if c.windAudio || c.webAudio {
+    if c.windAudio {
         air_sound([speed,0.0,0.0,
-            if c.windAudio {limit(c.windVolume,0.0,1.0)}else{0.0},event,this.vmPan,this.vmRange,if c.webAudio {0.68}else{0.0}]);
+            limit(c.windVolume,0.0,1.0),0,this.vmPan,this.vmRange,0.0]);
     }
     let inertia=if c.accelerationEffects {limit((speed-this.vmSpeed)/(dt*80.0),-1.0,1.0)}else{0.0};
     this.vmInertia+=(inertia-this.vmInertia)*blendGain(dt,0.13);this.vmSpeed=speed;
@@ -3261,8 +3261,8 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.6 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.6 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.7 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.7 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 // Native gravity takes over after RT up. Ease only excessive upward speed.
 fn trimRise(v,c) {
@@ -3841,7 +3841,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.6 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.7 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.

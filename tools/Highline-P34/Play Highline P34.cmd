@@ -7,5 +7,5 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
-"%LOCALAPPDATA%\Programs\Python\Python311\python.exe" "%~dp0..\Highline-P33\ambience.py"
+"%LOCALAPPDATA%\Programs\Python\Python311\python.exe" "%~dp0web_audio.py"
 exit /b %errorlevel%
