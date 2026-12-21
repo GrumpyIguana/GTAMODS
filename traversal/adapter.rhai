@@ -108,8 +108,8 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.7 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.7 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.8 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.8 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 // Native gravity takes over after RT up. Ease only excessive upward speed.
 fn trimRise(v,c) {
@@ -688,7 +688,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.7 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.8 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.

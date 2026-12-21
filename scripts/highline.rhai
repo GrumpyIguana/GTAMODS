@@ -1,4 +1,4 @@
-// Highline 4.4-L5-P34.7 Locking Winch / game 1794606036 / RhaiHook 0.1.0
+// Highline 4.4-L5-P34.8 Locking Winch / game 1794606036 / RhaiHook 0.1.0
 
 // ---- settings.rhai ----
 // Highline 4.4-L5-P33 locking winch. SI units, +Z up.
@@ -875,6 +875,7 @@ fn openEyes(ped,pos,now) {
     let base=native_float("0xE1AF7095FB508868",[]);
     if !finite(rot) || !(base>0.01 && base<179.0) {return;}
     this.fpOriginal=rot;this.fpBase=base;this.fpFov=base;this.fpVertical=false;this.fpChecks=0;
+    this.flipGrace=0.0;this.levelEye=false;
     this.fpYaw=rot.z;this.fpPitch=limit(rot.x,-1.5533,1.5533);
     this.fpAngles=vec3(this.fpPitch,0.0,this.fpYaw);
     this.fpEye=plus(pos,vec3(0.0,0.0,this.cfg.eyeHeight));
@@ -895,9 +896,31 @@ fn openEyes(ped,pos,now) {
 }
 fn eyeLook(h,x,y,mouse) {
     let yaw=if mouse {x*this.cfg.mouseGain} else {x*3.8*h};
-    let pitch=if mouse {y*this.cfg.mouseGain} else {y*2.8*h};
+    // Permit both poles during flight. A short grace spans RT handoff and
+    // single-frame contact reports. Keep the eye independent of pelvis roll.
+    if this.actualAir || this.actualFall || (this.live.linked && !this.stride) {
+        this.flipGrace=0.12;
+    } else {this.flipGrace=max(0.0,this.flipGrace-h);}
+    let flying=this.flipGrace>0.0;
+    let rate=if flying {2.8+1.388790205*ease((abs(y)-0.7)/0.3)} else {2.8};
+    let pitch=if mouse {y*this.cfg.mouseGain} else {y*rate*h};
     this.fpYaw-=yaw;
-    this.fpPitch=limit(this.fpPitch-pitch,-1.5533,1.5533);
+    if flying {
+        this.levelEye=false;
+        this.fpPitch-=pitch;
+        if this.fpPitch>3.141592654 {this.fpPitch-=6.283185307;}
+        if this.fpPitch< -3.141592654 {this.fpPitch+=6.283185307;}
+    } else {
+        if abs(this.fpPitch)>1.5533 {this.levelEye=true;}
+        if this.levelEye && (abs(this.fpPitch)>1.5533 || abs(y)<0.01) {
+            this.fpPitch-=limit(this.fpPitch,-6.0*h,6.0*h);
+            if abs(this.fpPitch)<0.001 {this.levelEye=false;}
+        } else {
+            this.levelEye=false;
+            this.fpPitch=limit(this.fpPitch-pitch,-1.5533,1.5533);
+        }
+    }
+    // Signed cosine carries aim through inversion without a yaw snap.
     this.fpAngles=vec3(this.fpPitch,0.0,this.fpYaw);
     this.fpRight=vec3(cos(this.fpYaw),sin(this.fpYaw),0.0);
     this.fpForward=scale(facing(this.fpAngles),cos(this.fpPitch));this.fpForward.z=sin(this.fpPitch);
@@ -3261,8 +3284,8 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.7 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.7 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.8 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.8 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
 }
 // Native gravity takes over after RT up. Ease only excessive upward speed.
 fn trimRise(v,c) {
@@ -3841,7 +3864,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.7 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.8 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
