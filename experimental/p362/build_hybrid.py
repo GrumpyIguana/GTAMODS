@@ -114,3 +114,32 @@ section('tests/eyes.rhai','s.press=["F1"];','s.press=["F6"];','''s.press=["F1"];
 if s.fpId!=id || !s.hidden {throw "F1 must not relinquish traversal";}
 ''')
 shutil.copyfile(here/'test_hybrid.rhai',out/'tests/hybrid.rhai')
+
+if '--third-person' in sys.argv:
+    out=root/'build'/'p362-third'
+    shutil.copytree(root/'build'/'p362-hybrid',out,dirs_exist_ok=True)
+    change('eyes.rhai','this.firstPerson=true;', 'this.firstPerson=false;this.thirdPoint=();this.thirdWind=0.0;')
+    change(a,'this.firstPerson=true;this.fpRetry','this.firstPerson=false;this.fpRetry')
+    change(a,'P36.2 | Highline OFF | RB + D-pad Left to enter first person','P36.2-T1 | Third person | RB + D-pad Left')
+    change(a,'P36.2-R1 vehicle','P36.2-T1 vehicle')
+    change('build.py','P36.2 Locking','P36.2-T1 Locking')
+    section(a,'    // Ownership follows','    if this.previewOpen &&','''    if key_pressed("F1") {
+        this.yieldCamera("view switch");this.firstPerson=!this.firstPerson;
+        this.fpRetry=0.0;this.wipeQueries();this.thirdPoint=();
+        notify(if this.firstPerson {"Hybrid first person"} else {"Third person"});
+    }
+''')
+    change(a,'    try {this.hybridCamera(ped,pos,now);}', '''    if this.firstPerson {
+        try {this.hybridCamera(ped,pos,now);}''')
+    change(a,'log("HL362 camera error "+err);','log("HL362 camera error "+err);\n        }')
+    change('perf.rhai','    if this.vmOK && this.fpId!=0 {','''    if !this.firstPerson && this.enabled && this.bodyValid {
+        if this.sprayEvent(this.webInput)==1 && this.cfg.webAudio {log("HL347 thwip");}
+        if this.cfg.windAudio && this.thirdPoint!=() && this.bodyDt>0.002 {
+            let speed=limit(mag(diff(this.bodyPoint,this.thirdPoint))/this.bodyDt,0.0,150.0);
+            this.thirdWind+=(speed-this.thirdWind)*blendGain(this.bodyDt,0.033);
+            air_sound([this.thirdWind,0.0,0.0,this.cfg.windVolume,0,0.0,0.0,0.0]);
+        }
+        this.thirdPoint=this.bodyPoint;
+    } else {this.thirdPoint=();this.thirdWind=0.0;}
+    if this.vmOK && this.fpId!=0 {''')
+    print('P36.2-T1',hashlib.sha256(bundle()).hexdigest())
