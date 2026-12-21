@@ -108,8 +108,14 @@ fn start() {
     let initial=load_data();
     if initial.contains("switchId") {this.commandId=initial.switchId;}
     this.readSwitch();
-    notify("P34.3 | Highline OFF | RB + D-pad Left to enter first person");
-    log("Highline 4.4-L5-P34.3 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+    notify("P34.5 | Highline OFF | RB + D-pad Left to enter first person");
+    log("Highline 4.4-L5-P34.5 Locking Winch ready / continuous / Hz "+this.cfg.hz+" / reel limit "+this.cfg.boostSpeed);
+}
+// Native gravity takes over after RT up. Ease only excessive upward speed.
+fn trimRise(v,c) {
+    let extra=v.z-c.releaseRiseKnee;
+    if extra<=0.0 {return v;}
+    vec3(v.x,v.y,c.releaseRiseKnee+extra/(1.0+extra/c.releaseRiseRange))
 }
 fn restore(release) {
     if this.riding && !release {this.dismount("reset");this.stride=true;}
@@ -140,7 +146,7 @@ fn restore(release) {
     if !release || this.bodyPhase=="ground" {this.resetFlight();}
     log("Detach / handoff "+release+" / velocity "+v);
 }
-fn stop() {this.endOrbit();this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.restore(true);this.resetControl();this.releaseGuard();hide();}
+fn stop() {this.endOrbit();this.retireRide("shutdown");this.closePreview();this.clearSolar();this.rounds=[];this.flushAir();this.flushStats();this.restore(true);this.resetControl();this.clearWall();this.releaseGuard();hide();}
 // The gait flags can persist in open air. Require a recent walkable floor
 // under the character and expire it on a miss or a change of location.
 fn floorBelow(pos,now) {
@@ -591,6 +597,7 @@ fn drive(ped,pos,dt,now,stick,dive,want) {
     for ctl in [this.moveX,this.moveY,this.jump,this.sprint] {
         native("0xF863094301664992",[0,ctl,true]);
     }
+    this.checkWall(ped,pos,cmd,now);
     native("0x91692E90E3664484",[ped,cmd]);
     if this.sample {this.cost[4]+=((seconds()-writeAt)*1000000.0).round().to_int();}
     if this.cfg.diagnosticMode && want && now>=this.attempt.next {
@@ -681,7 +688,7 @@ fn readSwitch() {
     if this.enabled!=on {
         this.enabled=on;this.rt=false;this.lastPos=();this.actor=();this.wipeQueries();
     }
-    let msg=if on {"Highline 4.4-L5-P34.3 ON"} else {"Highline OFF | Normal controls"};
+    let msg=if on {"Highline 4.4-L5-P34.5 ON"} else {"Highline OFF | Normal controls"};
     notify(msg);log(msg+" / launcher switch");
 }
 // The hook exposes a digital LT; the game action carries analog pressure.
@@ -917,6 +924,11 @@ fn travelTick(now) {
             }
         }
         this.finishPull(pos,if want {"RT-"} else {"A-/RT-"});
+        if !this.riding && !this.stride && this.exitReady && this.live.v.z>this.cfg.releaseRiseKnee {
+            let pre=this.live.v;
+            this.live.v=trimRise(pre,this.cfg);
+            log("RT rise m/s "+pre.z+" -> "+this.live.v.z);
+        }
         log("HL45 RT- "+pos);
         let pending=this.fireAt;let equipped=this.gun;
         this.restore(true);

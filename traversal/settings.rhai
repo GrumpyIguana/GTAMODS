@@ -11,7 +11,7 @@ fn swingSettings() {
       pivotTime:0.092, turnTime:0.032, lookAhead:0.006, fovTime:0.14, turnAccel:72.0,
       hellfire:true, solarShot:true, solarCharge:2.0, solarRadius:0.18, solarMaxRadius:0.50,
       solarSpeed:54.0, solarMaxSpeed:90.0, solarLife:6.0, solarPower:3.0, solarMaxPower:7.5,
-      handCannon:true, impactGore:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, swingGravity:11.28, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, approachBrake:27.0, approachGain:2.4, swingBudget:52.0, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
+      handCannon:true, impactGore:true, controlledSwingPose:true, customCollisionPrevention:false, mass:80.0, gravity:9.81, swingGravity:14.7, releaseRiseKnee:18.0, releaseRiseRange:18.0, hz:120.0, launchSpeed:24.0, startReelSpeed:16.0, boostSeconds:0.16, approachBrake:27.0, approachGain:2.4, swingBudget:52.0, boostSpeed:42.0, boostAcceleration:180.0, baseReelSpeed:20.0, poweredAcceleration:100.0, maximumReelSpeed:18.0, reelAcceleration:40.0, minLength:2.0,
       steering:26.0, dive:90.0, damping:0.0, autoAim:false, autoForward:0.0,
       autoUp:0.0, elasticity:0.0, assist:false, showHud:false,
       velocityScale:0.23, forceScale:0.003, bodyRadius:0.39, halfHeight:0.91}
