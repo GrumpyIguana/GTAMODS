@@ -1,0 +1,6 @@
+{
+  "highline": "compiled",
+  "mockGame": "[\"DH3 PASS\", 100, 21, \"ceiling + chip damage\", \"ragdoll cancel/recover\", \"pending + invalid\", \"animation retry + hysteresis\", \"recreation + landing\"]",
+  "scope": "Offline Rhai with mocked natives, not GTA playback",
+  "sha256": "c077762c400572e3b2a2303932d319467f838d3eea9eeab099a19079a0a8bd82"
+}
