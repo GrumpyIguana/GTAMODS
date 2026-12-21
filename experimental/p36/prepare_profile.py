@@ -28,6 +28,8 @@ def change(a,b):
 # The launcher's existing session copy is the only settings file edited.
 change('set "LARP_FRAME_RATE=60"', 'set "LARP_FRAME_RATE=60"\nset "LARP_FIRST_PERSON="\nset "LARP_FOV_FIRST_ON_FOOT="')
 change("$values=@{resolution=", "$values=@{first_person='on';fov_first_on_foot='95';resolution=")
+# Resolve the display log before cd changes the relative batch path.
+change('> "%~dp0play-swing-display.log"', '> "%SWING%\\play-swing-display.log"')
 change('echo Highline / on foot only. Wait for Highline ON on the pool terrace.',
        'echo P36 Native - F7 toggles game view. F1 switches Highline stabilization.')
 change('RB + D-pad Down or F7 toggles physics debug.', 'RB + D-pad Down toggles physics debug.')

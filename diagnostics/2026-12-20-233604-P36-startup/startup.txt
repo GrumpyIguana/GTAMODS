@@ -1,0 +1,5 @@
+P36 startup / DisplayFirst/play-swing-display.log
+Frame markers in this log: 31
+Root log exists: False
+RhaiHook log exists: False
+Highline: no frame report within two minutes. Continuing without Swing.
