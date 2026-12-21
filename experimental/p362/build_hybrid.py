@@ -91,7 +91,24 @@ section(m,'        let brace=', '        if fire &&', '''        let bracing=1.0
 ''')
 change(m,'fs,0.08,0.78,0.0,','fs,0.08+0.22*this.charge*(1.0-thrust),0.78+0.12*thrust,0.0,')
 
-print('P36.2',hashlib.sha256(bundle()).hexdigest())
+change('bindings.json','{\n','{\n  "0x0045375EEF69681D": "DOES_PLAYER_VEH_HAVE_RADIO",\n  "0x3F95236C1750883B": "GET_PLAYER_RADIO_STATION_INDEX",\n  "0xAF1FE2180E9DF134": "GET_NUM_UNLOCKED_RADIO_STATIONS",\n')
+change('build.py','airborne ambience','airborne radio ambience')
+shutil.copyfile(here/'radio.rhai',out/'radio.rhai')
+change(a,'this.musicNext=0.0;', '''this.radioIndex= -1;this.radioCount=0;this.radioOn=false;this.radioUntil=0.0;
+    this.radioOK=native_exists("0x0045375EEF69681D") && native_exists("0x3F95236C1750883B") && native_exists("0xAF1FE2180E9DF134");
+    log("P36.2-R1 vehicle radio available "+this.radioOK);
+    this.musicNext=0.0;''')
+change('ambience.rhai','log("HLmusic "+state);','''// The running music helper understands two wire commands. HLradio carries the reason.
+        log("HLmusic "+(if state=="radio" {"police"} else {state}));''')
+change('ambience.rhai','this.musicState(if now<this.musicCalm {"police"} else {"calm"},now);','''let playing=this.carRadio(now);
+    this.musicState(if now<this.musicCalm {"police"} else if playing {"radio"} else {"calm"},now);''')
+change('tests/host.rhai','fn native_bool(name,args) {','''fn native_bool(name,args) {
+    if name=="0x0045375EEF69681D" {return this.hasRadio==true;}''')
+change('tests/host.rhai','fn native_int(name,args) {','''fn native_int(name,args) {
+    if name=="0x3F95236C1750883B" {return this.station;}
+    if name=="0xAF1FE2180E9DF134" {return 10;}''')
+change('tests/music.rhai','"music transitions passed"',(here/'test_radio.rhai').read_text())
+print('P36.2-R1',hashlib.sha256(bundle()).hexdigest())
 # Carry over the original pitch, no-roll, release and vehicle regression checks.
 section('tests/eyes.rhai','s.press=["F1"];','s.press=["F6"];','''s.press=["F1"];s.frame();
 if s.fpId!=id || !s.hidden {throw "F1 must not relinquish traversal";}
